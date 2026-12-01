@@ -66,6 +66,11 @@ exclude:
   - assets/css/admin-console.css
   - matrix.tsv
   - _layouts/admin_console.html
+  # Q30: working leftovers that must stay in the repository but are not site content.
+  # The cover letters are published as PDFs under /downloads/.
+  - pages/Cover_Letter.md
 
 sass:
   style: compressed
+  # Q30: do not publish the compiled CSS source map (/assets/css/style.css.map).
+  sourcemap: never
