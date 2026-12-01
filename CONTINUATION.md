@@ -2,91 +2,59 @@
 
 | | |
 |---|---|
-| Last updated | 2026-11-28 (drafted by agent; awaiting operator review) |
-| Repository | `milos85vasic/milosvasic.ru` (GitHub, `origin`), mirror `gitlab.com/milos85vasic/milosvasic.ru` (`gitlab`) |
-| Authoritative task list | None module-local; work is driven by the umbrella `vasic` and the Jekyll site build pipeline |
-| Workable items | None tracked in this module (no `docs/workable_items.db` here) |
+| Last updated | 2026-12-01 (rewritten from facts measured on that date) |
+| Repository | `milos85vasic/milosvasic.ru` on GitHub (public). Declared upstreams: `Upstreams/GitHub.sh` (the older name `milos85vasic/milosvasic.net.v2`, which redirects here) and `Upstreams/GitFlic.sh` (`milosvasic/milosvasic-net-v-2`) |
+| Production | https://milosvasic.ru, deployed by `.github/workflows/pages.yml` on every push to `main` |
+| Version | `VERSION` = 2.0.0, tag `v2.0.0`, shown in every page footer by `_plugins/mv_version.rb` |
+| Workable items | None tracked in this repository |
 | Roadmap item for this document | None (module-local governance only) |
-| Status | ACTIVE — Jekyll static site, 15 languages, version 2.0.0; local build via `_tools/containers/bin/site-build -workload jekyll` |
+| Status | Jekyll static site, 15 languages |
 
 ## 0. Resumption prompt (paste to resume)
 
-> Resume milosvasic.ru. Read `CONTINUATION.md`, then `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `QWEN.md` for module-local rules.
-> The site is Jekyll source; `_site/` is git-ignored and untracked. Build with `_tools/containers/bin/site-build -workload jekyll -build-year 2026`
-> (runs inside `ruby:3.3` container through the Containers submodule §11.4.76). No `bundle`/`jekyll` on host PATH. Never edit `_site/` directly.
-> Open feature branches: `pr/gitignore-admin-vault-2026-11-24`, `pr/mv-lang-explicit-only` (identical, both add private-vault guard + mv-lang persist fix),
-> `pr/i18n-ui-fixes` (empty, no diff vs main), `pr/launcher-flags`, `pr/runner-flag`, `feat/website-version-footer`, `override/jev-hosted-only`.
-> `pr/gitignore-admin-vault-2026-11-24` and `pr/mv-lang-explicit-only` are duplicates — keep one, close the other. `pr/i18n-ui-fixes` is empty — close it.
-> C7 blocker: `_private` is a nested gitlink (`github.com/vasic-digital/milosvasic_ru_private`) inside an owned submodule — §11.4.28(C) forbids this.
-> Operator must decide: hoist `_private` to project root (declare in `.gitmodules` + `helix-deps.yaml`) or record an alternative.
-> Bound by umbrella override: hosted TypeSafe Jev decision model only — no local decision models (§11.4.279-§11.4.286 override).
-> Every commit carries a `Roadmap-Item:` trailer where applicable.
+> Resume milosvasic.ru. Read `CONTINUATION.md`, then `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` and `QWEN.md`.
+> This is a PRODUCTION site and a PUBLIC repository: every merge to `main` deploys. Never disable or rename
+> `.github/workflows/pages.yml`. Work on a task branch, open a pull request, get an independent review, merge with a
+> merge commit, push `main` fast-forward to every declared upstream, read it back with `git ls-remote`, watch the
+> Pages run and verify the live site. Never force-push. Do not write private repository names, private content or
+> machine-specific paths into this repository. Re-measure every fact below before relying on it.
 
 ## 1. How to work here
 
-- Module-local rules: see `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `QWEN.md` — all inherit the Helix Constitution via `find_constitution.sh`.
-- No CI/CD at this module level (11.4.156): enforcement is local via the umbrella pre-push hook.
-- Build: `_tools/containers/bin/site-build -workload jekyll -build-year 2026` (containerised, §11.4.76). Host lacks `bundle`/`jekyll`.
-- Serve: `_container/compose.serve.yml` for local preview.
-- `_site/` is git-ignored and untracked — never commit it, never edit it directly.
-- Operator-private material: `/admin/`, `/downloads/vault/`, `/assets/js/vault*.js`, `/assets/css/admin-console.css`, `/matrix.tsv`, `/_layouts/admin_console.html`
-  are git-ignored AND excluded from Jekyll builds (preventive guard against accidental publication).
-- `_private/` is an empty nested gitlink (C7 violation, see section 3) — do not populate it from this tree.
+- The repository is used as a submodule of the public umbrella repository `milos85vasic/vasic`. Module-local rules are in `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` and `QWEN.md`; they inherit the Helix Constitution.
+- Generated pages (products, expertise, portfolio, feeds, sitemap) come from the umbrella's content sources and generator (`_content*/`, `_tools/gen/`). Fix the source there as well as the rendered page here, or the next generation restores the old text.
+- Observed 2026-12-01: running the generator on unchanged umbrella sources also changed `sitemap.xml`, the `feed.xml` files and `assets/od/` stylesheets. The cause was not investigated. Review a generator diff before committing it.
+- Build, from the umbrella root: `_tools/containers/bin/site-build -workload jekyll -build-year 2026` (runs in a `ruby:3.3` container through the Containers submodule). Build the program first if it is absent: `cd _tools/containers && go build -o bin/site-build ./cmd/site-build`.
+- Local preview: `./start.sh --container` (see `./start.sh --help`).
+- `_site/` is git-ignored. Never commit or edit it.
+- `_config.yml` `exclude` keeps repository-only files off the site, including `CLAUDE.md`, `AGENTS.md`, `QWEN.md`, `GEMINI.md`, `CONTINUATION.md` and `VERSION`, and the operator-private admin and vault paths (a preventive guard). A new root-level file that must not be public has to be added there.
+- The only git submodule is `Upstreamable` (a public tooling repository). The Pages workflow does not check out submodules.
 
-## 2. Open feature branches (status and recommended action)
+## 2. Deployment
 
-| Branch | Diff vs main | Recommended action |
-|---|---|---|
-| `pr/gitignore-admin-vault-2026-11-24` | +24/-3 (3 files) | MERGE — adds private-vault guard to `.gitignore`, `_config.yml`, fixes mv-lang persist bug in `assets/js/main.js` |
-| `pr/mv-lang-explicit-only` | IDENTICAL to above | CLOSE — duplicate of `pr/gitignore-admin-vault-2026-11-24` |
-| `pr/i18n-ui-fixes` | EMPTY (no diff) | CLOSE — no changes vs main |
-| `pr/launcher-flags` | Large i18n/UI across HTML + `_data/ui.json` + `assets/js/i18n.js` | REVIEW — language-switcher persistence and UI label updates |
-| `pr/runner-flag` | Large i18n/UI + `_container/verify-runner-flag.sh` + `README.md` removal | REVIEW — overlaps with `pr/launcher-flags`; check for conflicts |
-| `feat/website-version-footer` | Removes `_container/` files + `README.md` content + i18n changes | REVIEW — removes container tooling; confirm intentional |
-| `override/jev-hosted-only` | 53KB — removes assets, `_plugins/mv_version.rb`, `VERSION`, `_layouts` changes | REVIEW — large asset removal; verify intent |
-
-## 3. Governance gaps (operator decisions required)
-
-### C7 `_private` nested gitlink (BLOCKER for umbrella PR merge)
-
-`_private` is a nested gitlink to `github.com/vasic-digital/milosvasic_ru_private` inside the owned `milosvasic.ru` submodule.
-§11.4.28(C) forbids an owned submodule nesting a further own-org submodule. The directory is currently EMPTY (submodule not initialised).
-
-Required operator decision: hoist `_private` to the project root (e.g. `milosvasic.ru-private/` or `submodules/milosvasic.ru-private/`)
-and declare it in the umbrella `.gitmodules` + `helix-deps.yaml`, OR record an alternative resolution. Until decided, the umbrella PR
-`pr/root-fixes-2026-11-27` cannot merge (C7 FAIL in `verify-governance-cascade.sh`).
-
-### `override/jev-hosted-only` branch
-
-Carries the umbrella's hosted TypeSafe Jev override (§11.4.279-§11.4.286). Review whether this branch's changes (asset removal, `_plugins/mv_version.rb`
-deletion, `VERSION` change) are intentional before any merge.
-
-## 4. Build verification
-
-The containerised Jekyll build path is the only working one on this host:
+- GitHub Pages `build_type` is `workflow`; `pages.yml` is the only publish path. It stays active. This is a documented deviation of this repository from the no-CI rule (section 11.4.156), kept for production uptime.
+- Every action in `pages.yml` is pinned to a full commit SHA with its release tag in a comment. To move a pin, resolve the tag to its commit with the GitHub API and use a release at least two weeks old.
+- Verify after a merge, from the umbrella root:
 
 ```bash
-_tools/containers/bin/site-build -workload jekyll -build-year 2026
+gh run list -R milos85vasic/milosvasic.ru -L 3
+python3 scripts/verify-live-site.py --base https://milosvasic.ru \
+  --private-path /admin/ --private-path /downloads/vault/ \
+  --private-path /CLAUDE.md --private-path /AGENTS.md --private-path /QWEN.md \
+  --private-path /GEMINI.md --private-path /CONTINUATION.md --private-path /VERSION \
+  --expect-version "$(cat milosvasic.ru/VERSION)" \
+  --version-url-prefix https://github.com/milos85vasic/milosvasic.ru/releases/tag/v
 ```
 
-This builds `milosvasic.ru/_site/` inside the `ruby:3.3` container (Debian 13) through the Containers submodule, with gems in the named volume
-`vasic-sites_jekyll-bundle`. Host `bundle`/`jekyll` are absent — this is an environment limitation, not a defect.
+## 3. State on 2026-12-01
 
-## 5. How to resume, concretely
+- Pull requests 1 to 7 are merged. Their branches (`feat/website-version-footer`, `pr/i18n-ui-fixes`, `pr/launcher-flags`, `pr/mv-lang-explicit-only`, `pr/runner-flag`, `pr/pin-setup-ruby`) are still on GitHub; none holds a commit that is missing from `main`.
+- The 2026-12-01 pull requests stopped publishing the repository-only files, removed a dead repository link from the HelixConstitution product page in all languages, and pinned the remaining Pages actions.
+- The formerly nested private submodule was removed from this repository (commit `fb1ca3c`).
 
-```bash
-# From the umbrella root
-cd milosvasic.ru
-git fetch origin
-git checkout main
+## 4. Open decisions for the operator
 
-# To work on a branch
-git checkout -b pr/<slug> origin/main
-
-# Build the site (containerised)
-cd /home/milosvasic/Projects/vasic
-_tools/containers/bin/site-build -workload jekyll -build-year 2026
-
-# Gates (run from umbrella root)
-bash scripts/verify-governance-cascade.sh   # will FAIL on C7 until _private hoist is decided
-```
+1. **Unused deploy credential.** The Pages `build` job still names the environment `private-vault`. That environment (restricted to `main`) holds the secret `PRIVATE_VAULT_DEPLOY_KEY`, which no workflow step reads since `fb1ca3c`. Removing the secret, the environment or the reference, and revoking the matching deploy key, are operator actions; nothing was deleted.
+2. **Merged branches.** Delete or keep the merged branches listed in section 3.
+3. **Other published non-page files.** `/pages/Cover_Letter.md` (raw Markdown) and `/assets/css/style.css.map` answered HTTP 200 on 2026-12-01. Decide whether they should stay public.
+4. **GitLab copy.** `gitlab.com/milos85vasic/milosvasic.ru` is not a declared upstream; on 2026-12-01 its `main` was an older commit contained in `main`. Decide whether to declare it, update it or leave it.
