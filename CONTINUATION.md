@@ -24,7 +24,7 @@
 - The repository is used as a submodule of the public umbrella repository `milos85vasic/vasic`. Module-local rules are in `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` and `QWEN.md`; they inherit the Helix Constitution.
 - Generated pages (products, expertise, portfolio, feeds, sitemap) come from the umbrella's content sources and generator (`_content*/`, `_tools/gen/`). Fix the source there as well as the rendered page here, or the next generation restores the old text.
 - Observed 2026-12-01: running the generator on unchanged umbrella sources also changed `sitemap.xml`, the `feed.xml` files and `assets/od/` stylesheets. The cause was not investigated. Review a generator diff before committing it.
-- Build, from the umbrella root: `_tools/containers/bin/site-build -workload jekyll -build-year 2026` (runs in a `ruby:3.3` container through the Containers submodule). Build the program first if it is absent: `cd _tools/containers && go build -o bin/site-build ./cmd/site-build`.
+- Build, from the umbrella root: `_tools/containers/bin/site-build -workload jekyll -build-year 2026` (runs in a `ruby:3.3` container through the Containers submodule). Build the program first if it is absent: `(cd _tools/containers && go build -o bin/site-build ./cmd/site-build)`.
 - Local preview: `./start.sh --container` (see `./start.sh --help`).
 - `_site/` is git-ignored. Never commit or edit it.
 - `_config.yml` `exclude` keeps repository-only files off the site, including `CLAUDE.md`, `AGENTS.md`, `QWEN.md`, `GEMINI.md`, `CONTINUATION.md` and `VERSION`, and the operator-private admin and vault paths (a preventive guard). A new root-level file that must not be public has to be added there.
@@ -48,13 +48,13 @@ python3 scripts/verify-live-site.py --base https://milosvasic.ru \
 
 ## 3. State on 2026-12-01
 
-- Pull requests 1 to 7 are merged. Their branches (`feat/website-version-footer`, `pr/i18n-ui-fixes`, `pr/launcher-flags`, `pr/mv-lang-explicit-only`, `pr/runner-flag`, `pr/pin-setup-ruby`) are still on GitHub; none holds a commit that is missing from `main`.
+- Pull requests 1 to 7 are merged. Their branches (`feat/website-version-footer`, `pr/i18n-ui-fixes`, `pr/launcher-flags`, `pr/mv-lang-explicit-only`, `pr/runner-flag`, `pr/pin-setup-ruby`) are still on GitHub, as are the `task/` branches of the later 2026-12-01 pull requests (automatic branch deletion is off). On 2026-12-01 none of the branches of the merged pull requests held a commit that was missing from `main`.
 - The 2026-12-01 pull requests stopped publishing the repository-only files, removed a dead repository link from the HelixConstitution product page in all languages, and pinned the remaining Pages actions.
 - The formerly nested private submodule was removed from this repository (commit `fb1ca3c`).
 
 ## 4. Open decisions for the operator
 
 1. **Unused deploy credential.** The Pages `build` job still names the environment `private-vault`. That environment (restricted to `main`) holds the secret `PRIVATE_VAULT_DEPLOY_KEY`, which no workflow step reads since `fb1ca3c`. Removing the secret, the environment or the reference, and revoking the matching deploy key, are operator actions; nothing was deleted.
-2. **Merged branches.** Delete or keep the merged branches listed in section 3.
+2. **Merged branches.** Delete or keep the merged branches described in section 3.
 3. **Other published non-page files.** `/pages/Cover_Letter.md` (raw Markdown) and `/assets/css/style.css.map` answered HTTP 200 on 2026-12-01. Decide whether they should stay public.
 4. **GitLab copy.** `gitlab.com/milos85vasic/milosvasic.ru` is not a declared upstream; on 2026-12-01 its `main` was an older commit contained in `main`. Decide whether to declare it, update it or leave it.

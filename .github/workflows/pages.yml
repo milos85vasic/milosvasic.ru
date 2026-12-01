@@ -1,8 +1,6 @@
 # Custom GitHub Pages workflow — replaces the default "pages build and deployment"
-# action so we can set submodules: false. The Upstreamable submodule has a broken
-# nested gitlink (Upstreamable/Upstreamable with no .gitmodules URL) that causes
-# the default recursive checkout to fail. Upstreamable is excluded from the Jekyll
-# build (see `exclude` in _config.yml) so submodules are not needed at all.
+# action. Submodules are not checked out: the only submodule, Upstreamable, is
+# excluded from the Jekyll build (see `exclude` in _config.yml).
 name: Deploy Jekyll to GitHub Pages
 on:
   push:
@@ -28,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          submodules: false    # Upstreamable has a broken nested gitlink; excluded from build anyway
+          submodules: false    # Upstreamable is excluded from the build
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
       - uses: ruby/setup-ruby@78c62f2208e480ce3d5ae4dfd9b9e181acf48b63  # v1.344.0
         with:
