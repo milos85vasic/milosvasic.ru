@@ -50,6 +50,15 @@ exclude:
   - .run
   - downloads/src
   - expertise_localized.json
+  # Repository governance/resumption documents and the version source file stay in
+  # the repo but are not site content. _plugins/mv_version.rb reads VERSION from the
+  # source tree at build time, so excluding it does not change the footer.
+  - CLAUDE.md
+  - AGENTS.md
+  - QWEN.md
+  - GEMINI.md
+  - CONTINUATION.md
+  - VERSION
   # Operator-private console/vault material: never publishable (preventive guard)
   - admin
   - downloads/vault
