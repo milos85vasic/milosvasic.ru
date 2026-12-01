@@ -23,7 +23,7 @@ window.MV_I18N = {
   en: {
     'footer.text': 'Belgrade · Dubna. Built as a static site, deployed on GitHub Pages.', 'footer.version': 'Website version:', 'aria.changeLang': 'Change language', 'aria.toggleTheme': 'Toggle dark / light theme', 'aria.menu': 'Menu', 'aria.close': 'Close', 'aria.backToTop': 'Back to top', 'aria.primaryNav': 'Primary', 'title.language': 'Language', 'title.theme': 'Theme',
     'a11y.skip': 'Skip to main content',
-    'nav.work': 'Work', 'nav.experience': 'Experience', 'nav.skills': 'Skills', 'nav.contact': 'Contact',
+    'nav.expertise': 'Expertise', 'nav.work': 'Work', 'nav.experience': 'Experience', 'nav.skills': 'Skills', 'nav.contact': 'Contact',
     'hero.role': 'SDK &amp; platform engineering for mobile, backend, desktop &amp; web.',
     'hero.cv': 'Download CV', 'hero.cl': 'Cover Letter', 'hero.contact': 'Get in touch',
     'ds.based': 'based', 'ds.remote': 'remote', 'ds.since': 'since', 'ds.focus': 'focus', 'ds.repos': 'open source', 'ds.stack': 'core stack', 'ds.langs': 'languages',
@@ -58,7 +58,7 @@ window.MV_I18N = {
   ru: {
     'footer.text': 'Белград · Дубна. Создан как статический сайт, размещён на GitHub Pages.', 'footer.version': 'Версия сайта:', 'aria.changeLang': 'Сменить язык', 'aria.toggleTheme': 'Переключить темную / светлую тему', 'aria.menu': 'Меню', 'aria.close': 'Закрыть', 'aria.backToTop': 'Вернуться наверх', 'aria.primaryNav': 'Основная навигация', 'title.language': 'Язык', 'title.theme': 'Тема',
     'a11y.skip': 'Перейти к содержанию',
-    'nav.work': 'Проекты', 'nav.experience': 'Опыт', 'nav.skills': 'Навыки', 'nav.contact': 'Контакты',
+    'nav.expertise': 'Компетенции', 'nav.work': 'Проекты', 'nav.experience': 'Опыт', 'nav.skills': 'Навыки', 'nav.contact': 'Контакты',
     'hero.role': 'Разработка SDK и платформ для мобильных, серверных, десктоп и веб-решений.',
     'hero.cv': 'Скачать CV', 'hero.cl': 'Сопроводительное письмо', 'hero.contact': 'Связаться',
     'ds.based': 'локация', 'ds.remote': 'удалённо', 'ds.since': 'с', 'ds.focus': 'фокус', 'ds.repos': 'open source', 'ds.stack': 'основной стек', 'ds.langs': 'языки',
@@ -93,7 +93,7 @@ window.MV_I18N = {
   sr: {
     'footer.text': 'Београд · Дубна. Изграђено као статички сајт, објављено на GitHub Pages.', 'footer.version': 'Верзија сајта:', 'aria.changeLang': 'Промени језик', 'aria.toggleTheme': 'Промени тамну / светлу тему', 'aria.menu': 'Мени', 'aria.close': 'Затвори', 'aria.backToTop': 'Назад на врх', 'aria.primaryNav': 'Главна', 'title.language': 'Језик', 'title.theme': 'Тема',
     'a11y.skip': 'Пређи на садржај',
-    'nav.work': 'Радови', 'nav.experience': 'Искуство', 'nav.skills': 'Вештине', 'nav.contact': 'Контакт',
+    'nav.expertise': 'Стручност', 'nav.work': 'Радови', 'nav.experience': 'Искуство', 'nav.skills': 'Вештине', 'nav.contact': 'Контакт',
     'hero.role': 'Развој SDK-ова и платформи за мобилне, серверске, десктоп и веб системе.',
     'hero.cv': 'Преузми CV', 'hero.cl': 'Пропратно писмо', 'hero.contact': 'Контактирај ме',
     'ds.based': 'локација', 'ds.remote': 'даљински', 'ds.since': 'од', 'ds.focus': 'фокус', 'ds.repos': 'open source', 'ds.stack': 'основни стек', 'ds.langs': 'језици',
@@ -128,7 +128,7 @@ window.MV_I18N = {
   de: {
     'footer.text': 'Belgrad · Dubna. Als statische Website erstellt, auf GitHub Pages bereitgestellt.', 'footer.version': 'Website-Version:', 'aria.changeLang': 'Sprache ändern', 'aria.toggleTheme': 'Zwischen dunklem und hellem Design wechseln', 'aria.menu': 'Menü', 'aria.close': 'Schließen', 'aria.backToTop': 'Zurück nach oben', 'aria.primaryNav': 'Hauptnavigation', 'title.language': 'Sprache', 'title.theme': 'Design',
     'a11y.skip': 'Zum Inhalt springen',
-    'nav.work': 'Projekte', 'nav.experience': 'Erfahrung', 'nav.skills': 'Skills', 'nav.contact': 'Kontakt',
+    'nav.expertise': 'Expertise', 'nav.work': 'Projekte', 'nav.experience': 'Erfahrung', 'nav.skills': 'Skills', 'nav.contact': 'Kontakt',
     'hero.role': 'SDK- &amp; Plattform-Engineering für Mobile, Backend, Desktop &amp; Web.',
     'hero.cv': 'CV herunterladen', 'hero.cl': 'Anschreiben', 'hero.contact': 'Kontakt aufnehmen',
     'ds.based': 'standort', 'ds.remote': 'remote', 'ds.since': 'seit', 'ds.focus': 'schwerpunkt', 'ds.repos': 'open source', 'ds.stack': 'kern-stack', 'ds.langs': 'sprachen',
@@ -163,7 +163,7 @@ window.MV_I18N = {
   es: {
     'footer.text': 'Belgrado · Dubna. Construido como sitio estático, desplegado en GitHub Pages.', 'footer.version': 'Versión del sitio web:', 'aria.changeLang': 'Cambiar idioma', 'aria.toggleTheme': 'Cambiar tema oscuro / claro', 'aria.menu': 'Menú', 'aria.close': 'Cerrar', 'aria.backToTop': 'Volver al principio', 'aria.primaryNav': 'Principal', 'title.language': 'Idioma', 'title.theme': 'Tema',
     'a11y.skip': 'Saltar al contenido',
-    'nav.work': 'Proyectos', 'nav.experience': 'Experiencia', 'nav.skills': 'Habilidades', 'nav.contact': 'Contacto',
+    'nav.expertise': 'Especialidades', 'nav.work': 'Proyectos', 'nav.experience': 'Experiencia', 'nav.skills': 'Habilidades', 'nav.contact': 'Contacto',
     'hero.role': 'Ingeniería de SDK y plataformas para móvil, backend, escritorio y web.',
     'hero.cv': 'Descargar CV', 'hero.cl': 'Carta de presentación', 'hero.contact': 'Contactar',
     'ds.based': 'ubicación', 'ds.remote': 'remoto', 'ds.since': 'desde', 'ds.focus': 'enfoque', 'ds.repos': 'open source', 'ds.stack': 'stack principal', 'ds.langs': 'idiomas',
@@ -198,7 +198,7 @@ window.MV_I18N = {
   fr: {
     'footer.text': 'Belgrade · Dubna. Construit comme un site statique, déployé sur GitHub Pages.', 'footer.version': 'Version du site :', 'aria.changeLang': 'Changer de langue', 'aria.toggleTheme': 'Basculer le thème sombre / clair', 'aria.menu': 'Menu', 'aria.close': 'Fermer', 'aria.backToTop': 'Retour en haut', 'aria.primaryNav': 'Principal', 'title.language': 'Langue', 'title.theme': 'Thème',
     'a11y.skip': 'Aller au contenu',
-    'nav.work': 'Projets', 'nav.experience': 'Expérience', 'nav.skills': 'Compétences', 'nav.contact': 'Contact',
+    'nav.expertise': 'Expertise', 'nav.work': 'Projets', 'nav.experience': 'Expérience', 'nav.skills': 'Compétences', 'nav.contact': 'Contact',
     'hero.role': 'Ingénierie SDK &amp; plateformes pour mobile, backend, desktop &amp; web.',
     'hero.cv': 'Télécharger le CV', 'hero.cl': 'Lettre de motivation', 'hero.contact': 'Me contacter',
     'ds.based': 'localisation', 'ds.remote': 'distant', 'ds.since': 'depuis', 'ds.focus': 'focus', 'ds.repos': 'open source', 'ds.stack': 'stack principal', 'ds.langs': 'langues',
@@ -234,7 +234,7 @@ window.MV_I18N = {
   be: {
     'footer.text': 'Бялград · Дубна. Зроблена як статычны сайт, разгорнута на GitHub Pages.', 'footer.version': 'Версія сайта:', 'aria.changeLang': 'Змяніць мову', 'aria.toggleTheme': 'Пераключыць цёмную / светлую тэму', 'aria.menu': 'Меню', 'aria.close': 'Закрыць', 'aria.backToTop': 'Вярнуцца ўверх', 'aria.primaryNav': 'Асноўная навігацыя', 'title.language': 'Мова', 'title.theme': 'Тэма',
     'a11y.skip': 'Перайсці да асноўнага зместу',
-    'nav.work': 'Праекты',
+    'nav.expertise': 'Кампетэнцыі', 'nav.work': 'Праекты',
     'nav.experience': 'Досвед',
     'nav.skills': 'Навыкі',
     'nav.contact': 'Кантакты',
@@ -294,7 +294,7 @@ window.MV_I18N = {
   kk: {
     'footer.text': 'Белград · Дубна. Статикалық сайт ретінде жасалған, GitHub Pages-те орналастырылған.', 'footer.version': 'Сайт нұсқасы:', 'aria.changeLang': 'Тілді ауыстыру', 'aria.toggleTheme': 'Қараңғы / ақшыл теманы ауыстыру', 'aria.menu': 'Мәзір', 'aria.close': 'Жабу', 'aria.backToTop': 'Басына оралу', 'aria.primaryNav': 'Негізгі', 'title.language': 'Тіл', 'title.theme': 'Тема',
     'a11y.skip': 'Негізгі мазмұнға өту',
-    'nav.work': 'Жұмыс',
+    'nav.expertise': 'Мамандану', 'nav.work': 'Жұмыс',
     'nav.experience': 'Тәжірибе',
     'nav.skills': 'Дағдылар',
     'nav.contact': 'Байланыс',
@@ -354,7 +354,7 @@ window.MV_I18N = {
   ar: {
     'footer.text': 'بلغراد · دوبنا. بُني كموقع ثابت ونُشر على GitHub Pages.', 'footer.version': 'إصدار الموقع:', 'aria.changeLang': 'تغيير اللغة', 'aria.toggleTheme': 'تبديل السمة الداكنة / الفاتحة', 'aria.menu': 'القائمة', 'aria.close': 'إغلاق', 'aria.backToTop': 'العودة إلى الأعلى', 'aria.primaryNav': 'القائمة الرئيسية', 'title.language': 'اللغة', 'title.theme': 'السمة',
     'a11y.skip': 'الانتقال إلى المحتوى الرئيسي',
-    'nav.work': 'الأعمال',
+    'nav.expertise': 'التخصصات', 'nav.work': 'الأعمال',
     'nav.experience': 'الخبرة',
     'nav.skills': 'المهارات',
     'nav.contact': 'التواصل',
@@ -414,7 +414,7 @@ window.MV_I18N = {
   fa: {
     'footer.text': 'بلگراد · دوبنا. ساخته‌شده به‌صورت سایت استاتیک و منتشرشده روی GitHub Pages.', 'footer.version': 'نسخهٔ وب‌سایت:', 'aria.changeLang': 'تغییر زبان', 'aria.toggleTheme': 'تغییر تم تاریک / روشن', 'aria.menu': 'منو', 'aria.close': 'بستن', 'aria.backToTop': 'بازگشت به بالا', 'aria.primaryNav': 'اصلی', 'title.language': 'زبان', 'title.theme': 'تم',
     'a11y.skip': 'رفتن به محتوای اصلی',
-    'nav.work': 'کارها',
+    'nav.expertise': 'تخصص‌ها', 'nav.work': 'کارها',
     'nav.experience': 'تجربه',
     'nav.skills': 'مهارت‌ها',
     'nav.contact': 'تماس',
@@ -474,7 +474,7 @@ window.MV_I18N = {
   zh: {
     'footer.text': '贝尔格莱德 · 杜布纳。以静态网站构建，部署于 GitHub Pages。', 'footer.version': '网站版本：', 'aria.changeLang': '切换语言', 'aria.toggleTheme': '切换深色 / 浅色主题', 'aria.menu': '菜单', 'aria.close': '关闭', 'aria.backToTop': '返回顶部', 'aria.primaryNav': '主导航', 'title.language': '语言', 'title.theme': '主题',
     'a11y.skip': '跳转至主要内容',
-    'nav.work': '作品',
+    'nav.expertise': '专长', 'nav.work': '作品',
     'nav.experience': '经历',
     'nav.skills': '技能',
     'nav.contact': '联系方式',
@@ -534,7 +534,7 @@ window.MV_I18N = {
   ja: {
     'footer.text': 'ベオグラード · ドゥブナ。静的サイトとして構築し、GitHub Pages で公開しています。', 'footer.version': 'ウェブサイトのバージョン：', 'aria.changeLang': '言語を変更', 'aria.toggleTheme': 'ダーク / ライトテーマの切り替え', 'aria.menu': 'メニュー', 'aria.close': '閉じる', 'aria.backToTop': 'トップに戻る', 'aria.primaryNav': 'メイン', 'title.language': '言語', 'title.theme': 'テーマ',
     'a11y.skip': 'メインコンテンツへスキップ',
-    'nav.work': '実績',
+    'nav.expertise': '専門分野', 'nav.work': '実績',
     'nav.experience': '経歴',
     'nav.skills': 'スキル',
     'nav.contact': '連絡先',
@@ -594,7 +594,7 @@ window.MV_I18N = {
   ko: {
     'footer.text': '베오그라드 · 두브나. 정적 사이트로 구축되어 GitHub Pages에 배포됨.', 'footer.version': '웹사이트 버전:', 'aria.changeLang': '언어 변경', 'aria.toggleTheme': '어두운 / 밝은 테마 전환', 'aria.menu': '메뉴', 'aria.close': '닫기', 'aria.backToTop': '맨 위로', 'aria.primaryNav': '주요', 'title.language': '언어', 'title.theme': '테마',
     'a11y.skip': '본문으로 건너뛰기',
-    'nav.work': '작업',
+    'nav.expertise': '전문 분야', 'nav.work': '작업',
     'nav.experience': '경력',
     'nav.skills': '기술',
     'nav.contact': '연락처',
@@ -654,7 +654,7 @@ window.MV_I18N = {
   hi: {
     'footer.text': 'बेलग्रेड · दुब्ना। स्थिर साइट के रूप में बनाया गया, GitHub Pages पर तैनात।', 'footer.version': 'वेबसाइट संस्करण:', 'aria.changeLang': 'भाषा बदलें', 'aria.toggleTheme': 'डार्क / लाइट थीम टॉगल करें', 'aria.menu': 'मेनू', 'aria.close': 'बंद करें', 'aria.backToTop': 'शीर्ष पर वापस', 'aria.primaryNav': 'प्राथमिक', 'title.language': 'भाषा', 'title.theme': 'थीम',
     'a11y.skip': 'मुख्य सामग्री पर जाएँ',
-    'nav.work': 'कार्य',
+    'nav.expertise': 'विशेषज्ञता', 'nav.work': 'कार्य',
     'nav.experience': 'अनुभव',
     'nav.skills': 'कौशल',
     'nav.contact': 'संपर्क',
@@ -714,7 +714,7 @@ window.MV_I18N = {
   tr: {
     'footer.text': 'Belgrad · Dubna. Statik bir site olarak oluşturuldu, GitHub Pages üzerinde dağıtıldı.', 'footer.version': 'Web sitesi sürümü:', 'aria.changeLang': 'Dili değiştir', 'aria.toggleTheme': 'Koyu / açık temayı değiştir', 'aria.menu': 'Menü', 'aria.close': 'Kapat', 'aria.backToTop': 'Başa dön', 'aria.primaryNav': 'Ana', 'title.language': 'Dil', 'title.theme': 'Tema',
     'a11y.skip': 'Ana içeriğe geç',
-    'nav.work': 'İşler',
+    'nav.expertise': 'Uzmanlık', 'nav.work': 'İşler',
     'nav.experience': 'Deneyim',
     'nav.skills': 'Yetenekler',
     'nav.contact': 'İletişim',
