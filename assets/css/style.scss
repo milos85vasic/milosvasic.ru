@@ -590,9 +590,11 @@ body.mv-modal-lock { overflow: hidden; }
 .dl-doc-name { margin:.1rem 0 .2rem; }
 .dl-choose { opacity:.75; margin:.25rem 0 1rem; }
 .dl-langs { display:flex; flex-direction:column; gap:.6rem; flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; margin-inline:-.25rem; padding-inline:.25rem; padding-bottom:env(safe-area-inset-bottom,0px); }
-.dl-lang, .dl-variant { display:flex; justify-content:space-between; align-items:center; padding:.8rem 1rem; border:1px solid var(--border); border-radius:10px; text-decoration:none; color:inherit; transition:border-color .15s, background .15s; }
+.dl-lang, .dl-variant { gap:.75rem; display:flex; justify-content:space-between; align-items:center; padding:.8rem 1rem; border:1px solid var(--border); border-radius:10px; text-decoration:none; color:inherit; transition:border-color .15s, background .15s; }
 .dl-lang:hover, .dl-variant:hover { border-color:var(--accent); background:var(--accent-soft); }
 .dl-lang .mono, .dl-variant .mono { opacity:.6; font-size:.8rem; }
+.dl-variant .mono { white-space:nowrap; flex:none; }
+.dl-variant > span:first-child { min-width:0; }
 @media (prefers-reduced-motion: reduce) { .dl-modal, .dl-card { transition:none; } }
 
 /* ============================================================================
@@ -689,4 +691,4 @@ body::before{
 /* Modals / popovers → square hard-framed. */
 .dl-card,.mv-article-modal__panel{ border-radius:2px; border-width:2px; }
 .mv-article-modal__panel::before{ height:6px; background:var(--accent); }
-.mv-article-modal__close,.dl-lang{ border-radius:2px; }
+.mv-article-modal__close,.dl-lang,.dl-variant{ border-radius:2px; }
