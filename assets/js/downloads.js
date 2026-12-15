@@ -34,6 +34,11 @@
     FR: 'Français', BE: 'Беларуская', ZH: '中文', KK: 'Қазақша', HI: 'हिन्दी',
     JA: '日本語', KO: '한국어', AR: 'العربية', TR: 'Türkçe', FA: 'فارسی'
   };
+  // Role-specific CVs (English only, 3 pages each).
+  var CV_VARIANTS = [
+    { file: 'Milos_Vasic_CV_AI_Engineer_EN.pdf', label: 'CV \u2014 AI Engineer' },
+    { file: 'Milos_Vasic_CV_Android_Mobile_FullStack_EN.pdf', label: 'CV \u2014 Android / Mobile Full-Stack' }
+  ];
   var lastFocus = null;
 
   function t(key, fallback) {
@@ -70,6 +75,18 @@
                     '<span class="mono">' + lang + ' · PDF</span>';
       langsWrap.appendChild(a);
     });
+    // EN-only role-specific CV variants, offered under the CV chooser.
+    if (doc === 'cv') {
+      CV_VARIANTS.forEach(function (v) {
+        var a = document.createElement('a');
+        a.className = 'dl-variant';
+        a.setAttribute('data-variant', v.file);
+        a.setAttribute('href', base + v.file);
+        a.setAttribute('download', '');
+        a.innerHTML = '<span>' + v.label + '</span><span class="mono">EN · PDF</span>';
+        langsWrap.appendChild(a);
+      });
+    }
     return current;
   }
 
