@@ -45,6 +45,12 @@
       var key = el.getAttribute('data-i18n-title');
       if (table && table[key] != null) el.setAttribute('title', table[key]);
     });
+    // The expertise hubs are static per-language pages (/expertise/<lang>/), so
+    // the link follows the language its label is shown in, not the page's own.
+    var shown = dict[code] ? code : 'en';
+    document.querySelectorAll('[data-expertise-link]').forEach(function (el) {
+      el.setAttribute('href', shown === 'en' ? '/expertise/' : '/expertise/' + shown + '/');
+    });
     root.setAttribute('lang', code);
     root.setAttribute('dir', (code === 'ar' || code === 'fa' || code === 'he') ? 'rtl' : 'ltr');
     if (langBtn) langBtn.textContent = code.toUpperCase();

@@ -111,7 +111,7 @@
       <div class="nav-links" id="nav-links">
         {%- assign exp_href = "/expertise/" -%}
         {%- if page.lang and page.lang != "en" -%}{%- capture exp_href -%}/expertise/{{ page.lang }}/{%- endcapture -%}{%- endif -%}
-        <a href="{{ exp_href }}" data-i18n="nav.expertise">{{ ui['nav.expertise'] | default: site.data.ui['en']['nav.expertise'] }}</a>
+        <a href="{{ exp_href }}" data-i18n="nav.expertise" data-expertise-link>{{ ui['nav.expertise'] | default: site.data.ui['en']['nav.expertise'] }}</a>
         <a href="/#work" data-i18n="nav.work">{{ ui['nav.work'] | default: site.data.ui['en']['nav.work'] }}</a>
         <a href="/#experience" data-i18n="nav.experience">{{ ui['nav.experience'] | default: site.data.ui['en']['nav.experience'] }}</a>
         <a href="/#skills" data-i18n="nav.skills">{{ ui['nav.skills'] | default: site.data.ui['en']['nav.skills'] }}</a>
