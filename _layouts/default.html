@@ -3,6 +3,9 @@
 {%- assign _pl = page.lang | default: site.lang | default: 'en' -%}
 {%- assign _dir = 'ltr' -%}
 {%- if _pl == 'ar' or _pl == 'fa' or _pl == 'he' -%}{%- assign _dir = 'rtl' -%}{%- endif -%}
+{%- comment -%} Home anchors follow the PAGE's language: a localized page stays on its own language hub (/<lang>/), English pages use the root. {%- endcomment -%}
+{%- assign home_href = "/" -%}
+{%- if page.lang and page.lang != "en" -%}{%- capture home_href -%}/{{ page.lang }}/{%- endcapture -%}{%- endif -%}
 <html lang="{{ _pl }}" dir="{{ _dir }}" data-theme="light">
 <head>
   <meta charset="UTF-8">
@@ -107,15 +110,15 @@
   <a class="skip-link" href="#top" data-i18n="a11y.skip">{{ ui['a11y.skip'] | default: site.data.ui['en']['a11y.skip'] }}</a>
   <nav class="nav" aria-label="{{ ui['aria.primaryNav'] | default: site.data.ui['en']['aria.primaryNav'] }}" data-i18n-aria="aria.primaryNav">
     <div class="wrap nav-inner">
-      <a class="brand" href="/#top">milos<span class="dot">.</span>vasic</a>
+      <a class="brand" href="{{ home_href }}#top">milos<span class="dot">.</span>vasic</a>
       <div class="nav-links" id="nav-links">
         {%- assign exp_href = "/expertise/" -%}
         {%- if page.lang and page.lang != "en" -%}{%- capture exp_href -%}/expertise/{{ page.lang }}/{%- endcapture -%}{%- endif -%}
         <a href="{{ exp_href }}" data-i18n="nav.expertise" data-expertise-link>{{ ui['nav.expertise'] | default: site.data.ui['en']['nav.expertise'] }}</a>
-        <a href="/#work" data-i18n="nav.work">{{ ui['nav.work'] | default: site.data.ui['en']['nav.work'] }}</a>
-        <a href="/#experience" data-i18n="nav.experience">{{ ui['nav.experience'] | default: site.data.ui['en']['nav.experience'] }}</a>
-        <a href="/#skills" data-i18n="nav.skills">{{ ui['nav.skills'] | default: site.data.ui['en']['nav.skills'] }}</a>
-        <a href="/#contact" data-i18n="nav.contact">{{ ui['nav.contact'] | default: site.data.ui['en']['nav.contact'] }}</a>
+        <a href="{{ home_href }}#work" data-i18n="nav.work">{{ ui['nav.work'] | default: site.data.ui['en']['nav.work'] }}</a>
+        <a href="{{ home_href }}#experience" data-i18n="nav.experience">{{ ui['nav.experience'] | default: site.data.ui['en']['nav.experience'] }}</a>
+        <a href="{{ home_href }}#skills" data-i18n="nav.skills">{{ ui['nav.skills'] | default: site.data.ui['en']['nav.skills'] }}</a>
+        <a href="{{ home_href }}#contact" data-i18n="nav.contact">{{ ui['nav.contact'] | default: site.data.ui['en']['nav.contact'] }}</a>
       </div>
       <div class="nav-tools">
         <div class="lang-wrap">
