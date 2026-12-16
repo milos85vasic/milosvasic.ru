@@ -37,7 +37,7 @@
   // Role-specific CVs (English only, 3 pages each).
   var CV_VARIANTS = [
     { file: 'Milos_Vasic_CV_AI_Engineer_EN.pdf', label: 'CV \u2014 AI Engineer' },
-    { file: 'Milos_Vasic_CV_Android_Mobile_FullStack_EN.pdf', label: 'CV \u2014 Android / Mobile Full-Stack' }
+    { file: 'Milos_Vasic_CV_Android_Mobile_FullStack_EN.pdf', label: 'CV \u2014 Android / Mobile Full\u2011Stack' }
   ];
   var lastFocus = null;
 
