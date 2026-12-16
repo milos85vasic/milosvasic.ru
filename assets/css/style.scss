@@ -692,3 +692,12 @@ body::before{
 .dl-card,.mv-article-modal__panel{ border-radius:2px; border-width:2px; }
 .mv-article-modal__panel::before{ height:6px; background:var(--accent); }
 .mv-article-modal__close,.dl-lang,.dl-variant{ border-radius:2px; }
+
+/* Section eyebrow sits on its OWN line above the title. The brand eyebrow is
+   inline-flex and the title inline-block, so on wide viewports (every language,
+   LTR and RTL) they flowed onto one row separated only by a whitespace glyph,
+   which ignored the eyebrow's margin-bottom and left the label touching the
+   heading. A block-level flex container keeps the crimson index block + label
+   layout and restores the intended stacking. Scoped to direct children of
+   .od-section so the figcaption eyebrow on product pages is unaffected. */
+.od-section > p.od-section__eyebrow{ display:flex; }
