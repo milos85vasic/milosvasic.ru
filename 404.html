@@ -1,0 +1,27 @@
+---
+layout: default
+lang: en
+title: "Page not found — Miloš Vasić"
+description: "The page you asked for does not exist on milosvasic.ru."
+permalink: /404.html
+sitemap: false
+---
+
+<link rel="stylesheet" href="{{ '/assets/od/fonts.css' | relative_url }}"/>
+<link rel="stylesheet" href="{{ '/assets/od/milosvasic.css' | relative_url }}"/>
+<link rel="stylesheet" href="{{ '/assets/od/components-extended.css' | relative_url }}"/>
+
+<section class="od-section" style="padding:var(--od-space-12, 4rem) var(--od-space-6, 1.5rem); text-align:center;">
+  <p class="od-section__eyebrow">// 404</p>
+  <h1 class="od-hero__title">Page not found</h1>
+  <p class="od-hero__lede">This page does not exist or has moved.</p>
+  <p><a id="nf-home" class="od-btn od-btn--primary" href="{{ '/' | relative_url }}">Back to the home page</a></p>
+</section>
+<script>
+  (function () {
+    try {
+      var l = localStorage.getItem('mv-lang');
+      if (l && /^[a-z]{2}$/.test(l) && l !== 'en') document.getElementById('nf-home').setAttribute('href', '/' + l + '/');
+    } catch (e) { if (window.console && console.debug) console.debug('mv-lang unavailable', e); }
+  })();
+</script>
