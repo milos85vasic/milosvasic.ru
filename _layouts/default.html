@@ -75,6 +75,20 @@
   {%- endif -%}{%- endunless -%}
   {%- capture _wp_to -%}"@type":"WebPage","inLanguage":"{{ _pl }}"{%- endcapture -%}
   {%- unless _seo_out contains '"inLanguage"' -%}{%- assign _seo_out = _seo_out | replace: '"@type":"WebPage"', _wp_to -%}{%- endunless -%}
+  {%- comment -%}
+    Pages with `noindex: true` front matter (the branded 404) must not be indexed and
+    must not claim a canonical URL (a 404 canonical at /404.html would point crawlers
+    at an error page). The plugin always emits <link rel="canonical">, so it is cut out
+    of the captured output here and a robots meta is emitted instead.
+  {%- endcomment -%}
+  {%- if page.noindex -%}
+    {%- assign _cparts = _seo_out | split: '<link rel="canonical"' -%}
+    {%- if _cparts.size > 1 -%}
+      {%- assign _crest = _cparts[1] | split: '>' | shift | join: '>' -%}
+      {%- assign _seo_out = _cparts[0] | append: _crest -%}
+    {%- endif -%}
+  <meta name="robots" content="noindex, nofollow">
+  {%- endif -%}
   {{ _seo_out }}
   {% if page.seo_hreflang %}{{ page.seo_hreflang }}{% endif %}
   {% if page.seo_og_alternates %}{{ page.seo_og_alternates }}{% endif %}
