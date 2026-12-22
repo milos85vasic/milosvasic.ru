@@ -8,7 +8,7 @@ GitHub release `v<VERSION>`.
 Every entry below is reconstructed from merged pull requests and commits between tag `v2.0.0` (`e8ea2b1`,
 2026-11-24) and `61d759b` (PR #23, 2026-12-21). PR numbers refer to `milos85vasic/milosvasic.ru`.
 
-## [2.1.0] - 2026-12-22 (UNRELEASED until merged, tagged and the GitHub release exists; see `VERSIONS.md`)
+## [2.1.0] - 2026-12-22 (UNRELEASED until tagged, released on GitHub and merged, in that order; see `VERSIONS.md`)
 
 Minor bump: the range adds user-visible features (branded 404 page, new CV variants, new `start.sh` modes) and
 no breaking change, so MINOR rather than PATCH.
@@ -18,13 +18,13 @@ no breaking change, so MINOR rather than PATCH.
 - Downloads: EN CVs for "AI Engineer" and "Android / Mobile Full-Stack" (#14, `2e7edb9`).
 - Downloads: CV PDFs in 14 languages carrying the 2026-12-11 chronology (#20, `690a6aa`, `e182be0`).
 - `start.sh --runner=NAME` / `--container` to serve Jekyll in a container (#2, `cbc12ac`).
-- Private read-only submodule `_private` for operator-sensitive vault material; not published (#6, `3f1caea`).
+- Private read-only submodule `_private` for operator-sensitive vault material; not published (#6, `3f1caea`; a temporary proof workflow was added and removed again within the same PR, `f82c93f`).
 
 ### Changed
 - Localized pages keep the visitor in their language when navigating (#16, `ffef07e`).
 - Expertise nav link is translated on a client-side language switch (#13, `b5927b0`).
-- Section eyebrow stacks above its title; non-breaking hyphen in the CV variant label; CV variant rows get square
-  corners, gap and nowrap badge (#15, `96b9f9e`, `52fe076`).
+- Section eyebrow stacks above its title; non-breaking hyphen in the CV variant label (#15, `96b9f9e`).
+- CV variant rows get square corners, gap and nowrap badge (#14, `52fe076`).
 - Language preference `mv-lang` is persisted only on an explicit switcher choice (#5, `14b2d8b`).
 
 ### Fixed
