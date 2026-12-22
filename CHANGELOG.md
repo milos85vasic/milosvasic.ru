@@ -1,0 +1,55 @@
+# Changelog
+
+All notable changes to the milosvasic.ru website. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
+versions follow [Semantic Versioning](https://semver.org/). The version is the committed `VERSION` file
+(single source of truth, validated by `_plugins/mv_version.rb`) and is shown in the site footer, linking to the
+GitHub release `v<VERSION>`.
+
+Every entry below is reconstructed from merged pull requests and commits between tag `v2.0.0` (`e8ea2b1`,
+2026-11-24) and `61d759b` (PR #23, 2026-12-21). PR numbers refer to `milos85vasic/milosvasic.ru`.
+
+## [2.1.0] - 2026-12-22 (UNRELEASED until merged, tagged and the GitHub release exists; see `VERSIONS.md`)
+
+Minor bump: the range adds user-visible features (branded 404 page, new CV variants, new `start.sh` modes) and
+no breaking change, so MINOR rather than PATCH.
+
+### Added
+- Branded 404 page replacing the generic GitHub Pages one (#18, `f6ec26b`).
+- Downloads: EN CVs for "AI Engineer" and "Android / Mobile Full-Stack" (#14, `2e7edb9`).
+- Downloads: CV PDFs in 14 languages carrying the 2026-12-11 chronology (#20, `690a6aa`, `e182be0`).
+- `start.sh --runner=NAME` / `--container` to serve Jekyll in a container (#2, `cbc12ac`).
+- Private read-only submodule `_private` for operator-sensitive vault material; not published (#6, `3f1caea`).
+
+### Changed
+- Localized pages keep the visitor in their language when navigating (#16, `ffef07e`).
+- Expertise nav link is translated on a client-side language switch (#13, `b5927b0`).
+- Section eyebrow stacks above its title; non-breaking hyphen in the CV variant label; CV variant rows get square
+  corners, gap and nowrap badge (#15, `96b9f9e`, `52fe076`).
+- Language preference `mv-lang` is persisted only on an explicit switcher choice (#5, `14b2d8b`).
+
+### Fixed
+- Serbian home spells "инжењер" (ekavian), not Russian "инженер" (#17, `7199118`).
+- FA/AR CV and Portfolio PDFs: correct RTL footer page counter (#21, `3840a3d`).
+- FA/SR CV PDFs: "Staff" wording for fa, "Водећи програмер" for sr (#22, `01a9c2f`); fa "Lead developer"
+  wording regenerated (#23, `4d00e4b`, VSC-475).
+- Per-language review fixes for shared UI strings and footer (#4, `c96f19a`, VSC-423).
+- `start.sh --help` prints usage; unknown arguments exit 2 before any side effect (#3, `6483c43`).
+- Dead `vasic-digital/HelixConstitution` link dropped from products pages in 15 languages (#10, `4544de3`).
+- The raw cover-letter Markdown and the CSS source map are no longer published (#12, `f4eae6a`).
+- Governance files and `VERSION` are no longer served on the site (#8, `04b68e9`).
+
+### SEO
+- Branded 404 is `noindex` and carries no canonical (#19, `fb2718b`).
+
+### CI / Docs / Governance (not user-visible)
+- Pages actions pinned to full commit SHAs, `ruby/setup-ruby` included (#7 `db1bce3`, #9 `4c541ea`). `pages.yml`
+  behaviour unchanged.
+- `CONTINUATION.md` added and later rewritten to measured facts (`1063e19`, #11 `b6cd633`, `8fccfb3`).
+- Nested `_private` gitlink hoisted to the umbrella root (`fb1ca3c`).
+- Release process documented (`docs/RELEASING.md`), `CHANGELOG.md` and `VERSIONS.md` introduced.
+
+## [2.0.0] - 2026-11-24 (tag `v2.0.0`, commit `e8ea2b1`)
+
+- Footer shows the website version, linked to its GitHub release; `VERSION` is the single source (#1).
+- Earlier history: tags `v0.9.0-baseline`, `v1.0.0` ... `v1.8.0` (no changelog was kept before 2.0.0; see
+  `git tag` and the GitHub releases).

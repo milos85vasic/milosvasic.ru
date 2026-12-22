@@ -59,6 +59,9 @@ exclude:
   - GEMINI.md
   - CONTINUATION.md
   - VERSION
+  - CHANGELOG.md
+  - VERSIONS.md
+  - docs
   # Operator-private console/vault material: never publishable (preventive guard)
   - admin
   - downloads/vault

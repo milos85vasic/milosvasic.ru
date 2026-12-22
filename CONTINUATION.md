@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-01 (rewritten from facts measured on that date) |
+| Last updated | 2026-12-22 (version rows updated; the rest was measured 2026-12-01) |
 | Repository | `milos85vasic/milosvasic.ru` on GitHub (public). Declared upstreams: `Upstreams/GitHub.sh` (the older name `milos85vasic/milosvasic.net.v2`, which redirects here) and `Upstreams/GitFlic.sh` (`milosvasic/milosvasic-net-v-2`) |
 | Production | https://milosvasic.ru, deployed by `.github/workflows/pages.yml` on every push to `main` |
-| Version | `VERSION` = 2.0.0, tag `v2.0.0`, shown in every page footer by `_plugins/mv_version.rb` |
+| Version | `VERSION` = 2.1.0, tag `v2.1.0` PLANNED/UNTAGGED until the operator tags after merge and live validation (last tag `v2.0.0`); shown in every page footer by `_plugins/mv_version.rb`. See `CHANGELOG.md`, `VERSIONS.md`, `docs/RELEASING.md` |
 | Workable items | None tracked in this repository |
 | Roadmap item for this document | None (module-local governance only) |
 | Status | Jekyll static site, 15 languages |
