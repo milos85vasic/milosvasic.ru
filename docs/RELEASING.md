@@ -1,12 +1,11 @@
 # Releasing the website
 
 The site is live production (GitHub Pages, `build_type=workflow`; merging to `main` deploys). Releases are
-cut by the operator side only after review and live validation. Agents never merge and never create tags.
+cut by the operator side only after review and live validation. Agents never merge.
 
-> **Note (2026-12-23), wording pending an operator decision.** Creating the tag and the GitHub release requires
-> explicit operator approval each time; approval for one release does not carry over to the next. `v2.1.0` was cut by
-> an agent on such an approval, given for that release only. This differs from the sentence above, which is left
-> unchanged until the operator decides how the rule should read.
+> **Per-release approval (operator decision, 2026-12-23).** Agents may create the tag and the GitHub release only
+> after the operator's explicit approval, each time; approval for one release does not carry over to the next.
+> `v2.1.0` was cut by an agent on that approval.
 
 ## How the footer link resolves
 `_plugins/mv_version.rb` reads `VERSION` (strict semver) and the footer (`_layouts/default.html`) renders
