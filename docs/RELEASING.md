@@ -1,7 +1,12 @@
 # Releasing the website
 
-The site is live production (GitHub Pages, `build_type=workflow`; merging to `main` deploys). Releases are
-cut by the operator side only after review and live validation. Agents never merge and never create tags.
+The site is live production (GitHub Pages, `build_type=workflow`; merging to `main` deploys). A release is cut
+only after an independent review and local validation of the exact PR head; the live site is verified after the
+merge (step 8). Agents may merge a pull request after an independent review GO.
+
+> **Per-release approval (operator decision, 2026-12-23).** Agents may create the tag and the GitHub release only
+> after the operator's explicit approval, each time; approval for one release does not carry over to the next.
+> `v2.1.0` was cut by an agent on that approval.
 
 ## How the footer link resolves
 `_plugins/mv_version.rb` reads `VERSION` (strict semver) and the footer (`_layouts/default.html`) renders

@@ -8,7 +8,7 @@ GitHub release `v<VERSION>`.
 Every entry below is reconstructed from merged pull requests and commits between tag `v2.0.0` (`e8ea2b1`,
 2026-11-24) and `61d759b` (PR #23, 2026-12-21). PR numbers refer to `milos85vasic/milosvasic.ru`.
 
-## [2.1.0] - 2026-12-22 (UNRELEASED until tagged, released on GitHub and merged, in that order; see `VERSIONS.md`)
+## [2.1.0] - 2026-12-23 (tag `v2.1.0`, commit `85323b8`)
 
 Minor bump: the range adds user-visible features (branded 404 page, new CV variants, new `start.sh` modes) and
 no breaking change, so MINOR rather than PATCH.
