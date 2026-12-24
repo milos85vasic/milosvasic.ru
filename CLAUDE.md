@@ -69,3 +69,30 @@ committed; mode stays `shadow` and `JEV_GATE` must not be `off`. All other
 duties of §11.4.279-§11.4.286, anti-bluff, no-guessing, never-force-push and
 host safety stay binding. This pointer extends the constitution as the umbrella
 override does; it weakens no other clause.
+
+## Constitution anchors 11.4.289 through 11.4.305 (pointers, 2026-12-24)
+
+These lines are pointers, not the rules. They apply when a constitution is
+reachable (see the conditional inheritance above), and the canonical text always
+wins. Before relying on one, read its block in the `Constitution.md` found by
+`find_constitution.sh`. Checked against `Constitution.md` at constitution commit
+`3cbb5656246b`, where the highest `11.4` anchor is `11.4.305`; the commit your
+checkout pins may differ.
+
+- `11.4.289` no stub, mock or fixture server as evidence: results are validated LIVE; a test double proves only the tooling's own logic.
+- `11.4.290` optimistic done: PROVISIONAL-DONE vs VERIFIED-DONE, verification always runs in parallel, honest release labelling.
+- `11.4.291` capacity placement: a local decision model runs only when live host load leaves room (the hosted-only override above still applies here).
+- `11.4.292` reproduce first: every fix starts from a recorded, live RED reproduction.
+- `11.4.293` scope discipline: every commit names the Roadmap item it serves; out-of-scope edits carry a closed reason.
+- `11.4.294` reproduction and investigation states are workable-item fields.
+- `11.4.295` substitute app, same verdict, when a content API is geo-restricted.
+- `11.4.296` GitHub Issues assigned to a declared account are a source of workable items.
+- `11.4.297` pull-request delivery, binding only where a recorded operator decision declares it.
+- `11.4.298` release gate per product: a deployable build is deployed or tagged only after a full live run on connected target hardware.
+- `11.4.299` merged is not delivered until `main` is fast-forward pushed to EVERY declared upstream and read back per upstream with `git ls-remote`.
+- `11.4.300` workable items are mirrored one way, database to the Issues of every declared upstream; default OFF until a project turns it on.
+- `11.4.301` cost-tier default-deny: a pay-as-you-go provider alias defaults to its cheap model tier; an expensive tier needs an explicit opt-in set to exactly `1`.
+- `11.4.302` every spotted issue becomes its own tracked item and is driven to FIXED; every change reaches `main` through a pull request.
+- `11.4.303` sensitive data under version control lives only in a private nested submodule, with visibility read back before and after every push and keys encrypted at rest.
+- `11.4.304` every host that runs Pi for the project carries the declared Pi extension set.
+- `11.4.305` a third-party defect follows fork, fix, pin with an expiry, contribute upstream, return to mainstream; no permanent fork without a recorded operator decision.
