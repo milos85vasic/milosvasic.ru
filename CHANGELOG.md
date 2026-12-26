@@ -13,12 +13,16 @@ Every 2.1.0 entry below is reconstructed from merged pull requests and commits b
 Patch bump: content correction only; no feature, layout or style change.
 
 ### Fixed
-- The 10 expertise area pages, in all 15 languages (150 pages), now carry the 2026-12-11 career chronology that
+- (#27, `3181d09`) The 10 expertise area pages, in all 15 languages (150 pages), now carry the 2026-12-11 career chronology that
   the published CV PDFs already use. They still showed the previous one: an employer the CV does not list
   ("Increment Loop", on the Android and Mobile pages) and outdated roles and dates for Harness, TN-TECH, Leica
   Geosystems and Bosch. The Android and Mobile pages gain the CV entries they lacked: Svord Industries, Enreach,
   Deploy Inc., youngculture AG and Tehnicom Solutions, plus Gelato and Red Elf on the Mobile page. Only the
   Experience and Timeline sections changed.
+- (#27) Independent-review corrections to those pages, 48 of the 150: the Enreach "(formerly Summa)" label is
+  localized in 13 languages (Spanish keeps English, as its CV does); wording fixed in Arabic, German, Turkish,
+  Belarusian, Kazakh and Russian; the Spanish Harness title now matches the Spanish CV ("Staff"). Final pages are
+  generated from umbrella `30bdbd327b4f` with `_tools/career/expertise_pages.py`.
 
 ## [2.1.0] - 2026-12-23 (tag `v2.1.0`, commit `85323b8`)
 
