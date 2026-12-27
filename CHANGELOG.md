@@ -10,16 +10,26 @@ Every 2.1.0 entry below is reconstructed from merged pull requests and commits b
 
 ## [2.1.5] - UNRELEASED (tag `v2.1.5` not created yet)
 
-Minor content change on top of 2.1.4 (local branch `task/v2.1.5-cover-letter-android-mobile`). Not pushed, not reviewed.
+The cover letter is now a page instead of a PDF.
 
 ### Added
-- `/cover-letter/`: an HTML cover letter for Android and mobile roles (English). The 14 translations are OWED (HelixTranslate
-  pipeline plus independent per-language review); until they exist the hero button on the 14 translated home pages
-  points at pages that do not exist yet, so do not release before they land.
+- `/cover-letter/` and `/cover-letter/<lang>/`: a cover letter for Android and mobile roles in 15 languages, linked from
+  the hero of every home page, with hreflang and sitemap alternates.
 
 ### Removed
-- The 15 public cover-letter PDFs (`downloads/Milos_Vasic_Cover_Letter_*.pdf`), their markdown sources and
-  `pages/Cover_Letter.md` (operator decision 2026-12-27). The download chooser no longer offers a cover letter.
+- The 15 public cover-letter PDFs (`downloads/Milos_Vasic_Cover_Letter_*.pdf`) and `pages/Cover_Letter.md` (operator
+  decision 2026-12-27). Their URLs answer 404. The download chooser no longer offers a cover letter.
+
+### Fixed
+- The hero button carries the same name as the page it opens in Arabic, Belarusian, Hindi, Kazakh, Korean and Serbian.
+
+### Known gaps
+- The 14 translations are machine translations (HelixTranslate pipeline) with a correction pass by an agent. No native
+  speaker has reviewed them yet; they are listed in `CONTINUATION.md`.
+
+Generated from umbrella branch `task/v215-cover-letter-tooling`: `_tools/gen -what home` (15 home pages, byte-identical)
+and `_tools/gen` (`sitemap.xml`, without the `404.html` entry it adds). The cover-letter pages are written by hand in
+this repository.
 
 ## [2.1.4] - 2026-12-28 (tag `v2.1.4`, commit `832eead`)
 
