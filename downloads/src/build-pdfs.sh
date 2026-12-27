@@ -4,7 +4,7 @@
 #
 # Sources (canonical EN + translated variants produced by the HelixTranslate pipeline):
 #   cv.md  cv.sr.md  cv.ru.md
-#   (the cover-letter sources were deleted 2026-12-27: no cover-letter PDFs are published)
+#   (the cover-letter sources were deleted 2026-12-27; this script builds no cover-letter PDF)
 # Missing language sources are skipped with a warning (never fail the whole build).
 set -euo pipefail
 cd "$(dirname "$0")"

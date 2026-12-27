@@ -32,7 +32,8 @@ Patch bump: content correction only; no feature, layout or style change.
 - Six languages (ar, be, es, hi, kk, ko) are live without a native-speaker review (operator decision: keep live,
   review later).
 - The 14 localized Increment Loop texts have no native-speaker review yet.
-- The published cover-letter PDFs are not rebuilt here; 2.1.5 replaces them with pages.
+- The published cover-letter PDFs are not rebuilt here (the Hindi one keeps the old Android spelling); 2.1.5
+  replaces them with pages.
 
 ### Docs
 - `CONTINUATION.md` no longer lists `/pages/Cover_Letter.md` as published; it answers 404 (it is excluded in `_config.yml`).
