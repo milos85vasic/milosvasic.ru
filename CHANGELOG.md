@@ -8,6 +8,32 @@ GitHub release `v<VERSION>`.
 Every 2.1.0 entry below is reconstructed from merged pull requests and commits between tag `v2.0.0` (`e8ea2b1`,
 2026-11-24) and `61d759b` (PR #23, 2026-12-21). PR numbers refer to `milos85vasic/milosvasic.ru`.
 
+## [2.1.4] - UNRELEASED (tag `v2.1.4` not created yet)
+
+Patch bump: content correction only; no feature, layout or style change. Builds on 2.1.3 (PR #31 head `3ced8c4`).
+
+### Fixed
+- Hindi spelling of Android is one form site-wide: एंड्रॉइड (the variant एंड्रॉयड is gone) in the Hindi articles,
+  product pages, expertise pages, feed and `assets/js/i18n.js`.
+- `assets/js/i18n.js` Hindi `work.more` writes the project name in Latin script, "Android-Toolkit", matching the
+  Hindi Android-Toolkit article (it had the half-transliterated "Android-टूलकिट").
+- Kazakh Svord Industries entry, second bullet (`exp.svord.b2`): the text had no verb. It now shows the English text
+  as a fallback on the three Kazakh pages that carry it.
+
+### Known gaps
+- The Kazakh Svord Industries second bullet is English until a native speaker supplies a correct translation.
+- Six languages (ar, be, es, hi, kk, ko) are live without a native-speaker review (operator decision: keep live,
+  review later).
+- The Hindi and Kazakh CV PDFs are not rebuilt in this patch (container build owed).
+
+### Docs
+- `CONTINUATION.md` no longer lists `/pages/Cover_Letter.md` as published; it answers 404 (it is excluded in `_config.yml`).
+
+Generated from umbrella `task/replace-old-cv-pdfs` (`6617f72`) with local edits to `_content/career/locales/hi.yaml`,
+`kk.yaml` and `_content_hi/**` (not committed in the umbrella yet): `_tools/career/expertise_pages.py` (9 pages),
+`_tools/render-articles.sh` (hi), `_tools/gen -what products` (hi, 4 pages). Old contact details were left as is
+(operator decision).
+
 ## [2.1.3] - 2026-12-27 (tag `v2.1.3`, commit `3ced8c4`)
 
 Patch bump: content correction and the removal of one obsolete file; no feature, layout or style change.
