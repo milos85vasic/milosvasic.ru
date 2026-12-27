@@ -2,11 +2,10 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-26 (version rows and expertise generator note; the rest was measured 2026-12-01) |
+| Last updated | 2026-12-27 (version rows and expertise generator note; the rest was measured 2026-12-01) |
 | Repository | `milos85vasic/milosvasic.ru` on GitHub (public). Declared upstreams: `Upstreams/GitHub.sh` (the older name `milos85vasic/milosvasic.net.v2`, which redirects here) and `Upstreams/GitFlic.sh` (`milosvasic/milosvasic-net-v-2`) |
 | Production | https://milosvasic.ru, deployed by `.github/workflows/pages.yml` on every push to `main` |
-| Next version | `VERSION` = 2.1.2 is prepared on branch `task/content-followups-2.1.2`, UNRELEASED: no tag and no GitHub release yet. Create both before merging (`docs/RELEASING.md`), or every page footer links to a 404 |
-| Latest release | 2.1.1, released 2026-12-26 (expertise pages content correction, generated from umbrella `30bdbd327b4f`): tag `v2.1.1` on `28fe6e0` (PR #27 head) and its GitHub release were created first, then PR #27 was merged as `82a19c1` and deployed (Pages run 52007273709, success); previous tag `v2.1.0`. Shown in every page footer by `_plugins/mv_version.rb`. See `CHANGELOG.md`, `VERSIONS.md`, `docs/RELEASING.md` |
+| Latest release | 2.1.2 (`VERSION`), released 2026-12-27 (content correction for expertise pages and six CV PDFs, generated from umbrella `dac5f42b4eeb`): tag `v2.1.2` on `11b8f77` (PR #29 head) and its GitHub release were created first, then PR #29 was merged as `6bbdc8c` and deployed (Pages run 52089188235, success); previous tag `v2.1.1`. Shown in every page footer by `_plugins/mv_version.rb`. See `CHANGELOG.md`, `VERSIONS.md`, `docs/RELEASING.md` |
 | Workable items | None tracked in this repository |
 | Roadmap item for this document | None (module-local governance only) |
 | Status | Jekyll static site, 15 languages |
