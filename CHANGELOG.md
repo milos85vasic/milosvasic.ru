@@ -8,6 +8,30 @@ GitHub release `v<VERSION>`.
 Every 2.1.0 entry below is reconstructed from merged pull requests and commits between tag `v2.0.0` (`e8ea2b1`,
 2026-11-24) and `61d759b` (PR #23, 2026-12-21). PR numbers refer to `milos85vasic/milosvasic.ru`.
 
+## [2.1.3] - UNRELEASED (tag `v2.1.3` not created yet)
+
+Patch bump: content correction and the removal of one obsolete file; no feature, layout or style change.
+
+### Removed
+- `/assets/pdf/Milos_Vasic_CV_FULL.pdf` (operator decision 2026-12-27). The URL answers 404. No page linked to it.
+
+### Fixed
+- `/assets/pdf/Milos_Vasic_CV_EN.pdf` now serves the current English CV, a byte copy of
+  `downloads/Milos_Vasic_CV_EN.pdf`. No page links to it, but it still answered with the January 2025 CV:
+  "Increment Loop" and outdated dates for Harness, Leica Geosystems and Bosch.
+- The Hindi Android and Mobile pages, the Hindi CV PDF and the Hindi Android-Toolkit article write the project name
+  "Android-Toolkit" in Latin script.
+- `sitemap.xml`: `lastmod` is the date of each page's last commit again. The set of URLs is unchanged.
+
+### Contact details no longer published in these files
+- The current CV has no phone numbers and no links to social networks. Both old files printed a Serbian mobile number,
+  LinkedIn and Xing. FULL also printed a second (Russian) phone number, a different email address, Telegram, TenChat,
+  VK, GitFlic and Gitee.
+
+Generated from umbrella branch `task/replace-old-cv-pdfs`: `_tools/career/expertise_pages.py` (2 pages),
+`_tools/pdf/build-pdfs.sh` (`Milos_Vasic_CV_HI.pdf`), `_tools/render-articles.sh` (1 article), `_tools/gen`
+(`sitemap.xml`, without the `404.html` entry it adds).
+
 ## [2.1.2] - 2026-12-27 (tag `v2.1.2`, commit `11b8f77`)
 
 Patch bump: content correction only; no feature, layout or style change.

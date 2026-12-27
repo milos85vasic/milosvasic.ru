@@ -5,7 +5,8 @@
 | Last updated | 2026-12-27 (version rows and expertise generator note; the rest was measured 2026-12-01) |
 | Repository | `milos85vasic/milosvasic.ru` on GitHub (public). Declared upstreams: `Upstreams/GitHub.sh` (the older name `milos85vasic/milosvasic.net.v2`, which redirects here) and `Upstreams/GitFlic.sh` (`milosvasic/milosvasic-net-v-2`) |
 | Production | https://milosvasic.ru, deployed by `.github/workflows/pages.yml` on every push to `main` |
-| Latest release | 2.1.2 (`VERSION`), released 2026-12-27 (content correction for expertise pages and six CV PDFs, generated from umbrella `dac5f42b4eeb`): tag `v2.1.2` on `11b8f77` (PR #29 head) and its GitHub release were created first, then PR #29 was merged as `6bbdc8c` and deployed (Pages run 52089188235, success); previous tag `v2.1.1`. Shown in every page footer by `_plugins/mv_version.rb`. See `CHANGELOG.md`, `VERSIONS.md`, `docs/RELEASING.md` |
+| Next version | `VERSION` = 2.1.3 is prepared on branch `task/replace-old-cv-pdfs`, UNRELEASED: no tag and no GitHub release yet. Create both before merging (`docs/RELEASING.md`), or every page footer links to a 404 |
+| Latest release | 2.1.2, released 2026-12-27 (content correction for expertise pages and six CV PDFs, generated from umbrella `dac5f42b4eeb`): tag `v2.1.2` on `11b8f77` (PR #29 head) and its GitHub release were created first, then PR #29 was merged as `6bbdc8c` and deployed (Pages run 52089188235, success); previous tag `v2.1.1`. Shown in every page footer by `_plugins/mv_version.rb`. See `CHANGELOG.md`, `VERSIONS.md`, `docs/RELEASING.md` |
 | Workable items | None tracked in this repository |
 | Roadmap item for this document | None (module-local governance only) |
 | Status | Jekyll static site, 15 languages |
@@ -25,6 +26,7 @@
 - Generated pages (products, expertise, portfolio, feeds, sitemap) come from the umbrella's content sources and generator (`_content*/`, `_tools/gen/`). Fix the source there as well as the rendered page here, or the next generation restores the old text.
 - Observed 2026-12-01: running the generator on unchanged umbrella sources also changed `sitemap.xml`, the `feed.xml` files and `assets/od/` stylesheets. The cause was not investigated. Review a generator diff before committing it.
 - The expertise pages have their own generator. After a career data change (umbrella `_content/career/`), run `python3 _tools/career/expertise_pages.py` from the umbrella root, not the full generator; `--check` exits 1 while the pages are stale. Regenerate them together with the CV PDFs: until 2.1.1 the CVs carried the new chronology and the expertise pages the old one.
+- `assets/pdf/Milos_Vasic_CV_EN.pdf` is a copy of `downloads/Milos_Vasic_CV_EN.pdf`, kept for old links to that URL. The umbrella's `_tools/pdf/build-pdfs.sh en` refreshes it. `assets/pdf/Milos_Vasic_CV_FULL.pdf` was removed by operator decision 2026-12-27 and must not come back. Check both with `python3 _tools/career/check_unlinked_cv_pdfs.py --site-dir milosvasic.ru` (or `--base-url https://milosvasic.ru`).
 - Build, from the umbrella root: `_tools/containers/bin/site-build -workload jekyll -build-year 2026` (runs in a `ruby:3.3` container through the Containers submodule). Build the program first if it is absent: `(cd _tools/containers && go build -o bin/site-build ./cmd/site-build)`.
 - Local preview: `./start.sh --container` (see `./start.sh --help`).
 - `_site/` is git-ignored. Never commit or edit it.
