@@ -8,6 +8,19 @@ GitHub release `v<VERSION>`.
 Every 2.1.0 entry below is reconstructed from merged pull requests and commits between tag `v2.0.0` (`e8ea2b1`,
 2026-11-24) and `61d759b` (PR #23, 2026-12-21). PR numbers refer to `milos85vasic/milosvasic.ru`.
 
+## [2.1.5] - UNRELEASED (tag `v2.1.5` not created yet)
+
+Minor content change on top of 2.1.4 (local branch `task/v2.1.5-cover-letter-android-mobile`). Not pushed, not reviewed.
+
+### Added
+- `/cover-letter/`: an HTML cover letter for Android and mobile roles (English). The 14 translations are OWED (HelixTranslate
+  pipeline plus independent per-language review); until they exist the hero button on the 14 translated home pages
+  points at pages that do not exist yet, so do not release before they land.
+
+### Removed
+- The 15 public cover-letter PDFs (`downloads/Milos_Vasic_Cover_Letter_*.pdf`), their markdown sources and
+  `pages/Cover_Letter.md` (operator decision 2026-12-27). The download chooser no longer offers a cover letter.
+
 ## [2.1.4] - 2026-12-28 (tag `v2.1.4`, commit `832eead`)
 
 Patch bump: content correction only; no feature, layout or style change.
