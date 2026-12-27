@@ -30,18 +30,17 @@ Softverski inženjer sa 16+ godina profesionalnog iskustva (od 2009) u celom ži
 
 ## Profesionalno iskustvo
 
-### Razvoj SDK-a — Harness (Beograd, Srbija) | mart 2020 – decembar 2024
-Vodio sam razvoj porodice Feature Flag SDK-ova za sve glavne platforme (Android, iOS, Flutter, React Native, TypeScript/JavaScript, Java, Kotlin, Swift, Go, Ruby). Isporučio i održavao produkcione SDK-ove koji su dostigli milione implementacija za preduzeća i partnere uključujući AWS i Google.
-
-### Softverski inženjer — Leica Geosystems (Herbrugg, Švajcarska) | februar 2016 – februar 2020
-Razvijao sam softver u realnom vremenu za iOS i Android za Leicine skenere sledeće generacije: komunikaciju sa hardverom na niskom nivou, obradu tačkastih oblaka u realnom vremenu i sinhronizaciju. Sarađivao sam sa partnerima uključujući Autodesk.
-
-### Voditelj razvoja SDK-a — Bosch (Beograd, Srbija) | januar 2010 – januar 2016
-Vodio sam razvoj SDK-a za povezana vozila: komunikaciju u realnom vremenu preko Bluetooth-a na OBD-II sabirnici, visokoperformansno prikupljanje podataka, obradu signala i čuvanje na uređaju.
-
-### Izabrani honorarni i ugovorni angažmani
-- TN-TECH (Novi Sad, Srbija), od 2017 — Android/Kotlin/C++/Qt; proizvodi uključujući Sekur paket za sigurnu komunikaciju kompanije Globex Data (SekurMessenger, SekurMail, SekurSuite) i platformu BusRide.
-- Increment Loop (Beograd, Srbija), od 2023 — Android/Kotlin (Yuno aplikacija).
+- **Android AOSP inženjer (po ugovoru) — Svord Industries**, Kazahstan, rad na daljinu · 2025 – danas. Projekat osnovnog operativnog sistema Android 15 (AOSP): potpuna prilagodba OS-a, od sistemske slike i build konfiguracije do privilegovanih sistemskih aplikacija i servisa. Integracija VPN-a i bezbednosti, provizionisanje uređaja i bežična ažuriranja sistema isporučena pomoću HelixOTA (A/B update_engine slike, AVB / dm-verity, postepeno uvođenje). *Tehnologije: AOSP 15, Android platforma, Kotlin, Java, Go, SELinux, VPN, OTA, ADB.*
+- **SDK programer, glavni softverski inženjer — Harness** (harness.io), Beograd, Srbija · 05/2021 – 12/2024. Vodeći programer familije Feature Flag SDK za sve glavne mobilne platforme i šire; klijenti i partneri uključivali su AWS, Google i banke. Isporuka SDK-ova sa zajedničkim engine-om za evaluaciju i idiomatskim API-jima za svaku platformu; odgovornost za release engineering u sedam jezika i četiri paketna ekosistema. *Tehnologije: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby.*
+- **Programer mobilnih aplikacija (React Native) — Gelato**, Oslo, Norveška (rad na daljinu) · 07/2022 – 07/2023. Razvoj mobilnih aplikacija u React Native. *Tehnologije: React Native, TypeScript.*
+- **Vodeći Android programer — Enreach (ranije Summa)**, Beograd, Srbija · 02/2020 – 05/2021. Vodio je razvoj Android aplikacija u Enreach-u, evropskoj softverskoj grupi za cloud telefoniju i ujedinjene komunikacije. *Tehnologije: Android, Kotlin, Java.*
+- **Rukovodilac mobilnog razvoja (po ugovoru, nepuno radno vreme) — TN-TECH** (tn-tech.co.rs), Novi Sad, Srbija · 03/2017 – danas. Bezbedni klijenti za razmenu poruka, e-poštu i paket aplikacija (Sekur: SekurMessenger, SekurMail, SekurSuite) za Globex Data (Kanada, Švajcarska) i mobilni klijent platforme BusRide. *Tehnologije: Android, Java, Kotlin, C++, Qt.*
+- **Inženjer softvera — Leica Geosystems** (leica-geosystems.com), Heerbrugg, Švajcarska · 05/2019 – 01/2020. Android i iOS aplikacije za Leica 3D laserske skenere: komunikacija sa hardverom u realnom vremenu preko Bluetooth i Wi-Fi-ja, obrada i sinhronizacija podataka; partner: Autodesk. Dodata je podrška za pametne telefone u postojeću tablet aplikaciju; ispravljeni su nedostaci i optimizovan je izvorni kod. *Tehnologije: Android, iOS, Java, Kotlin, Swift, C++.*
+- **Android SDK programer — Bosch** (bosch.rs), Beograd, Srbija · 04/2016 – 01/2018. Connected Vehicles SDK: komunikacija Bluetooth u realnom vremenu sa magistralom OBD2 i visokoperformantna obrada podataka i perzistencija. *Tehnologije: Android, Java.*
+- **Vođa Android tima — Deploy Inc.**, Beograd, Srbija · 09/2014 – 04/2016. Vodio Android tim. *Tehnologije: Android, Java.*
+- **Viši softverski inženjer, mobilni tim — youngculture AG**, Beograd, Srbija (za youngculture AG, Cirih) · 03/2013 – 07/2014. Android klijent za Swisscom TV (03-11/2013), koga je projektni rukovodilac opisao kao nezamenljivog člana tima. Feller KNX i zeptrion (12/2013-06/2014, sa Sophisticode AG): portovao obe iOS aplikacije na Android, na vreme. Doprineo je i prvoj mobilnoj Android aplikaciji za mobilne EEG sisteme (mBrainTrain Smarting, 2013). *Tehnologije: Android, Java, MVC.*
+- **Viši programer, Android i veb — Tehnicom Solutions**, Beograd, Srbija · 11/2010 – 03/2013. Vodeći programer na ključnim projektima za klijente u Srbiji i Ujedinjenom Kraljevstvu: Android aplikacije za srpske medije i veb projekte. *Tehnologije: Android, Java, Web.*
+- **Osnivač, samozaposleni — Red Elf**, Beograd, Srbija · 04/2020 – danas. Android i mobilni alati otvorenog koda (Android-Toolkit i drugi). *Tehnologije: Kotlin, Android.*
 
 ## Izabrani open-source projekti
 

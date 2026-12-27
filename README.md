@@ -32,25 +32,41 @@ Through the career have been working on the various projects and with various cl
 
 ### Fulltime positions
 
-- [Harness](http://harness.io/) - Belgrade, Serbia (full-time), from 03/2020 until 12/2024, The SDK Developer **[TECHNOLOGY: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby]**
+- [Harness](http://harness.io/) - Belgrade, Serbia (full-time), from 05/2021 until 12/2024, SDK Developer, Staff Software Engineer **[TECHNOLOGY: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby]**
 
-Some of the customers and partners: AWS, Google, various banks. Worked as the lead developer on the family of SDKs for the Feature Flag division of the company. Focus on all major mobile platforms, but other major technologies as well.
+Some of the customers and partners: AWS, Google, banks. Lead developer of the Feature Flag SDK family for all major mobile platforms and beyond.
 
-- [Leica Geosystems](https://leica-geosystems.com/) - Heerbrugg, Switzerland (full-time), from 02/2016 until 02/2020 **[TECHNOLOGY: Android, iOS, Java, Kotlin, Swift, C++]**
+- Gelato - Oslo, Norway (full-time, remote), from 07/2022 until 07/2023, Mobile Developer (React Native) **[TECHNOLOGY: React Native, TypeScript]**
 
-Some of the customoers and partners: Autodesk. Worked as software engineer primary on iOS and Android platform. Software for  the Leica Geosystems cutting edge 3D sacanners  -  commmunication with  the hardware in real time, data processing and synchronization.
+- Enreach (formerly Summa) - Belgrade, Serbia (full-time), from 02/2020 until 05/2021, Lead Android Developer **[TECHNOLOGY: Android, Kotlin, Java]**
 
-- [Bosch](https://www.bosch.rs/) - Belgrade, Serbia (full-time), from 01/2010 until 01/2016, The SDK Developer **[TECHNOLOGY: Android, Java, Kotlin]**
+Led Android development at Enreach, the European cloud-telephony and unified-communications software group.
 
-Worked as the lead SDK developer for the Connected Vehicles SDK project. Realtime Bluetooth communication with the OBD2 bus. Data processing and persistence with high performance.
+- [Leica Geosystems](https://leica-geosystems.com/) - Heerbrugg, Switzerland (full-time), from 05/2019 until 01/2020, Software Engineer **[TECHNOLOGY: Android, iOS, Java, Kotlin, Swift, C++]**
+
+Partner: Autodesk. Android and iOS apps for Leica 3D laser scanners: real-time hardware communication over Bluetooth and Wi-Fi, data processing and synchronisation.
+
+- [Bosch](https://www.bosch.rs/) - Belgrade, Serbia (full-time), from 04/2016 until 01/2018, Android SDK Developer **[TECHNOLOGY: Android, Java]**
+
+Connected Vehicles SDK: real-time Bluetooth communication with the OBD2 bus and high-performance data processing and persistence.
+
+- Deploy Inc. - Belgrade, Serbia (full-time), from 09/2014 until 04/2016, Android Team Lead **[TECHNOLOGY: Android, Java]**
+
+- youngculture AG - Belgrade, Serbia (full-time, for youngculture AG, Zurich), from 03/2013 until 07/2014, Senior Software Engineer, mobile team **[TECHNOLOGY: Android, Java, MVC]**
+
+Swisscom TV Android client, Android ports of the Feller KNX and zeptrion iOS apps, and a contribution to the first mobile Android app for mobile EEG systems (mBrainTrain Smarting).
+
+- Tehnicom Solutions - Belgrade, Serbia (full-time), from 11/2010 until 03/2013, Senior Developer, Android and Web **[TECHNOLOGY: Android, Java, Web]**
+
+Lead developer on key client projects in Serbia and the United Kingdom: Android apps for Serbian media, and web projects.
 
 ### Other projects involved
 
-- [TN-TECH](https://tn-tech.co.rs/) - Novi Sad, Serbia (part-time), from 03/2017 **[TECHNOLOGY: Android, Java, Kotlin, C++, QT]**
+- Svord Industries - Kazakhstan, remote (contract), from 2025, Android AOSP Engineer **[TECHNOLOGY: AOSP 15, Android platform, Kotlin, Java, Go, SELinux, VPN, OTA, ADB]**
+- [TN-TECH](https://tn-tech.co.rs/) - Novi Sad, Serbia (contract, part-time), from 03/2017, Head of Mobile Development **[TECHNOLOGY: Android, Java, Kotlin, C++, Qt]**
   - Globex Data (Canada and Switzerland): [Sekur](https://sekur.com/) (SekurMessenger), [SekurMail](https://mail.sekur.com), [SekurSuite](https://play.google.com/store/apps/details?id=ch.digitalsafe)
   - [BusRide](https://tn-tech.co.rs/pf/busride/) platform
-- [Increment Loop](https://incrementloop.com/) - Belgrade, Serbia (part-time), from 09/2023 **[TECHNOLOGY: Android, Kotlin]**
-  - [Yuno](https://play.google.com/store/apps/details?id=com.gaiali.app)
+- Red Elf - Belgrade, Serbia (self-employed), from 04/2020, Founder **[TECHNOLOGY: Kotlin, Android]**
 - [HelixTrack](https://github.com/Helix-Track) **[TECHNOLOGY: C++, Shell, SQL, Postgres, Drogon, etc.]**
 - [Server Factory](https://github.com/Server-Factory) **[TECHNOLOGY: Java, Kotlin, Shell]**
   - [Mail Server Factory](https://github.com/Server-Factory/Mail-Server-Factory)

@@ -8,6 +8,25 @@ GitHub release `v<VERSION>`.
 Every 2.1.0 entry below is reconstructed from merged pull requests and commits between tag `v2.0.0` (`e8ea2b1`,
 2026-11-24) and `61d759b` (PR #23, 2026-12-21). PR numbers refer to `milos85vasic/milosvasic.ru`.
 
+## [2.1.2] - UNRELEASED (tag `v2.1.2` not created yet)
+
+Patch bump: content correction only; no feature, layout or style change.
+
+### Fixed
+- Android AOSP, React Native and Android expertise pages, in all 15 languages, now list a job each that the English
+  CV describes with that technology: Svord Industries, Gelato and Red Elf respectively.
+- Arabic, Hindi and Korean pages and CV PDFs write the company names Enreach and Summa in Latin script everywhere;
+  the headings transliterated them while other text said "Enreach".
+- Spanish pages and CV PDF keep the Bosch product name "Connected Vehicles SDK" instead of translating it.
+- Belarusian and Kazakh CV PDFs, and the Belarusian Android and Mobile pages, no longer say that the web projects at
+  Tehnicom Solutions were Android apps.
+- Generated from umbrella `dac5f42b4eeb` with `_tools/career/expertise_pages.py` (53 pages) and
+  `_tools/pdf/build-pdfs.sh` (six CV PDFs: AR, BE, ES, HI, KK, KO).
+
+### Docs (not published on the site)
+- `README.md` and the older CV sources `downloads/src/cv*.md` carry the 2026-12-11 career chronology of the published
+  CVs. They still listed "Increment Loop" and outdated dates for Harness, Leica Geosystems and Bosch.
+
 ## [2.1.1] - 2026-12-26 (tag `v2.1.1`, commit `28fe6e0`)
 
 Patch bump: content correction only; no feature, layout or style change.

@@ -32,18 +32,17 @@ Software engineer with 16+ years of professional experience (since 2009) across 
 
 ## Professional Experience
 
-### SDK Developer — Harness (Belgrade, Serbia) | Mar 2020 – Dec 2024
-Led development of the Feature Flag SDK family across all major platforms (Android, iOS, Flutter, React Native, TypeScript/JavaScript, Java, Kotlin, Swift, Go, Ruby). Delivered and maintained production SDKs reaching millions of deployments for enterprise customers and partners including AWS and Google.
-
-### Software Engineer — Leica Geosystems (Heerbrugg, Switzerland) | Feb 2016 – Feb 2020
-Built real-time iOS and Android software for Leica's next-generation 3D laser scanners: low-level hardware communication, real-time point-cloud processing, and synchronization. Collaborated with partners including Autodesk.
-
-### Lead SDK Developer — Bosch (Belgrade, Serbia) | Jan 2010 – Jan 2016
-Led the Connected Vehicles SDK: real-time Bluetooth communication over the OBD-II bus, with high-performance data acquisition, signal processing, and on-device persistence.
-
-### Selected part-time / contract engagements
-- TN-TECH (Novi Sad, Serbia), from 2017 — Android/Kotlin/C++/Qt; products including Globex Data's Sekur secure-communication suite (SekurMessenger, SekurMail, SekurSuite) and the BusRide platform.
-- Increment Loop (Belgrade, Serbia), from 2023 — Android/Kotlin (Yuno app).
+- **Android AOSP Engineer (contract) — Svord Industries**, Kazakhstan, remote · 2025 - Present. Android 15 (AOSP) base operating-system project: full OS customisation, from the system image and build configuration to privileged system apps and services. VPN and security integration, device provisioning and over-the-air system updates delivered with HelixOTA (A/B update_engine images, AVB / dm-verity, staged rollouts). *Tech: AOSP 15, Android platform, Kotlin, Java, Go, SELinux, VPN, OTA, ADB.*
+- **SDK Developer, Staff Software Engineer — Harness** (harness.io), Belgrade, Serbia · 05/2021 – 12/2024. Lead developer of the Feature Flag SDK family for all major mobile platforms and beyond; customers and partners included AWS, Google and banks. Shipped SDKs with a shared evaluation engine and idiomatic per-platform APIs; owned release engineering across seven languages and four package ecosystems. *Tech: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby.*
+- **Mobile Developer (React Native) — Gelato**, Oslo, Norway (remote) · 07/2022 – 07/2023. Mobile development in React Native. *Tech: React Native, TypeScript.*
+- **Lead Android Developer — Enreach (formerly Summa)**, Belgrade, Serbia · 02/2020 – 05/2021. Led Android development at Enreach, the European cloud-telephony and unified-communications software group. *Tech: Android, Kotlin, Java.*
+- **Head of Mobile Development (contract, part-time) — TN-TECH** (tn-tech.co.rs), Novi Sad, Serbia · 03/2017 – Present. Secure messaging, mail and suite clients (Sekur: SekurMessenger, SekurMail, SekurSuite) for Globex Data (Canada, Switzerland) and the mobile client of the BusRide platform. *Tech: Android, Java, Kotlin, C++, Qt.*
+- **Software Engineer — Leica Geosystems** (leica-geosystems.com), Heerbrugg, Switzerland · 05/2019 – 01/2020. Android and iOS apps for Leica 3D laser scanners: real-time hardware communication over Bluetooth and Wi-Fi, data processing and synchronisation; partner: Autodesk. Added smartphone support to the existing tablet application; fixed defects and optimised the codebase. *Tech: Android, iOS, Java, Kotlin, Swift, C++.*
+- **Android SDK Developer — Bosch** (bosch.rs), Belgrade, Serbia · 04/2016 – 01/2018. Connected Vehicles SDK: real-time Bluetooth communication with the OBD2 bus and high-performance data processing and persistence. *Tech: Android, Java.*
+- **Android Team Lead — Deploy Inc.**, Belgrade, Serbia · 09/2014 – 04/2016. Led the Android team. *Tech: Android, Java.*
+- **Senior Software Engineer, mobile team — youngculture AG**, Belgrade, Serbia (for youngculture AG, Zurich) · 03/2013 – 07/2014. Swisscom TV Android client (03-11/2013), described by the project lead as an irreplaceable team member. Feller KNX and zeptrion (12/2013-06/2014, with Sophisticode AG): ported both iOS apps to Android, on time. Also contributed to the first mobile Android app for mobile EEG systems (mBrainTrain Smarting, 2013). *Tech: Android, Java, MVC.*
+- **Senior Developer, Android and Web — Tehnicom Solutions**, Belgrade, Serbia · 11/2010 – 03/2013. Lead developer on key client projects in Serbia and the United Kingdom: Android apps for Serbian media and web projects. *Tech: Android, Java, Web.*
+- **Founder, self-employed — Red Elf**, Belgrade, Serbia · 04/2020 – Present. Open-source Android and mobile tooling (Android-Toolkit and others). *Tech: Kotlin, Android.*
 
 ## Selected Open-Source Projects
 
