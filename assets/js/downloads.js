@@ -1,6 +1,6 @@
 /* milosvasic.ru — download language chooser popup.
-   Triggers: any element with data-dl="cv" | "cl" | "portfolio".
-   Builds links to /downloads/Milos_Vasic_{CV|Cover_Letter}_{LANG}.pdf and
+   Triggers: any element with data-dl="cv" | "portfolio".
+   Builds links to /downloads/Milos_Vasic_CV_{LANG}.pdf and
    /downloads/Portfolio_{LANG}.pdf.
 
    Language behaviour (per the i18n auto-publish tooling):
@@ -19,15 +19,15 @@
   var base = modal.getAttribute('data-base') || '/downloads/';
   var nameEl = modal.querySelector('.dl-doc-name');
   var langsWrap = modal.querySelector('.dl-langs');
-  var FILES = { cv: 'Milos_Vasic_CV', cl: 'Milos_Vasic_Cover_Letter', portfolio: 'Portfolio' };
+  var FILES = { cv: 'Milos_Vasic_CV', portfolio: 'Portfolio' };
   // Languages actually present in /downloads/ per document (no silent 404s).
   // Kept in sync by the auto-publish pipeline (deploy-langs.sh + build-pdfs.sh)
   // which regenerates a real, validated PDF per COMPLETE language every deploy.
-  // All 15 supported languages now have genuine CV/Cover-Letter/Portfolio PDFs
+  // All 15 supported languages now have genuine CV/Portfolio PDFs (the cover letter is an HTML page, /cover-letter/, not a PDF)
   // on disk (verified), so the switcher offers the full set. EN stays first as
   // the default/fallback; order otherwise follows the deploy language order.
   var ALL15 = ['EN', 'SR', 'RU', 'DE', 'ES', 'FR', 'BE', 'ZH', 'KK', 'HI', 'JA', 'KO', 'AR', 'TR', 'FA'];
-  var AVAIL = { cv: ALL15, cl: ALL15, portfolio: ALL15 };
+  var AVAIL = { cv: ALL15, portfolio: ALL15 };
   // Native display names for each language suffix.
   var LANG_NAMES = {
     EN: 'English', SR: 'Српски', RU: 'Русский', DE: 'Deutsch', ES: 'Español',
@@ -92,8 +92,7 @@
 
   function open(doc) {
     var name = t('dl.cv', 'Curriculum Vitae (CV)');
-    if (doc === 'cl') name = t('dl.cl', 'Cover Letter');
-    else if (doc === 'portfolio') name = t('dl.portfolio', 'Portfolio');
+    if (doc === 'portfolio') name = t('dl.portfolio', 'Portfolio');
     nameEl.textContent = name;
     render(doc);
     lastFocus = document.activeElement;
