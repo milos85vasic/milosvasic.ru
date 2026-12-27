@@ -10,7 +10,7 @@ Every 2.1.0 entry below is reconstructed from merged pull requests and commits b
 
 ## [2.1.4] - UNRELEASED (tag `v2.1.4` not created yet)
 
-Patch bump: content correction only; no feature, layout or style change. Builds on 2.1.3 (PR #31 head `3ced8c4`).
+Patch bump: content correction only; no feature, layout or style change.
 
 ### Fixed
 - Hindi spelling of Android is one form site-wide: एंड्रॉइड (the variant एंड्रॉयड is gone) in the Hindi articles,
@@ -21,23 +21,26 @@ Patch bump: content correction only; no feature, layout or style change. Builds 
   as a fallback on the three Kazakh pages that carry it.
 - Increment Loop is back in the CV (Software Engineer, contract, part-time, Belgrade, 09/2023 - Present; the Yuno
   application, Android and Kotlin; text from the old site): the Android and Mobile expertise pages in 15 languages,
-  the CV sources in `downloads/src` and the README. Harness ends 07/2022, so nothing overlaps Gelato or Svord.
+  the 15 CV PDFs, the Android and AI CV PDFs, the CV sources in `downloads/src` and the README.
+- Harness ends 07/2022, not 12/2024, on every expertise page, in every CV PDF and in the README, so it no longer
+  overlaps Gelato (07/2022 - 07/2023).
 - The five legacy `downloads/src/cover-letter*.md` sources (they said "Most recently, at Harness (2020-2024)") are
-  deleted and dropped from `downloads/src/build-pdfs.sh`; no cover-letter PDF is published.
+  deleted and dropped from `downloads/src/build-pdfs.sh`.
 
 ### Known gaps
 - The Kazakh Svord Industries second bullet is English until a native speaker supplies a correct translation.
 - Six languages (ar, be, es, hi, kk, ko) are live without a native-speaker review (operator decision: keep live,
   review later).
-- The Hindi and Kazakh CV PDFs are not rebuilt in this patch (container build owed).
+- The 14 localized Increment Loop texts have no native-speaker review yet.
+- The published cover-letter PDFs are not rebuilt here; 2.1.5 replaces them with pages.
 
 ### Docs
 - `CONTINUATION.md` no longer lists `/pages/Cover_Letter.md` as published; it answers 404 (it is excluded in `_config.yml`).
 
-Generated from umbrella `task/replace-old-cv-pdfs` (`6617f72`) with local edits to `_content/career/locales/hi.yaml`,
-`kk.yaml` and `_content_hi/**` (not committed in the umbrella yet): `_tools/career/expertise_pages.py` (9 pages),
-`_tools/render-articles.sh` (hi), `_tools/gen -what products` (hi, 4 pages). Old contact details were left as is
-(operator decision).
+Generated from umbrella branch `task/v214-cv-sources`: `_tools/career/expertise_pages.py` (the expertise tree is
+byte-identical to its output), `_tools/render-articles.sh` (hi), `_tools/gen -what products` (hi, 4 pages),
+`_tools/pdf/build-pdfs.sh` (15 CV PDFs), `_tools/cv_android` (2 PDFs), `_tools/gen` (`sitemap.xml`, without the
+`404.html` entry it adds). Old contact details were left as is (operator decision).
 
 ## [2.1.3] - 2026-12-27 (tag `v2.1.3`, commit `3ced8c4`)
 

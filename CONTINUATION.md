@@ -61,3 +61,13 @@ python3 scripts/verify-live-site.py --base https://milosvasic.ru \
 2. **Merged branches.** Delete or keep the merged branches described in section 3.
 3. **Other published non-page files.** `/assets/css/style.css.map` answered HTTP 200 on 2026-12-01 (`_config.yml` now sets `sourcemap: never`; re-measure). `/pages/Cover_Letter.md` is NOT published: it is in the `exclude` list of `_config.yml` and answers 404 (operator-confirmed 2026-12-27); an earlier revision of this document listed it as answering 200 on 2026-12-01. Decide whether anything else should stay public.
 4. **GitLab copy.** `gitlab.com/milos85vasic/milosvasic.ru` is not a declared upstream; on 2026-12-01 its `main` was an older commit contained in `main`. Decide whether to declare it, update it or leave it.
+
+## Native-language review pending (2026-12-27)
+
+No native speaker has reviewed these texts; they stay live by operator decision. Tracked as VSC-510 in the umbrella.
+
+| Text | Languages without a native review |
+|---|---|
+| Site and CV text | ar, be, es, hi, kk, ko |
+| Increment Loop entry | ar, be, de, es, fa, fr, hi, ja, kk, ko, ru, sr, tr, zh |
+| Svord Industries, second bullet | kk (shows the English text) |
