@@ -32,7 +32,7 @@ Through the career have been working on the various projects and with various cl
 
 ### Fulltime positions
 
-- [Harness](http://harness.io/) - Belgrade, Serbia (full-time), from 05/2021 until 12/2024, SDK Developer, Staff Software Engineer **[TECHNOLOGY: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby]**
+- [Harness](http://harness.io/) - Belgrade, Serbia (full-time), from 05/2021 until 07/2022, SDK Developer, Staff Software Engineer **[TECHNOLOGY: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby]**
 
 Some of the customers and partners: AWS, Google, banks. Lead developer of the Feature Flag SDK family for all major mobile platforms and beyond.
 
