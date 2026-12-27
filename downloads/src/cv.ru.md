@@ -26,6 +26,7 @@ GitHub: github.com/milos85vasic · Веб-сайт: https://milosvasic.ru
 - **Десктоп:** C++ (Qt, CMake/Ninja), Electron, Kotlin Multiplatform, Java (Swing/JavaFX), macOS (Swift)
 - **Веб:** React, Angular, TypeScript/JavaScript, HTML, CSS
 - **Работа с данными:** PostgreSQL, MySQL, SQLite, MongoDB, Redis, Firebase, Apache Kafka, RabbitMQ
+- **Инженер-программист (контракт, неполный рабочий день) — Increment Loop** (incrementloop.com), Белград, Сербия · 09/2023 – настоящее время. Приложение Yuno. *Технологии: Android, Kotlin.*
 - **Практики и инструменты:** REST, WebSockets, gRPC, SIP, Matrix, QUIC; CI/CD (GitHub Actions, Jenkins, CircleCI, Harness); Git; SonarQube; разработка с использованием ИИ
 
 ## Опыт работы

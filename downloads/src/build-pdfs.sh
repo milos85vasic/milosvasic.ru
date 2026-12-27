@@ -4,7 +4,7 @@
 #
 # Sources (canonical EN + translated variants produced by the HelixTranslate pipeline):
 #   cv.md  cv.sr.md  cv.ru.md
-#   cover-letter.md  cover-letter.sr.md  cover-letter.ru.md
+#   (the cover-letter sources were deleted 2026-12-27: no cover-letter PDFs are published)
 # Missing language sources are skipped with a warning (never fail the whole build).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -28,7 +28,6 @@ HTML
 # doc-base : output-base : title
 docs=(
   "cv:Milos_Vasic_CV:Milos Vasic — CV"
-  "cover-letter:Milos_Vasic_Cover_Letter:Milos Vasic — Cover Letter"
 )
 
 echo "Building localized PDFs (EN/SR/RU):"

@@ -19,6 +19,11 @@ Patch bump: content correction only; no feature, layout or style change. Builds 
   Hindi Android-Toolkit article (it had the half-transliterated "Android-टूलकिट").
 - Kazakh Svord Industries entry, second bullet (`exp.svord.b2`): the text had no verb. It now shows the English text
   as a fallback on the three Kazakh pages that carry it.
+- Increment Loop is back in the CV (Software Engineer, contract, part-time, Belgrade, 09/2023 - Present; the Yuno
+  application, Android and Kotlin; text from the old site): the Android and Mobile expertise pages in 15 languages,
+  the CV sources in `downloads/src` and the README. Harness ends 07/2022, so nothing overlaps Gelato or Svord.
+- The five legacy `downloads/src/cover-letter*.md` sources (they said "Most recently, at Harness (2020-2024)") are
+  deleted and dropped from `downloads/src/build-pdfs.sh`; no cover-letter PDF is published.
 
 ### Known gaps
 - The Kazakh Svord Industries second bullet is English until a native speaker supplies a correct translation.

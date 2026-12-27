@@ -66,6 +66,8 @@ Lead developer on key client projects in Serbia and the United Kingdom: Android 
 - [TN-TECH](https://tn-tech.co.rs/) - Novi Sad, Serbia (contract, part-time), from 03/2017, Head of Mobile Development **[TECHNOLOGY: Android, Java, Kotlin, C++, Qt]**
   - Globex Data (Canada and Switzerland): [Sekur](https://sekur.com/) (SekurMessenger), [SekurMail](https://mail.sekur.com), [SekurSuite](https://play.google.com/store/apps/details?id=ch.digitalsafe)
   - [BusRide](https://tn-tech.co.rs/pf/busride/) platform
+- [Increment Loop](https://incrementloop.com/) - Belgrade, Serbia (contract, part-time), from 09/2023, Software Engineer **[TECHNOLOGY: Android, Kotlin]**
+  - [Yuno](https://play.google.com/store/apps/details?id=com.gaiali.app)
 - Red Elf - Belgrade, Serbia (self-employed), from 04/2020, Founder **[TECHNOLOGY: Kotlin, Android]**
 - [HelixTrack](https://github.com/Helix-Track) **[TECHNOLOGY: C++, Shell, SQL, Postgres, Drogon, etc.]**
 - [Server Factory](https://github.com/Server-Factory) **[TECHNOLOGY: Java, Kotlin, Shell]**
