@@ -8,6 +8,30 @@ GitHub release `v<VERSION>`.
 Every 2.1.0 entry below is reconstructed from merged pull requests and commits between tag `v2.0.0` (`e8ea2b1`,
 2026-11-24) and `61d759b` (PR #23, 2026-12-21). PR numbers refer to `milos85vasic/milosvasic.ru`.
 
+## [2.1.5] - UNRELEASED (tag `v2.1.5` not created yet)
+
+The cover letter is now a page instead of a PDF (PR #35). It adds pages, which `docs/RELEASING.md` makes a minor bump;
+the patch number is an operator decision.
+
+### Added
+- `/cover-letter/` and `/cover-letter/<lang>/`: a cover letter for Android and mobile roles in 15 languages, linked from
+  the hero of every home page, with hreflang and sitemap alternates.
+
+### Removed
+- The 15 public cover-letter PDFs (`downloads/Milos_Vasic_Cover_Letter_*.pdf`) and `pages/Cover_Letter.md` (operator
+  decision 2026-12-27). Their URLs answer 404. The download chooser no longer offers a cover letter.
+
+### Fixed
+- The hero button carries the same name as the page it opens in Arabic, Belarusian, Hindi, Kazakh, Korean and Serbian.
+
+### Known gaps
+- The 14 translations are machine translations (HelixTranslate pipeline) with a correction pass by an agent. No native
+  speaker has reviewed them yet; they are listed in `CONTINUATION.md`.
+
+Generated from umbrella branch `task/v215-cover-letter-tooling`: `_tools/gen -what home` (15 home pages, byte-identical)
+and `_tools/gen` (`sitemap.xml`, without the `404.html` entry it adds). The cover-letter pages are edited directly in
+this repository.
+
 ## [2.1.4] - 2026-12-28 (tag `v2.1.4`, commit `832eead`)
 
 Patch bump: content correction only; no feature, layout or style change.

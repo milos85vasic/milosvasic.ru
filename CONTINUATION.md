@@ -2,10 +2,11 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-28 (version rows for 2.1.4; the rest was measured 2026-12-01) |
+| Last updated | 2026-12-28 (2.1.5 preparation; the rest was measured 2026-12-01) |
 | Repository | `milos85vasic/milosvasic.ru` on GitHub (public). Declared upstreams: `Upstreams/GitHub.sh` (the older name `milos85vasic/milosvasic.net.v2`, which redirects here) and `Upstreams/GitFlic.sh` (`milosvasic/milosvasic-net-v-2`) |
 | Production | https://milosvasic.ru, deployed by `.github/workflows/pages.yml` on every push to `main` |
-| Latest release | 2.1.4 (`VERSION`), released 2026-12-28 (Harness dates, Increment Loop, Hindi and Kazakh text; generated from umbrella branch `task/v214-cv-sources`, merged there as `6622eedb4675`): tag `v2.1.4` on `832eead` (PR #33 head) and its GitHub release were created first, then PR #33 was merged as `3b71d98` and deployed (Pages run 52196172182, success); previous tag `v2.1.3`. Shown in every page footer by `_plugins/mv_version.rb`. See `CHANGELOG.md`, `VERSIONS.md`, `docs/RELEASING.md` |
+| Next version | `VERSION` = 2.1.5 is prepared on branch `task/v2.1.5-cover-letter-android-mobile`. Create the tag and the GitHub release before merging (`docs/RELEASING.md`), or every page footer links to a 404 |
+| Latest release | 2.1.4, released 2026-12-28 (Harness dates, Increment Loop, Hindi and Kazakh text; generated from umbrella branch `task/v214-cv-sources`, merged there as `6622eedb4675`): tag `v2.1.4` on `832eead` (PR #33 head) and its GitHub release were created first, then PR #33 was merged as `3b71d98` and deployed (Pages run 52196172182, success); previous tag `v2.1.3`. Shown in every page footer by `_plugins/mv_version.rb`. See `CHANGELOG.md`, `VERSIONS.md`, `docs/RELEASING.md` |
 | Workable items | None tracked in this repository |
 | Roadmap item for this document | None (module-local governance only) |
 | Status | Jekyll static site, 15 languages |
@@ -58,7 +59,7 @@ python3 scripts/verify-live-site.py --base https://milosvasic.ru \
 
 1. **Unused deploy credential.** The Pages `build` job still names the environment `private-vault`. That environment (restricted to `main`) holds the secret `PRIVATE_VAULT_DEPLOY_KEY`, which no workflow step reads since `fb1ca3c`. Removing the secret, the environment or the reference, and revoking the matching deploy key, are operator actions; nothing was deleted.
 2. **Merged branches.** Delete or keep the merged branches described in section 3.
-3. **Other published non-page files.** `/assets/css/style.css.map` answered HTTP 200 on 2026-12-01 (`_config.yml` now sets `sourcemap: never`; re-measure). `/pages/Cover_Letter.md` is NOT published: it is in the `exclude` list of `_config.yml` and answers 404 (operator-confirmed 2026-12-27); an earlier revision of this document listed it as answering 200 on 2026-12-01. Decide whether anything else should stay public.
+3. **Other published non-page files.** `/assets/css/style.css.map` answered HTTP 200 on 2026-12-01 (`_config.yml` now sets `sourcemap: never`; re-measure). `/pages/Cover_Letter.md` was deleted in 2.1.5 and answers 404; the cover letter is the page `/cover-letter/`.
 4. **GitLab copy.** `gitlab.com/milos85vasic/milosvasic.ru` is not a declared upstream; on 2026-12-01 its `main` was an older commit contained in `main`. Decide whether to declare it, update it or leave it.
 
 ## Native-language review pending (2026-12-27)
@@ -70,3 +71,4 @@ No native speaker has reviewed these texts; they stay live by operator decision.
 | Site and CV text | ar, be, es, hi, kk, ko |
 | Increment Loop entry | ar, be, de, es, fa, fr, hi, ja, kk, ko, ru, sr, tr, zh |
 | Svord Industries, second bullet | kk (shows the English text) |
+| Cover letter (`/cover-letter/<lang>/`) | ar, be, de, es, fa, fr, hi, ja, kk, ko, ru, sr, tr, zh |
