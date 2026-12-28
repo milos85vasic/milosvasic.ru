@@ -2,10 +2,11 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-28 (version rows for 2.1.5; the rest was measured 2026-12-01) |
+| Last updated | 2026-12-28 (2.1.6 preparation; the rest was measured 2026-12-01) |
 | Repository | `milos85vasic/milosvasic.ru` on GitHub (public). Declared upstreams: `Upstreams/GitHub.sh` (the older name `milos85vasic/milosvasic.net.v2`, which redirects here) and `Upstreams/GitFlic.sh` (`milosvasic/milosvasic-net-v-2`) |
 | Production | https://milosvasic.ru, deployed by `.github/workflows/pages.yml` on every push to `main` |
-| Latest release | 2.1.5 (`VERSION`), released 2026-12-28 (cover letter as a page in 15 languages, cover-letter PDFs removed; generated from umbrella branch `task/v215-cover-letter-tooling`, which lands there with the pin bump): tag `v2.1.5` on `906a26c` (PR #35 head) and its GitHub release were created first, then PR #35 was merged as `300b2b0` and deployed (Pages run 52226385597, success); previous tag `v2.1.4`. Shown in every page footer by `_plugins/mv_version.rb`. See `CHANGELOG.md`, `VERSIONS.md`, `docs/RELEASING.md` |
+| Next version | `VERSION` = 2.1.6 is prepared on branch `task/v2.1.6-translation-corrections`. It needs the operator's approval; create the tag and the GitHub release before merging (`docs/RELEASING.md`), or every page footer links to a 404 |
+| Latest release | 2.1.5, released 2026-12-28 (cover letter as a page in 15 languages, cover-letter PDFs removed; generated from umbrella branch `task/v215-cover-letter-tooling`, which lands there with the pin bump): tag `v2.1.5` on `906a26c` (PR #35 head) and its GitHub release were created first, then PR #35 was merged as `300b2b0` and deployed (Pages run 52226385597, success); previous tag `v2.1.4`. Shown in every page footer by `_plugins/mv_version.rb`. See `CHANGELOG.md`, `VERSIONS.md`, `docs/RELEASING.md` |
 | Workable items | None tracked in this repository |
 | Roadmap item for this document | None (module-local governance only) |
 | Status | Jekyll static site, 15 languages |

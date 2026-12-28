@@ -8,6 +8,25 @@ GitHub release `v<VERSION>`.
 Every 2.1.0 entry below is reconstructed from merged pull requests and commits between tag `v2.0.0` (`e8ea2b1`,
 2026-11-24) and `61d759b` (PR #23, 2026-12-21). PR numbers refer to `milos85vasic/milosvasic.ru`.
 
+## [2.1.6] - UNRELEASED (tag `v2.1.6` not created yet)
+
+Patch bump: translation corrections only; no feature, layout or style change. They follow the per-language review of
+2026-12-28 (umbrella PR #244).
+
+### Fixed
+- Cover letter in German, Persian, Kazakh, Korean and Turkish, the five languages that failed the review: grammar, wrong
+  meanings (Persian said "four closed ecosystems") and job titles left in English.
+- Cover letter in Arabic, Belarusian, Russian and Japanese: the same kinds of error, which the review had rated as minor.
+- German CV PDF: three jobs were called "befristet" (fixed-term); they are "auf Vertragsbasis" (contract). The Increment
+  Loop entry on the German Android and Mobile pages has the same wording.
+- Japanese CV PDF: two jobs were called 契約社員 (fixed-term employee); they are 契約 (contract).
+
+### Known gaps
+- Part of the corrections are hand edits taken from the review, because the translation engine gave no usable text for
+  them. Canon 11.4.256(e) asks for every correction to go through the engine. The umbrella record
+  `docs/qa/translation-review-2026-12-28-v2.1.6/` marks each string as engine output, adapted or post-edit.
+- No native speaker has reviewed the 14 translations yet; they are listed in `CONTINUATION.md`.
+
 ## [2.1.5] - 2026-12-28 (tag `v2.1.5`, commit `906a26c`)
 
 The cover letter is now a page instead of a PDF (PR #35). It adds pages, which `docs/RELEASING.md` makes a minor bump;
