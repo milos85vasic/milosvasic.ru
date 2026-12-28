@@ -8,6 +8,29 @@ GitHub release `v<VERSION>`.
 Every 2.1.0 entry below is reconstructed from merged pull requests and commits between tag `v2.0.0` (`e8ea2b1`,
 2026-11-24) and `61d759b` (PR #23, 2026-12-21). PR numbers refer to `milos85vasic/milosvasic.ru`.
 
+## [2.1.6] - UNRELEASED (tag `v2.1.6` not created yet)
+
+Patch bump: translation corrections only; no feature, layout or style change. They come from the per-language review of
+2026-12-28 (umbrella PR #244). By operator decision of 2026-12-28 only corrections with text from the translation engine
+are included, and only in letters that pass both AI reviewers. Of these 26 strings, 22 are whole engine strings; in the
+other 4, engine words were put into the existing sentence.
+
+### Fixed
+- Cover letter in Arabic, Belarusian, Japanese, Persian, Russian and Turkish: 20 strings, among them the Persian "four
+  closed ecosystems", which now says package ecosystems.
+- German CV PDF: three jobs were called "befristet" (fixed-term); they are "auf Vertragsbasis" (contract). The Increment
+  Loop entry on the German Android and Mobile pages has the same wording.
+- Japanese CV PDF: two jobs were called 契約社員 (fixed-term employee); they are 契約 (contract).
+
+### Known gaps
+- The German, Kazakh and Korean letters are unchanged since 2.1.5. They have a FAIL in the translation review, and their
+  corrections wait for a working translation route.
+- 48 corrections are held back: 40 hand edits, and 8 engine strings for the German and Korean letters. The six changed
+  letters therefore keep some errors too. The umbrella record `docs/qa/translation-review-2026-12-28-v2.1.6/` lists
+  every string.
+- The Spanish, French, Hindi, Serbian and Chinese letters are unchanged and have some of the same defects.
+- No native speaker has reviewed the 14 translations yet; they are listed in `CONTINUATION.md`.
+
 ## [2.1.5] - 2026-12-28 (tag `v2.1.5`, commit `906a26c`)
 
 The cover letter is now a page instead of a PDF (PR #35). It adds pages, which `docs/RELEASING.md` makes a minor bump;
