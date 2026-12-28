@@ -28,7 +28,7 @@ The cover letter is now a page instead of a PDF.
   speaker has reviewed them yet; they are listed in `CONTINUATION.md`.
 
 Generated from umbrella branch `task/v215-cover-letter-tooling`: `_tools/gen -what home` (15 home pages, byte-identical)
-and `_tools/gen` (`sitemap.xml`, without the `404.html` entry it adds). The cover-letter pages are written by hand in
+and `_tools/gen` (`sitemap.xml`, without the `404.html` entry it adds). The cover-letter pages are edited directly in
 this repository.
 
 ## [2.1.4] - 2026-12-28 (tag `v2.1.4`, commit `832eead`)
