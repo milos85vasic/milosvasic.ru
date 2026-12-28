@@ -2,11 +2,10 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-27 (2.1.4 preparation; the rest was measured 2026-12-01) |
+| Last updated | 2026-12-28 (version rows for 2.1.4; the rest was measured 2026-12-01) |
 | Repository | `milos85vasic/milosvasic.ru` on GitHub (public). Declared upstreams: `Upstreams/GitHub.sh` (the older name `milos85vasic/milosvasic.net.v2`, which redirects here) and `Upstreams/GitFlic.sh` (`milosvasic/milosvasic-net-v-2`) |
 | Production | https://milosvasic.ru, deployed by `.github/workflows/pages.yml` on every push to `main` |
-| Next version | `VERSION` = 2.1.4 is prepared on branch `task/v2.1.4-content-patch`. Create the tag and the GitHub release before merging (`docs/RELEASING.md`), or every page footer links to a 404 |
-| Latest release | 2.1.3 (`VERSION`), released 2026-12-27 (current CV at the old English CV URL, the FULL CV PDF removed, Hindi "Android-Toolkit" spelling; generated from umbrella branch `task/replace-old-cv-pdfs`, merged there as `533b8b4bf46f`): tag `v2.1.3` on `3ced8c4` (PR #31 head) and its GitHub release were created first, then PR #31 was merged as `02d42fb` and deployed (Pages run 52139383603, success); previous tag `v2.1.2`. Shown in every page footer by `_plugins/mv_version.rb`. See `CHANGELOG.md`, `VERSIONS.md`, `docs/RELEASING.md` |
+| Latest release | 2.1.4 (`VERSION`), released 2026-12-28 (Harness dates, Increment Loop, Hindi and Kazakh text; generated from umbrella branch `task/v214-cv-sources`, merged there as `6622eedb4675`): tag `v2.1.4` on `832eead` (PR #33 head) and its GitHub release were created first, then PR #33 was merged as `3b71d98` and deployed (Pages run 52196172182, success); previous tag `v2.1.3`. Shown in every page footer by `_plugins/mv_version.rb`. See `CHANGELOG.md`, `VERSIONS.md`, `docs/RELEASING.md` |
 | Workable items | None tracked in this repository |
 | Roadmap item for this document | None (module-local governance only) |
 | Status | Jekyll static site, 15 languages |
