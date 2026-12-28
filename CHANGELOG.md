@@ -22,9 +22,10 @@ Patch bump: translation corrections only; no feature, layout or style change. Th
 - Japanese CV PDF: two jobs were called 契約社員 (fixed-term employee); they are 契約 (contract).
 
 ### Known gaps
-- Part of the corrections are hand edits taken from the review, because the translation engine gave no usable text for
-  them. Canon 11.4.256(e) asks for every correction to go through the engine. The umbrella record
-  `docs/qa/translation-review-2026-12-28-v2.1.6/` marks each string as engine output, adapted or post-edit.
+- More than half of the corrected strings are hand edits, most of them taken from the review. The project rules (canon
+  11.4.255 and 11.4.256) forbid hand edits of translations. The umbrella record
+  `docs/qa/translation-review-2026-12-28-v2.1.6/` marks each string and explains why.
+- The Spanish, French, Hindi, Serbian and Chinese letters are unchanged and still have some of the same defects.
 - No native speaker has reviewed the 14 translations yet; they are listed in `CONTINUATION.md`.
 
 ## [2.1.5] - 2026-12-28 (tag `v2.1.5`, commit `906a26c`)
