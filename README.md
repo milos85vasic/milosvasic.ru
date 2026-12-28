@@ -32,11 +32,11 @@ Through the career have been working on the various projects and with various cl
 
 ### Fulltime positions
 
+- Gelato - Oslo, Norway (full-time, remote), from 07/2022 until 07/2023, Mobile Developer (React Native) **[TECHNOLOGY: React Native, TypeScript]**
+
 - [Harness](http://harness.io/) - Belgrade, Serbia (full-time), from 05/2021 until 07/2022, SDK Developer, Staff Software Engineer **[TECHNOLOGY: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby]**
 
 Some of the customers and partners: AWS, Google, banks. Lead developer of the Feature Flag SDK family for all major mobile platforms and beyond.
-
-- Gelato - Oslo, Norway (full-time, remote), from 07/2022 until 07/2023, Mobile Developer (React Native) **[TECHNOLOGY: React Native, TypeScript]**
 
 - Enreach (formerly Summa) - Belgrade, Serbia (full-time), from 02/2020 until 05/2021, Lead Android Developer **[TECHNOLOGY: Android, Kotlin, Java]**
 

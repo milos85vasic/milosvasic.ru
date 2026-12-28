@@ -24,6 +24,7 @@ Patch bump: content correction only; no feature, layout or style change.
   the 15 CV PDFs, the Android and AI CV PDFs, the CV sources in `downloads/src` and the README.
 - Harness ends 07/2022, not 12/2024, on every expertise page, in every CV PDF and in the README, so it no longer
   overlaps Gelato (07/2022 - 07/2023).
+- Gelato is listed above Harness in the CV PDFs, `downloads/src` and the README, because it is the more recent job.
 - The five legacy `downloads/src/cover-letter*.md` sources (they said "Most recently, at Harness (2020-2024)") are
   deleted and dropped from `downloads/src/build-pdfs.sh`.
 
