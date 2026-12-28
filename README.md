@@ -32,11 +32,11 @@ Through the career have been working on the various projects and with various cl
 
 ### Fulltime positions
 
-- [Harness](http://harness.io/) - Belgrade, Serbia (full-time), from 05/2021 until 12/2024, SDK Developer, Staff Software Engineer **[TECHNOLOGY: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby]**
+- Gelato - Oslo, Norway (full-time, remote), from 07/2022 until 07/2023, Mobile Developer (React Native) **[TECHNOLOGY: React Native, TypeScript]**
+
+- [Harness](http://harness.io/) - Belgrade, Serbia (full-time), from 05/2021 until 07/2022, SDK Developer, Staff Software Engineer **[TECHNOLOGY: Android, iOS, Flutter, React Native, TypeScript, JavaScript, Java, Kotlin, Swift, Go, Ruby]**
 
 Some of the customers and partners: AWS, Google, banks. Lead developer of the Feature Flag SDK family for all major mobile platforms and beyond.
-
-- Gelato - Oslo, Norway (full-time, remote), from 07/2022 until 07/2023, Mobile Developer (React Native) **[TECHNOLOGY: React Native, TypeScript]**
 
 - Enreach (formerly Summa) - Belgrade, Serbia (full-time), from 02/2020 until 05/2021, Lead Android Developer **[TECHNOLOGY: Android, Kotlin, Java]**
 
@@ -66,6 +66,8 @@ Lead developer on key client projects in Serbia and the United Kingdom: Android 
 - [TN-TECH](https://tn-tech.co.rs/) - Novi Sad, Serbia (contract, part-time), from 03/2017, Head of Mobile Development **[TECHNOLOGY: Android, Java, Kotlin, C++, Qt]**
   - Globex Data (Canada and Switzerland): [Sekur](https://sekur.com/) (SekurMessenger), [SekurMail](https://mail.sekur.com), [SekurSuite](https://play.google.com/store/apps/details?id=ch.digitalsafe)
   - [BusRide](https://tn-tech.co.rs/pf/busride/) platform
+- [Increment Loop](https://incrementloop.com/) - Belgrade, Serbia (contract, part-time), from 09/2023, Software Engineer **[TECHNOLOGY: Android, Kotlin]**
+  - [Yuno](https://play.google.com/store/apps/details?id=com.gaiali.app)
 - Red Elf - Belgrade, Serbia (self-employed), from 04/2020, Founder **[TECHNOLOGY: Kotlin, Android]**
 - [HelixTrack](https://github.com/Helix-Track) **[TECHNOLOGY: C++, Shell, SQL, Postgres, Drogon, etc.]**
 - [Server Factory](https://github.com/Server-Factory) **[TECHNOLOGY: Java, Kotlin, Shell]**
