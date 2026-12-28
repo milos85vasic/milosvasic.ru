@@ -10,22 +10,23 @@ Every 2.1.0 entry below is reconstructed from merged pull requests and commits b
 
 ## [2.1.6] - UNRELEASED (tag `v2.1.6` not created yet)
 
-Patch bump: translation corrections only; no feature, layout or style change. They follow the per-language review of
-2026-12-28 (umbrella PR #244).
+Patch bump: translation corrections only; no feature, layout or style change. They come from the per-language review of
+2026-12-28 (umbrella PR #244). Only corrections produced by the translation engine are included (operator decision
+2026-12-28); the hand edits proposed for the other errors are held back.
 
 ### Fixed
-- Cover letter in German, Persian, Kazakh, Korean and Turkish, the five languages that failed the review: grammar, wrong
-  meanings (Persian said "four closed ecosystems") and job titles left in English.
-- Cover letter in Arabic, Belarusian, Russian and Japanese: the same kinds of error, which the review had rated as minor.
+- Cover letter in Arabic, Belarusian, German, Japanese, Korean, Persian, Russian and Turkish: 28 strings, among them the
+  Persian "four closed ecosystems", which now says package ecosystems.
 - German CV PDF: three jobs were called "befristet" (fixed-term); they are "auf Vertragsbasis" (contract). The Increment
   Loop entry on the German Android and Mobile pages has the same wording.
 - Japanese CV PDF: two jobs were called 契約社員 (fixed-term employee); they are 契約 (contract).
 
 ### Known gaps
-- More than half of the corrected strings are hand edits, most of them taken from the review. The project rules (canon
-  11.4.255 and 11.4.256) forbid hand edits of translations. The umbrella record
-  `docs/qa/translation-review-2026-12-28-v2.1.6/` marks each string and explains why.
-- The Spanish, French, Hindi, Serbian and Chinese letters are unchanged and still have some of the same defects.
+- 40 corrections are not in this release, including all 15 for the Kazakh letter, which is unchanged. The German,
+  Persian, Kazakh, Korean and Turkish letters therefore keep errors that the review found; the German, Kazakh and Korean
+  letters still have a FAIL from one of the two AI reviewers, for errors that 2.1.5 has too. The umbrella record
+  `docs/qa/translation-review-2026-12-28-v2.1.6/` lists every string.
+- The Spanish, French, Hindi, Serbian and Chinese letters are unchanged and have some of the same defects.
 - No native speaker has reviewed the 14 translations yet; they are listed in `CONTINUATION.md`.
 
 ## [2.1.5] - 2026-12-28 (tag `v2.1.5`, commit `906a26c`)
