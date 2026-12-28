@@ -8,7 +8,7 @@ GitHub release `v<VERSION>`.
 Every 2.1.0 entry below is reconstructed from merged pull requests and commits between tag `v2.0.0` (`e8ea2b1`,
 2026-11-24) and `61d759b` (PR #23, 2026-12-21). PR numbers refer to `milos85vasic/milosvasic.ru`.
 
-## [2.1.5] - UNRELEASED (tag `v2.1.5` not created yet)
+## [2.1.5] - 2026-12-28 (tag `v2.1.5`, commit `906a26c`)
 
 The cover letter is now a page instead of a PDF (PR #35). It adds pages, which `docs/RELEASING.md` makes a minor bump;
 the patch number is an operator decision.
@@ -27,6 +27,7 @@ the patch number is an operator decision.
 ### Known gaps
 - The 14 translations are machine translations (HelixTranslate pipeline) with a correction pass by an agent. No native
   speaker has reviewed them yet; they are listed in `CONTINUATION.md`.
+- The language switcher on a cover-letter page opens the home page of the chosen language, not the letter.
 
 Generated from umbrella branch `task/v215-cover-letter-tooling`: `_tools/gen -what home` (15 home pages, byte-identical)
 and `_tools/gen` (`sitemap.xml`, without the `404.html` entry it adds). The cover-letter pages are edited directly in
