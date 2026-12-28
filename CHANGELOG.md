@@ -10,7 +10,8 @@ Every 2.1.0 entry below is reconstructed from merged pull requests and commits b
 
 ## [2.1.5] - UNRELEASED (tag `v2.1.5` not created yet)
 
-The cover letter is now a page instead of a PDF.
+The cover letter is now a page instead of a PDF (PR #35). It adds pages, which `docs/RELEASING.md` makes a minor bump;
+the patch number is an operator decision.
 
 ### Added
 - `/cover-letter/` and `/cover-letter/<lang>/`: a cover letter for Android and mobile roles in 15 languages, linked from

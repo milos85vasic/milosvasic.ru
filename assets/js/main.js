@@ -51,6 +51,10 @@
     document.querySelectorAll('[data-expertise-link]').forEach(function (el) {
       el.setAttribute('href', shown === 'en' ? '/expertise/' : '/expertise/' + shown + '/');
     });
+    // Same for the cover letter: `/` shows its label in the visitor's language.
+    document.querySelectorAll('a[data-i18n="hero.cl"]').forEach(function (el) {
+      el.setAttribute('href', shown === 'en' ? '/cover-letter/' : '/cover-letter/' + shown + '/');
+    });
     root.setAttribute('lang', code);
     root.setAttribute('dir', (code === 'ar' || code === 'fa' || code === 'he') ? 'rtl' : 'ltr');
     if (langBtn) langBtn.textContent = code.toUpperCase();
