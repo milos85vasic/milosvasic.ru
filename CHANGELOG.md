@@ -8,6 +8,20 @@ GitHub release `v<VERSION>`.
 Every 2.1.0 entry below is reconstructed from merged pull requests and commits between tag `v2.0.0` (`e8ea2b1`,
 2026-11-24) and `61d759b` (PR #23, 2026-12-21). PR numbers refer to `milos85vasic/milosvasic.ru`.
 
+## [2.1.7] - UNRELEASED (tag `v2.1.7` not created yet)
+
+Patch bump: one job title in one PDF; no page, layout or style change.
+
+### Fixed
+- AI Engineer CV PDF (`downloads/Milos_Vasic_CV_AI_Engineer_EN.pdf`): the youngculture AG job is now titled "Senior
+  Software Engineer, mobile team", as in the career profile and the Android CV. It said "Senior Software Engineer"
+  (operator decision of 2026-12-28; the CV script reads the title from the profile since umbrella PR #248).
+
+### Known gaps
+- The same PDF names www.milosvasic.net/products/ as the source of its diagrams. That address answers 404; the single
+  product pages work.
+- Its Gelato and Deploy Inc. entries say little more than the job title.
+
 ## [2.1.6] - 2026-12-28 (tag `v2.1.6`, commit `467e5a7`)
 
 Patch bump: translation corrections only; no feature, layout or style change. They come from the per-language review of
