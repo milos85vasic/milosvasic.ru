@@ -8,7 +8,7 @@ GitHub release `v<VERSION>`.
 Every 2.1.0 entry below is reconstructed from merged pull requests and commits between tag `v2.0.0` (`e8ea2b1`,
 2026-11-24) and `61d759b` (PR #23, 2026-12-21). PR numbers refer to `milos85vasic/milosvasic.ru`.
 
-## [2.1.7] - UNRELEASED (tag `v2.1.7` not created yet)
+## [2.1.7] - 2026-12-29 (tag `v2.1.7`, commit `8a9cb98`)
 
 Patch bump: one job title in one PDF; no page, layout or style change.
 
