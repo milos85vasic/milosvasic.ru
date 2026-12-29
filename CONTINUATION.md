@@ -2,10 +2,11 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-28 (version rows for 2.1.6; the rest was measured 2026-12-01) |
+| Last updated | 2026-12-29 (2.1.7 preparation; the rest was measured 2026-12-01) |
 | Repository | `milos85vasic/milosvasic.ru` on GitHub (public). Declared upstreams: `Upstreams/GitHub.sh` (the older name `milos85vasic/milosvasic.net.v2`, which redirects here) and `Upstreams/GitFlic.sh` (`milosvasic/milosvasic-net-v-2`) |
 | Production | https://milosvasic.ru, deployed by `.github/workflows/pages.yml` on every push to `main` |
-| Latest release | 2.1.6 (`VERSION`), released 2026-12-28 (26 translation corrections in six cover letters, the German and Japanese CV PDFs and two German pages; the German, Kazakh and Korean letters are unchanged and still fail the translation review; CV sources on umbrella branch `task/v216-translation-corrections`, which lands there with the pin bump): tag `v2.1.6` on `467e5a7` (PR #37 head) and its GitHub release were created first, then PR #37 was merged as `7c5c3ca` and deployed (Pages run 52408377245, success); previous tag `v2.1.5`. Shown in every page footer by `_plugins/mv_version.rb`. See `CHANGELOG.md`, `VERSIONS.md`, `docs/RELEASING.md` |
+| Next version | `VERSION` = 2.1.7 is prepared on branch `task/v2.1.7-ai-cv-title`. It needs the operator's approval; create the tag and the GitHub release before merging (`docs/RELEASING.md`), or every page footer links to a 404 |
+| Latest release | 2.1.6, released 2026-12-28 (26 translation corrections in six cover letters, the German and Japanese CV PDFs and two German pages; the German, Kazakh and Korean letters are unchanged and still fail the translation review; CV sources on umbrella branch `task/v216-translation-corrections`, which lands there with the pin bump): tag `v2.1.6` on `467e5a7` (PR #37 head) and its GitHub release were created first, then PR #37 was merged as `7c5c3ca` and deployed (Pages run 52408377245, success); previous tag `v2.1.5`. Shown in every page footer by `_plugins/mv_version.rb`. See `CHANGELOG.md`, `VERSIONS.md`, `docs/RELEASING.md` |
 | Workable items | None tracked in this repository |
 | Roadmap item for this document | None (module-local governance only) |
 | Status | Jekyll static site, 15 languages |

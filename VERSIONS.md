@@ -9,6 +9,7 @@ Upstreams (from `Upstreams/*.sh`): `github` = `git@github.com:milos85vasic/milos
 
 | Version | Date | Tag | Commit (tagged PR head; merge commit is added in the follow-up PR) | GitHub release | github | gitflic |
 |---|---|---|---|---|---|---|
+| 2.1.7 | PLANNED | not created (UNTAGGED) | to be the final PR head | not created | - | - |
 | 2.1.6 | 2026-12-28 | `v2.1.6` (annotated, tag object `93adb00a655d9076e34e089cf29a4f6c4d2c78f0`) | `467e5a74e19e48b88d2a1a869ba570980de47aa8` (PR #37 head); merge commit `7c5c3cae658a352b1d8f50f50bf78cc3c0567377` | [v2.1.6](https://github.com/milos85vasic/milosvasic.ru/releases/tag/v2.1.6), published 2026-12-28T23:27:00Z | tag present (read back 2026-12-28) | tag present (read back 2026-12-28) |
 | 2.1.5 | 2026-12-28 | `v2.1.5` (annotated, tag object `8aa464a9f32a330d0a34e9e1c88daaf5804379ab`) | `906a26c6fe3ab5fe37c0fe4666ee41a783163eed` (PR #35 head); merge commit `300b2b0a14f38a976cc59fc4c265fafc99e2e0b5` | [v2.1.5](https://github.com/milos85vasic/milosvasic.ru/releases/tag/v2.1.5), published 2026-12-28T04:43:44Z | tag present (read back 2026-12-28) | tag present (read back 2026-12-28) |
 | 2.1.4 | 2026-12-28 | `v2.1.4` (annotated, tag object `51f9ac603799eb993015d055282c1bbfd2dbe2e6`) | `832eead30cffbfb7b25126b9628672e5bddf7e3f` (PR #33 head); merge commit `3b71d98ea189305b25c75f3fef3354d80c507c0d` | [v2.1.4](https://github.com/milos85vasic/milosvasic.ru/releases/tag/v2.1.4), published 2026-12-28T00:36:05Z | tag present (read back 2026-12-28) | tag present (read back 2026-12-28) |
