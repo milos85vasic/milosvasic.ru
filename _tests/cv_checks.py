@@ -6,6 +6,8 @@ Checks (each prints PASS/FAIL lines and a final verdict):
   chronology  in each of the 15 language CVs Leica Geosystems ends 01/2020, Harness ends 07/2022 and
               Svord Industries, Enreach and Increment Loop are present
   years       no CV PDF (and no downloads/src/cv*.md) states the 16-years claim in any language; the PDFs state 15+
+  pages       no expertise page (expertise/**, hub and areas in 15 languages, 165 files) states the 16-years claim,
+              in text, meta description or JSON-LD (needs --root or the default downloads/.. as site root)
   hindi       the old Hindi spelling of Android is absent from site sources and from the Hindi PDFs
 
 Usage:
@@ -188,8 +190,21 @@ def run(args):
     if not cvs:
         print("CANNOT RUN: no CV PDFs under %s" % d)
         return 2
-    checks = args.checks or ["links", "chronology", "years", "hindi"]
+    checks = args.checks or ["links", "chronology", "years", "pages", "hindi"]
     fails = 0
+    if "pages" in checks:
+        root = args.root or os.path.dirname(os.path.abspath(d))
+        pages = sorted(glob.glob(os.path.join(root, "expertise", "**", "index.html"), recursive=True)
+                       + glob.glob(os.path.join(root, "??", "expertise", "**", "index.html"), recursive=True))
+        if len(pages) != 165:
+            print("FAIL pages: %d expertise pages found under %s, expected 165" % (len(pages), root)); fails += 1
+        for p in pages:
+            bad = years_findings(open(p, encoding="utf-8").read(), need15=False)
+            rel = os.path.relpath(p, root)
+            if bad:
+                print("FAIL pages %s: %s" % (rel, "; ".join(bad))); fails += 1
+        if not fails:
+            print("PASS pages: %d expertise pages, no 16-years claim" % len(pages))
     if "chronology" in checks:
         for l in LANGS:
             p = os.path.join(d, "Milos_Vasic_CV_%s.pdf" % l)
@@ -274,18 +289,21 @@ def selftest():
     assert years_findings("Over 16+ years, 15+ years"), "16+ next to 15 must still be caught"
     assert years_findings("Android 15 AOSP 15 04/2016") == ["does not state the 15-years claim"], "platform 15 is not the claim"
     assert years_findings("Over 15 years since 2016 and 03/2016") == [], "dates must not trip the check"
+    assert years_findings('<p class="mv-expertise-stat">15 languages · 10 areas · 16 years shipping</p>', need15=False), "hub stat 16 must be caught"
+    assert years_findings('"description": "tooling. 16+ years shipping production software"', need15=False), "JSON-LD 16+ must be caught"
+    assert not years_findings('<p>15 languages · 10 areas · 15 years shipping</p> Android 16', need15=False), "15 years / Android 16 pass"
     d = tempfile.mkdtemp()
     open(os.path.join(d, "a.md"), "w", encoding="utf-8").write("text " + HI_OLD)
     assert hindi_findings(d, []), "old Hindi spelling must be caught"
     open(os.path.join(d, "a.md"), "w", encoding="utf-8").write("text " + HI_NEW)
     assert not hindi_findings(d, []), "new spelling must pass"
-    print("selftest PASS (24 assertions, 12 of them mutations that must fail)")
+    print("selftest PASS (27 assertions, 14 of them mutations that must fail)")
     return 0
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("checks", nargs="*", choices=["links", "chronology", "years", "hindi"])
+    ap.add_argument("checks", nargs="*", choices=["links", "chronology", "years", "pages", "hindi"])
     ap.add_argument("--dir", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "downloads"))
     ap.add_argument("--base")
     ap.add_argument("--root")
