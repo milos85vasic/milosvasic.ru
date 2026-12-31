@@ -174,3 +174,6 @@ The module is found via `$CONTAINERS_DIR`, else `../submodules/containers` (umbr
 clone has neither, so a given flag is refused (exit 2), not ignored. Proof:
 `bash _container/verify-runner-flag.sh` and `--prove-failure`. Runners without a compose implementation
 (for example `cri-o`, `lxd`, `kubernetes`) are refused for this use.
+
+## Security headers
+GitHub Pages cannot send HSTS/CSP/X-Frame-Options/Referrer-Policy; see [`docs/SECURITY-HEADERS.md`](docs/SECURITY-HEADERS.md).
