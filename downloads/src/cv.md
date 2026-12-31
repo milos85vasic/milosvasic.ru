@@ -9,7 +9,7 @@ Spoken languages: Serbian (native), English (C2), Russian (basic)
 
 ## Summary
 
-Software engineer with 16+ years of professional experience (since 2009) across the full software development lifecycle — planning, development, team leadership, and deployment. Deep specialization in SDK and platform engineering for mobile, backend, desktop, and web. Proven record delivering stable, high-performance, developer-facing software for enterprise customers and partners including AWS, Google, Bosch, and Leica Geosystems. Author of the book *Fundamental Kotlin*, and creator of 240+ open-source repositories across five organizations.
+Software engineer with 15+ years of professional experience (since 2009) across the full software development lifecycle — planning, development, team leadership, and deployment. Deep specialization in SDK and platform engineering for mobile, backend, desktop, and web. Proven record delivering stable, high-performance, developer-facing software for enterprise customers and partners including AWS, Google, Bosch, and Leica Geosystems. Author of the book *Fundamental Kotlin*, and creator of 240+ open-source repositories across five organizations.
 
 ## Why hire me — strengths
 

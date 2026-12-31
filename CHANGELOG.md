@@ -8,6 +8,16 @@ GitHub release `v<VERSION>`.
 Every 2.1.0 entry below is reconstructed from merged pull requests and commits between tag `v2.0.0` (`e8ea2b1`,
 2026-11-24) and `61d759b` (PR #23, 2026-12-21). PR numbers refer to `milos85vasic/milosvasic.ru`.
 
+## [Unreleased]
+
+CV wording only; `VERSION` is unchanged (no tag or release was created; a 2.1.9 patch release needs the operator's approval, see `docs/RELEASING.md`).
+
+### Fixed
+- 15 language CV PDFs plus the Android / mobile full-stack CV PDF said "16+ years" ("Over 16 years", "Über 16 Jahre", 16年, ...). Operator ruling D-1: the wording is "15+ years" (the AI Engineer CV, the page description and `_config.yml` already said it). Rebuilt from the corrected sources with the repo's own scripts; for each PDF the extracted text differs from the old one in exactly that one line. `downloads/src/cv*.md` corrected too. The site pages' `assets/js/i18n.js` and `expertise/` pages still say 16+ and are NOT part of this change (open item).
+
+### Added
+- `_tests/cv_checks.py` check `years`: fails when any CV PDF, or any `downloads/src/cv*.md`, states the 16-years claim in any language, or when a PDF lacks the 15-years claim; selftest now has 12 mutations.
+
 ## [2.1.8] - 2026-12-31 (tag `v2.1.8`, commit `3fd1596`, merge commit `a131774`)
 
 Release: https://github.com/milos85vasic/milosvasic.ru/releases/tag/v2.1.8 (published 2026-12-31T20:20:14Z); merged as PR #41 (`a131774bda51bd699684c7b05a84bdf35bf6b4cd`), deployed by Pages run 53032375368 (success).

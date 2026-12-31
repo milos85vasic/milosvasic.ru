@@ -23,7 +23,7 @@ merge (step 8). Agents may merge a pull request after an independent review GO.
    served); PDFs under `downloads/` start with `%PDF`; no dead internal links; `404.html` present and noindex.
    Also run the CV/PDF checks (they need `pdftotext` and `python3` with `pypdf`; nothing in `_tests/` is published):
    `python3 _tests/cv_checks.py --selftest && python3 _tests/cv_checks.py` (exit 0 pass, 1 finding, 2 could not run;
-   2 is never a pass). They assert that every URL printed or linked in every CV PDF answers 200, that each of the 15
+   2 is never a pass). They assert that every URL printed or linked in every CV PDF answers 200, that no CV states the retired "16 years" claim (`years`; the wording is "15+ years") and that each of the 15
    language CVs shows Leica Geosystems ending 01/2020, Harness ending 07/2022 and Svord Industries, Enreach and Increment
    Loop, and that the old Hindi spelling of Android (see `HI_OLD` in the script) appears nowhere in the sources or the
    Hindi PDFs. A release that touches a PDF or a Hindi text must pass all three.
