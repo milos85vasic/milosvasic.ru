@@ -1,0 +1,3 @@
+FAIL links 404 https://www.milosvasic.net/products/ (in 1 PDF)
+     in: Milos_Vasic_CV_AI_Engineer_EN.pdf
+VERDICT: FAIL (1 finding(s))

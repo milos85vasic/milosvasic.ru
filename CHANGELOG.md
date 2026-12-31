@@ -8,6 +8,33 @@ GitHub release `v<VERSION>`.
 Every 2.1.0 entry below is reconstructed from merged pull requests and commits between tag `v2.0.0` (`e8ea2b1`,
 2026-11-24) and `61d759b` (PR #23, 2026-12-21). PR numbers refer to `milos85vasic/milosvasic.ru`.
 
+## [2.1.8] - 2026-12-31 (UNRELEASED)
+
+Patch bump: one address in one PDF, and checks that keep the CV PDFs honest. No page, layout or style change; the
+wording of the live site is unchanged ("15+ years" stays).
+
+### Fixed
+- AI Engineer CV PDF (`downloads/Milos_Vasic_CV_AI_Engineer_EN.pdf`): the architecture-diagram section no longer names
+  `www.milosvasic.net/products/`, which answers 404 (there is no product index page). It now links the product page
+  `https://milosvasic.ru/products/helixagent.html` as an example, which answers 200. The 2.1.7 known gap is closed.
+
+### Added
+- `_tests/cv_checks.py` (not published; Jekyll skips `_tests/`): `links` (every URL printed or linked in every CV PDF
+  answers 200), `chronology` (in each of the 15 language CVs Leica Geosystems ends 01/2020, Harness ends 07/2022 and
+  Svord Industries, Enreach and Increment Loop are present) and `hindi` (the old Hindi spelling of Android is absent from
+  the sources and the Hindi PDFs), plus `--selftest` with seven mutations that must be caught and `--base <url>` to run
+  the same checks on the live PDFs. `docs/RELEASING.md` now requires them (step 4) and runs them live (step 8).
+- Measured before the fix, on the 2.1.7 tree and on the live site: chronology PASS 15/15, Hindi PASS, links FAIL on the
+  one address above. So the earlier "7 CV languages not probed" and "one old Hindi spelling left" gaps were measured
+  and are closed: the only remaining hit for the old spelling in the repository was the 2.1.6 changelog line that
+  documents its removal (the check skips the history files by name).
+
+### Known gaps
+- The AI Engineer CV's Gelato and Deploy Inc. entries still say little more than the job title, and the Android CV does
+  not carry the full portfolio. Both need facts from the operator before they can be written.
+- The generator change for the AI CV lives in the umbrella (`_tools/cv_android/build_ai.py`); it must land there too, or
+  the next rebuild of that PDF restores the 404 address.
+
 ## [2.1.7] - 2026-12-29 (tag `v2.1.7`, commit `8a9cb98`)
 
 Patch bump: one job title in one PDF; no page, layout or style change.

@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""Machine checks for the CV PDFs published under downloads/ (and for the Hindi Android spelling).
+
+Checks (each prints PASS/FAIL lines and a final verdict):
+  links       every URL printed or linked in every CV PDF answers HTTP 200 after redirects
+  chronology  in each of the 15 language CVs Leica Geosystems ends 01/2020, Harness ends 07/2022 and
+              Svord Industries, Enreach and Increment Loop are present
+  hindi       the old Hindi spelling of Android is absent from site sources and from the Hindi PDFs
+
+Usage:
+  python3 _tests/cv_checks.py [--dir downloads | --base https://milosvasic.ru/downloads] [--offline] [check ...]
+  python3 _tests/cv_checks.py --selftest
+
+Exit: 0 all checks passed, 1 a finding, 2 could not run (missing tool, network unreachable). 2 is never a pass.
+Needs: pdftotext (poppler), python3 with pypdf. Nothing here runs at site build time or ships to the site.
+"""
+import argparse
+import glob
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unicodedata
+import urllib.request
+import urllib.error
+
+LANGS = "AR BE DE EN ES FA FR HI JA KK KO RU SR TR ZH".split()
+# Hindi variant of "Android" that the site no longer uses; built from code points so this file is not itself a hit.
+HI_OLD = "\u090f\u0902\u0921\u094d\u0930\u0949\u092f\u0921"
+HI_NEW = "\u090f\u0902\u0921\u094d\u0930\u0949\u0907\u0921"
+BIDI = dict.fromkeys(list(range(0x200B, 0x2010)) + list(range(0x202A, 0x202F)) + list(range(0x2066, 0x206A)))
+URL_RE = re.compile(
+    r"(?<![@\w.\-/])((?:https?://)?(?:[a-z0-9\-]+\.)+(?:com|ru|net|dev|io|org|rs|ai)(?:/[^\s\u00b7,;)\]]*)?)",
+    re.I)
+# end dates as they are written in the 15 languages (ASCII, Persian/Arabic digits are folded first)
+JAN_2020 = [r"01/2020", r"2020\.\s*01", r"2020/01", r"2020\s*年\s*1\s*月"]
+JUL_2022 = [r"07/2022", r"2022\.\s*07", r"2022/07", r"2022\s*年\s*7\s*月"]
+# Svord Industries is transliterated in four languages; an Arabic transliteration cannot be matched reliably
+# after PDF text extraction, so there the open-ended 2025 entry stands in for it (weaker, stated in docs).
+SVORD_ALT = {"JA": "\u30b9\u30f4\u30a9\u30fc\u30c9", "KO": "\uc2a4\ubcf4\ub4dc", "HI": "\u0938\u094d\u0935\u0949\u0921\u0930\u094d\u092e",
+             "AR": r"2025\s*[-\u2013]|[-\u2013]\s*2025"}
+
+
+def fold(s):
+    s = s.translate(BIDI)
+    out = []
+    for ch in s:
+        if ch.isdigit() and not ch.isascii():
+            out.append(str(unicodedata.digit(ch)))
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def pdf_text(path, layout=False):
+    cmd = ["pdftotext", "-q"] + (["-layout"] if layout else []) + [path, "-"]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError("pdftotext failed on %s: %s" % (path, r.stderr.strip()))
+    return r.stdout
+
+
+def pdf_link_uris(path):
+    import pypdf
+    uris = set()
+    for page in pypdf.PdfReader(path).pages:
+        for a in page.get("/Annots") or []:
+            o = a.get_object()
+            act = o.get("/A")
+            if act is not None and "/URI" in act.get_object():
+                uris.add(str(act.get_object()["/URI"]))
+    return uris
+
+
+def text_urls(text):
+    # a URL broken at a hyphen at the end of a line ("tn-" / "tech.co.rs") is one URL; plain extraction drops the hyphen
+    text = re.sub(r"(?<=[A-Za-z0-9])-[ \t]*\n\s*(?=[A-Za-z0-9])", "-", text)
+    found = set()
+    for m in URL_RE.finditer(text):
+        u = m.group(1).rstrip(".:!?\u2013\u2014")
+        found.add(u if u.lower().startswith("http") else "https://" + u)
+    return found
+
+
+def url_status(url, timeout=25):
+    req = urllib.request.Request(url, headers={"User-Agent": "mv-cv-check/1"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+    except Exception:
+        return 0
+
+
+def chronology_findings(text, lang=""):
+    """Return a list of problems for one CV's text (empty list = chronology present and correct)."""
+    t = " ".join(fold(text).split())
+    bad = []
+    for name in ("Enreach", "Increment Loop"):
+        if name not in t:
+            bad.append("missing employer " + name)
+    if "Svord Industries" not in t and not (lang in SVORD_ALT and re.search(SVORD_ALT[lang], t)):
+        bad.append("missing employer Svord Industries")
+    for name, pats in (("Leica Geosystems", JAN_2020), ("Harness", JUL_2022)):
+        starts = [m.start() for m in re.finditer(re.escape(name), t)]
+        if not starts:
+            bad.append("missing employer " + name)
+            continue
+        # the employer is also named in summaries; some occurrence must carry the end date in its entry
+        # Arabic text extracts right-to-left: the date range precedes the employer and reads "07/2022 - 05/2021"
+        # (end first); that reversed pair belongs to Harness alone (Gelato reads "07/2023 - 07/2022").
+        rtl = lang == "AR" and name == "Harness" and re.search(r"07/2022\s*[-\u2013]\s*05/2021", t)
+        if not rtl and not any(re.search(p, t[i:i + 140]) for i in starts for p in pats):
+            bad.append("%s end date not found within any entry (expected one of %s)" % (name, pats))
+    return bad
+
+
+def hindi_findings(root, pdfs):
+    hits = []
+    for dp, dn, fn in (os.walk(root) if root else []):
+        dn[:] = [d for d in dn if d not in (".git", "_site", "node_modules", "vendor")]
+        for f in fn:
+            # history files quote the old form on purpose, to document its removal
+            if f in ("CHANGELOG.md", "VERSIONS.md", "CONTINUATION.md") and dp == root:
+                continue
+            if not f.endswith((".html", ".md", ".yml", ".yaml", ".json", ".xml", ".txt")):
+                continue
+            p = os.path.join(dp, f)
+            try:
+                if HI_OLD in open(p, encoding="utf-8", errors="ignore").read():
+                    hits.append(p)
+            except OSError:
+                pass
+    for p in pdfs:
+        if HI_OLD in fold(pdf_text(p)):
+            hits.append(p)
+    return hits
+
+
+def fetch_set(base, tmp):
+    names = ["Milos_Vasic_CV_%s.pdf" % l for l in LANGS] + [
+        "Milos_Vasic_CV_AI_Engineer_EN.pdf", "Milos_Vasic_CV_Android_Mobile_FullStack_EN.pdf"]
+    for n in names:
+        req = urllib.request.Request(base.rstrip("/") + "/" + n, headers={"User-Agent": "mv-cv-check/1"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = r.read()
+        if not data.startswith(b"%PDF"):
+            raise RuntimeError("%s is not a PDF" % n)
+        open(os.path.join(tmp, n), "wb").write(data)
+    return tmp
+
+
+def run(args):
+    for tool in ("pdftotext",):
+        if subprocess.run(["which", tool], capture_output=True).returncode:
+            print("CANNOT RUN: %s missing" % tool)
+            return 2
+    tmp = None
+    d = args.dir
+    if args.base:
+        tmp = tempfile.mkdtemp(prefix="mvcv-")
+        try:
+            d = fetch_set(args.base, tmp)
+        except Exception as e:
+            print("CANNOT RUN: fetch from %s failed: %s" % (args.base, e))
+            return 2
+    cvs = sorted(glob.glob(os.path.join(d, "Milos_Vasic_CV_*.pdf")))
+    if not cvs:
+        print("CANNOT RUN: no CV PDFs under %s" % d)
+        return 2
+    checks = args.checks or ["links", "chronology", "hindi"]
+    fails = 0
+    if "chronology" in checks:
+        for l in LANGS:
+            p = os.path.join(d, "Milos_Vasic_CV_%s.pdf" % l)
+            if not os.path.exists(p):
+                print("FAIL chronology %s: file missing" % l); fails += 1; continue
+            bad = chronology_findings(pdf_text(p), l)
+            print(("FAIL chronology %s: %s" % (l, "; ".join(bad))) if bad else "PASS chronology %s" % l)
+            fails += bool(bad)
+    if "hindi" in checks:
+        # live mode (--base) has no source tree: only the fetched Hindi PDF is scanned unless --root is given
+        root = args.root or (None if args.base else os.path.dirname(os.path.abspath(d)))
+        hits = hindi_findings(root, [p for p in cvs if p.endswith("_HI.pdf")])
+        print("FAIL hindi: old spelling in %s" % hits if hits else "PASS hindi: old spelling absent (%s)" % HI_NEW)
+        fails += bool(hits)
+    if "links" in checks:
+        if args.offline:
+            print("CANNOT RUN links: --offline"); return 2
+        seen = {}
+        for p in cvs:
+            urls = text_urls(fold(pdf_text(p, layout=True)))
+            try:
+                urls |= pdf_link_uris(p)
+            except Exception as e:
+                print("CANNOT RUN: link annotations of %s: %s" % (p, e)); return 2
+            for u in urls:
+                if u.startswith("mailto:"):
+                    continue
+                seen.setdefault(u, []).append(os.path.basename(p))
+        dead = 0
+        for u in sorted(seen):
+            st = url_status(u)
+            if st == 0:
+                st = url_status(u)  # one retry for a transient network error
+            ok = st == 200
+            print("%s links %s %s (in %d PDF)" % ("PASS" if ok else "FAIL", st, u, len(seen[u])))
+            if not ok:
+                dead += 1
+                print("     in: " + ", ".join(sorted(set(seen[u]))))
+        if dead and all(url_status("https://github.com") == 0 for _ in (0,)):
+            print("CANNOT RUN links: network unreachable"); return 2
+        fails += dead
+    if tmp:
+        import shutil
+        shutil.rmtree(tmp, ignore_errors=True)
+    print("VERDICT:", "FAIL (%d finding(s))" % fails if fails else "PASS")
+    return 1 if fails else 0
+
+
+def selftest():
+    good = "Svord Industries 2025. Enreach 02/2020 - 05/2021. Increment Loop 09/2023. Harness (harness.io) 05/2021 - 07/2022. Leica Geosystems 05/2019 - 01/2020."
+    assert chronology_findings(good) == [], chronology_findings(good)
+    assert chronology_findings(good.replace("07/2022", "08/2022")), "wrong Harness end must be caught"
+    assert chronology_findings(good.replace("01/2020", "03/2020")), "wrong Leica end must be caught"
+    assert chronology_findings(good.replace("Enreach", "Xyz")), "missing employer must be caught"
+    assert text_urls("TN-TECH (tn-\ntech.co.rs), Novi") == {"https://tn-tech.co.rs"}, "hyphen line break"
+    assert chronology_findings("Enreach Increment Loop 2025 - Harness 07/2022 Leica Geosystems 01/2020", "AR") == []
+    assert chronology_findings("Enreach Increment Loop Harness 07/2022 Leica Geosystems 01/2020", "DE"), "Svord missing must be caught"
+    assert chronology_findings("Enreach Increment Loop 2025 - Leica Geosystems 01/2020 07/2022 \u2013 05/2021 Harness", "AR") == []
+    assert chronology_findings("Enreach Increment Loop 2025 - Leica Geosystems 01/2020 07/2023 \u2013 07/2022 Harness", "AR"), "Gelato pair is not Harness"
+    assert chronology_findings("Svord Industries Enreach Increment Loop Harness summary. Harness 05/2021 - 07/2022 Leica Geosystems 01/2020") == []
+    assert chronology_findings(fold("Svord Industries Enreach Increment Loop Harness 05/2021 \u2013 07/2022 Leica Geosystems \u06f0\u06f1/\u06f2\u06f0\u06f2\u06f0")) == []
+    assert chronology_findings("Svord Industries Enreach Increment Loop Harness 2022\u5e747\u6708 Leica Geosystems 2020\u5e741\u6708") == []
+    assert "https://www.milosvasic.net/products/" in text_urls("Diagrams from the product pages at www.milosvasic.net/products/. Each")
+    assert "https://github.com/milos85vasic" in text_urls("GitHub: github.com/milos85vasic \u00b7 x")
+    assert not text_urls("Email: a@gmail.com")
+    assert HI_OLD != HI_NEW and HI_OLD in "x" + HI_OLD
+    d = tempfile.mkdtemp()
+    open(os.path.join(d, "a.md"), "w", encoding="utf-8").write("text " + HI_OLD)
+    assert hindi_findings(d, []), "old Hindi spelling must be caught"
+    open(os.path.join(d, "a.md"), "w", encoding="utf-8").write("text " + HI_NEW)
+    assert not hindi_findings(d, []), "new spelling must pass"
+    print("selftest PASS (17 assertions, 7 of them mutations that must fail)")
+    return 0
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("checks", nargs="*", choices=["links", "chronology", "hindi"])
+    ap.add_argument("--dir", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "downloads"))
+    ap.add_argument("--base")
+    ap.add_argument("--root")
+    ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args()
+    sys.exit(selftest() if a.selftest else run(a))

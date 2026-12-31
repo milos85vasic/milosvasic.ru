@@ -1,0 +1,55 @@
+PASS chronology AR
+PASS chronology BE
+PASS chronology DE
+PASS chronology EN
+PASS chronology ES
+PASS chronology FA
+PASS chronology FR
+PASS chronology HI
+PASS chronology JA
+PASS chronology KK
+PASS chronology KO
+PASS chronology RU
+PASS chronology SR
+PASS chronology TR
+PASS chronology ZH
+PASS hindi: old spelling absent (एंड्रॉइड)
+PASS links 200 https://bosch.rs (in 13 PDF)
+PASS links 200 https://digital.vasic.dev (in 17 PDF)
+PASS links 200 https://github.com/Helix-Flow (in 2 PDF)
+PASS links 200 https://github.com/Helix-Track (in 2 PDF)
+PASS links 200 https://github.com/Helix-Track/Core (in 1 PDF)
+PASS links 200 https://github.com/HelixDevelopment (in 2 PDF)
+PASS links 200 https://github.com/HelixDevelopment/HelixAgent (in 1 PDF)
+PASS links 200 https://github.com/HelixDevelopment/HelixCode (in 1 PDF)
+PASS links 200 https://github.com/HelixDevelopment/HelixConstitution (in 1 PDF)
+PASS links 200 https://github.com/HelixDevelopment/HelixLLM (in 1 PDF)
+PASS links 200 https://github.com/HelixDevelopment/HelixMemory (in 1 PDF)
+PASS links 200 https://github.com/HelixDevelopment/HelixQA (in 1 PDF)
+PASS links 200 https://github.com/HelixDevelopment/ota (in 2 PDF)
+PASS links 200 https://github.com/Server-Factory (in 2 PDF)
+PASS links 200 https://github.com/milos85vasic (in 2 PDF)
+PASS links 200 https://github.com/vasic-digital (in 2 PDF)
+PASS links 200 https://github.com/vasic-digital/Android-Toolkit (in 1 PDF)
+PASS links 200 https://github.com/vasic-digital/GrabTube (in 1 PDF)
+PASS links 200 https://github.com/vasic-digital/LLMProvider (in 1 PDF)
+PASS links 200 https://github.com/vasic-digital/ShareConnect (in 1 PDF)
+PASS links 200 https://github.com/vasic-digital/VisionEngine (in 1 PDF)
+PASS links 200 https://harness.io (in 15 PDF)
+PASS links 200 https://incrementloop.com (in 15 PDF)
+PASS links 200 https://leica-geosystems.com (in 15 PDF)
+PASS links 200 https://milosvasic.ru (in 15 PDF)
+PASS links 200 https://play.google.com/store/apps/details?id=ch.exlibris (in 1 PDF)
+PASS links 200 https://play.google.com/store/apps/details?id=ch.feller.knx (in 1 PDF)
+PASS links 200 https://play.google.com/store/apps/details?id=ch.feller.zeptrion (in 1 PDF)
+PASS links 200 https://play.google.com/store/apps/details?id=ch.globus (in 1 PDF)
+PASS links 200 https://play.google.com/store/apps/details?id=com.swisscom.tv2 (in 1 PDF)
+PASS links 200 https://play.google.com/store/apps/details?id=com.yc.weatheralarm (in 1 PDF)
+PASS links 200 https://play.google.com/store/apps/details?id=rs.novosti (in 1 PDF)
+PASS links 200 https://tn-tech.co.rs (in 15 PDF)
+PASS links 200 https://www.mbraintrain.com (in 1 PDF)
+PASS links 200 https://www.mbraintrain.com/ (in 1 PDF)
+PASS links 200 https://www.milosvasic.net (in 2 PDF)
+FAIL links 404 https://www.milosvasic.net/products/ (in 1 PDF)
+     in: Milos_Vasic_CV_AI_Engineer_EN.pdf
+VERDICT: FAIL (1 finding(s))

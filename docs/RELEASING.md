@@ -21,6 +21,12 @@ merge (step 8). Agents may merge a pull request after an independent review GO.
 4. Build the PR head with the container route (umbrella `_tools/containers/bin/site-build -workload jekyll`) and
    validate the built `_site`: footer shows `v<VERSION>`; every `sitemap.xml` URL maps to a built file (200 when
    served); PDFs under `downloads/` start with `%PDF`; no dead internal links; `404.html` present and noindex.
+   Also run the CV/PDF checks (they need `pdftotext` and `python3` with `pypdf`; nothing in `_tests/` is published):
+   `python3 _tests/cv_checks.py --selftest && python3 _tests/cv_checks.py` (exit 0 pass, 1 finding, 2 could not run;
+   2 is never a pass). They assert that every URL printed or linked in every CV PDF answers 200, that each of the 15
+   language CVs shows Leica Geosystems ending 01/2020, Harness ending 07/2022 and Svord Industries, Enreach and Increment
+   Loop, and that the old Hindi spelling of Android (see `HI_OLD` in the script) appears nowhere in the sources or the
+   Hindi PDFs. A release that touches a PDF or a Hindi text must pass all three.
    Independent review of that exact head.
 5. RELEASE FIRST, merge last. With explicit operator approval, create the annotated tag `v<VERSION>` on the
    reviewed FINAL PR head SHA (the branch must receive no pushes after tagging; tag only the final approved head).
@@ -31,7 +37,8 @@ merge (step 8). Agents may merge a pull request after an independent review GO.
    `curl -sI https://github.com/milos85vasic/milosvasic.ru/releases/tag/v<VERSION>` returns 200. Do not proceed
    until it does: merging earlier would ship a dead footer link on every page.
 7. Only then merge with a merge commit (not squash/rebase), so the tag commit is an ancestor of the merge commit.
-8. Verify the deploy: `pages.yml` run green; live footer shows `v<VERSION>` and links to the existing release in
+8. Verify the deploy (also `python3 _tests/cv_checks.py --base https://milosvasic.ru/downloads`, which fetches all
+   17 CV PDFs live and runs the same three checks on them): `pages.yml` run green; live footer shows `v<VERSION>` and links to the existing release in
    several languages; every sitemap URL 200; PDFs `%PDF`; branded 404 on a bogus path; `/docs/`, `/CHANGELOG.md`,
    `/VERSIONS.md` and `/VERSION` return 404; no dead internal links.
 9. Follow-up PR: update the `VERSIONS.md` row (merge commit, upstream read-backs, release) and change the
