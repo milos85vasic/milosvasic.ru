@@ -8,7 +8,9 @@ GitHub release `v<VERSION>`.
 Every 2.1.0 entry below is reconstructed from merged pull requests and commits between tag `v2.0.0` (`e8ea2b1`,
 2026-11-24) and `61d759b` (PR #23, 2026-12-21). PR numbers refer to `milos85vasic/milosvasic.ru`.
 
-## [2.1.8] - 2026-12-31 (UNRELEASED)
+## [2.1.8] - 2026-12-31 (tag `v2.1.8`, commit `3fd1596`, merge commit `a131774`)
+
+Release: https://github.com/milos85vasic/milosvasic.ru/releases/tag/v2.1.8 (published 2026-12-31T20:20:14Z); merged as PR #41 (`a131774bda51bd699684c7b05a84bdf35bf6b4cd`), deployed by Pages run 53032375368 (success).
 
 Patch bump: one address in one PDF, and checks that keep the CV PDFs honest. No page, layout or style change; the
 wording of the live site is unchanged ("15+ years" stays).
