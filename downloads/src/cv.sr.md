@@ -9,7 +9,7 @@ Govorni jezici: srpski (maternji), engleski (C2), ruski (osnovni)
 
 ## Rezime
 
-Softverski inženjer sa 16+ godina profesionalnog iskustva (od 2009) u celom životnom ciklusu razvoja softvera — planiranje, razvoj, vođenje tima i implementacija. Duboko specijalizovan za SDK i platformsko inženjerstvo za mobilne, backend, desktop i veb aplikacije. Dokazan rekord u isporuci stabilnog, visokoperformansnog softvera namenjenog programerima za preduzeća i partnere uključujući AWS, Google, Bosch i Leica Geosystems. Autor knjige *Fundamental Kotlin* i tvorac preko 240 open-source repozitorijuma u okviru pet organizacija.
+Softverski inženjer sa 15+ godina profesionalnog iskustva (od 2009) u celom životnom ciklusu razvoja softvera — planiranje, razvoj, vođenje tima i implementacija. Duboko specijalizovan za SDK i platformsko inženjerstvo za mobilne, backend, desktop i veb aplikacije. Dokazan rekord u isporuci stabilnog, visokoperformansnog softvera namenjenog programerima za preduzeća i partnere uključujući AWS, Google, Bosch i Leica Geosystems. Autor knjige *Fundamental Kotlin* i tvorac preko 240 open-source repozitorijuma u okviru pet organizacija.
 
 ## Zašto me zaposliti — prednosti
 
