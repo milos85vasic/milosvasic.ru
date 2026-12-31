@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-31 (2.1.8 prepared and not yet released; the rest was measured 2026-12-01) |
+| Last updated | 2026-12-31 (2.1.8 released; the rest was measured 2026-12-01) |
 | Repository | `milos85vasic/milosvasic.ru` on GitHub (public). Declared upstreams: `Upstreams/GitHub.sh` (the older name `milos85vasic/milosvasic.net.v2`, which redirects here) and `Upstreams/GitFlic.sh` (`milosvasic/milosvasic-net-v-2`) |
 | Production | https://milosvasic.ru, deployed by `.github/workflows/pages.yml` on every push to `main` |
-| Latest release | 2.1.7 released; 2.1.8 is PREPARED in `VERSION` (one dead address in the AI Engineer CV PDF, plus `_tests/cv_checks.py`; tag, release and merge still pending the operator's approval, see `docs/RELEASING.md`). 2.1.7, released 2026-12-29 (one job title in the AI Engineer CV PDF; built from umbrella main `b37fb03e`): tag `v2.1.7` on `8a9cb98` (PR #39 head) and its GitHub release were created first, then PR #39 was merged as `958a876` and deployed (Pages run 52576467096, success); previous tag `v2.1.6`. The German, Kazakh and Korean cover letters are unchanged since 2.1.5 and still fail the translation review. Shown in every page footer by `_plugins/mv_version.rb`. See `CHANGELOG.md`, `VERSIONS.md`, `docs/RELEASING.md` |
+| Latest release | 2.1.8, released 2026-12-31 (one dead address in the AI Engineer CV PDF, plus `_tests/cv_checks.py`): tag `v2.1.8` on `3fd1596` (PR #41 head) and its GitHub release were created first, then PR #41 was merged as `a131774bda51bd699684c7b05a84bdf35bf6b4cd` and deployed (Pages run 53032375368, success); live site verified (every sitemap URL 200, `python3 _tests/cv_checks.py --base https://milosvasic.ru/downloads` PASS). Previous tag `v2.1.7`. The German, Kazakh and Korean cover letters are unchanged since 2.1.5 and still fail the translation review. Shown in every page footer by `_plugins/mv_version.rb`. See `CHANGELOG.md`, `VERSIONS.md`, `docs/RELEASING.md` |
 | Workable items | None tracked in this repository |
 | Roadmap item for this document | None (module-local governance only) |
 | Status | Jekyll static site, 15 languages |
