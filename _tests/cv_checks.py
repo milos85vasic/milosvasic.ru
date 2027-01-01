@@ -11,9 +11,10 @@ Checks (each prints PASS/FAIL lines and a final verdict):
   hindi       the old Hindi spelling of Android is absent from site sources and from the Hindi PDFs
 
 Usage:
-  python3 _tests/cv_checks.py [--dir downloads | --base https://milosvasic.ru/downloads] [--offline] [check ...]
+  python3 _tests/cv_checks.py [--dir downloads | --base https://milosvasic.ru/downloads] [--min-interval 0.25] [--offline] [check ...]
   python3 _tests/cv_checks.py --selftest
 
+Live fetches (pages, sitemap, PDFs) are paced by --min-interval; only the files the selected checks need are fetched.
 Exit: 0 all checks passed, 1 a finding, 2 could not run (missing tool, network unreachable). 2 is never a pass.
 Needs: pdftotext (poppler), python3 with pypdf. Nothing here runs at site build time or ships to the site.
 """
@@ -138,10 +139,34 @@ def years_findings(text, need15=True):
     return bad
 
 
+# Politeness toward the live site: minimum seconds between two requests to it (pages, sitemap, PDFs). 0 disables (local servers).
+MIN_INTERVAL = 0.25
+_last = [0.0]
+
+
+def pace():
+    """Sleep so that consecutive paced requests start at least MIN_INTERVAL seconds apart."""
+    import time
+    if MIN_INTERVAL > 0:
+        wait = _last[0] + MIN_INTERVAL - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+    _last[0] = time.monotonic()
+
+
+def pace_done():
+    """Restart the interval when a response has been read, so the gap is measured from the end of the previous request."""
+    import time
+    _last[0] = time.monotonic()
+
+
 def http_get(url, timeout=60):
+    pace()
     req = urllib.request.Request(url, headers={"User-Agent": "mv-cv-check/1"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+        data = r.read()
+    pace_done()
+    return data
 
 
 def site_origin(base):
@@ -194,9 +219,11 @@ def fetch_set(base, tmp):
     names = ["Milos_Vasic_CV_%s.pdf" % l for l in LANGS] + [
         "Milos_Vasic_CV_AI_Engineer_EN.pdf", "Milos_Vasic_CV_Android_Mobile_FullStack_EN.pdf"]
     for n in names:
+        pace()
         req = urllib.request.Request(base.rstrip("/") + "/" + n, headers={"User-Agent": "mv-cv-check/1"})
         with urllib.request.urlopen(req, timeout=60) as r:
             data = r.read()
+        pace_done()
         if not data.startswith(b"%PDF"):
             raise RuntimeError("%s is not a PDF" % n)
         open(os.path.join(tmp, n), "wb").write(data)
@@ -204,24 +231,28 @@ def fetch_set(base, tmp):
 
 
 def run(args):
+    global MIN_INTERVAL
+    MIN_INTERVAL = max(0.0, getattr(args, "min_interval", MIN_INTERVAL))
     for tool in ("pdftotext",):
         if subprocess.run(["which", tool], capture_output=True).returncode:
             print("CANNOT RUN: %s missing" % tool)
             return 2
     tmp = None
     d = args.dir
-    if args.base:
+    checks = args.checks or ["links", "chronology", "years", "pages", "hindi"]
+    # only fetch what the selected checks need: `pages` reads the sitemap and pages, never the PDFs
+    need_pdfs = bool(set(checks) & {"links", "chronology", "years", "hindi"})
+    if args.base and need_pdfs:
         tmp = tempfile.mkdtemp(prefix="mvcv-")
         try:
             d = fetch_set(args.base, tmp)
         except Exception as e:
             print("CANNOT RUN: fetch from %s failed: %s" % (args.base, e))
             return 2
-    cvs = sorted(glob.glob(os.path.join(d, "Milos_Vasic_CV_*.pdf")))
-    if not cvs:
+    cvs = sorted(glob.glob(os.path.join(d, "Milos_Vasic_CV_*.pdf"))) if need_pdfs else []
+    if need_pdfs and not cvs:
         print("CANNOT RUN: no CV PDFs under %s" % d)
         return 2
-    checks = args.checks or ["links", "chronology", "years", "pages", "hindi"]
     fails = 0
     if "pages" in checks:
         if args.base and not args.root:
@@ -349,8 +380,81 @@ def selftest():
     assert len(pages_findings(bad_docs, "w")) == 1, "a live page saying 16 years must be caught"
     assert pages_findings(good_docs[:10], "w"), "a wrong page count (0 or 10 of 165) must be caught"
     assert pages_findings([], "w"), "zero pages must never pass"
-    print("selftest PASS (32 assertions, 17 of them mutations that must fail)")
+    live_selftest()
+    print("selftest PASS (40 assertions, 19 of them mutations that must fail)")
     return 0
+
+
+def pacing_violations(log, min_interval, allow_pdf):
+    """log = [(monotonic_time, path)] in arrival order. Returns problems: requests closer than min_interval, PDFs fetched when not wanted."""
+    bad = []
+    if min_interval and any(b[0] - a[0] < min_interval * 0.9 for a, b in zip(log, log[1:])):
+        bad.append("requests closer than %.3fs" % min_interval)
+    if not allow_pdf and any(p.endswith(".pdf") for _, p in log):
+        bad.append("a PDF was fetched although only pages was requested")
+    return bad
+
+
+def live_selftest():
+    """Runs the live (--base) path against a local HTTP server that logs arrival times (never against production)."""
+    import http.server
+    import threading
+    import time
+    log = []
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            log.append((time.monotonic(), self.path))
+            if self.path == "/sitemap.xml":
+                body = "<urlset>" + "".join("<url><loc>http://%s:%d/expertise/a%d/</loc></url>" % (self.server.server_address + (i,))
+                                            for i in range(165)) + "</urlset>"
+                body = body.encode()
+            elif self.path.endswith(".pdf"):
+                body = b"%PDF-1.4 fake"
+            elif self.path.startswith("/expertise/"):
+                body = b"<p>15 years shipping</p>"
+            else:
+                self.send_response(404); self.end_headers(); return
+            self.send_response(200); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
+
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = "http://127.0.0.1:%d/downloads" % srv.server_address[1]
+    saved = globals()["MIN_INTERVAL"], globals()["_last"][0]
+    try:
+        def go(interval, checks, pace_off=False):
+            del log[:]
+            ns = argparse.Namespace(checks=checks, dir=tempfile.mkdtemp(), base=base, root=None, offline=True, min_interval=interval)
+            orig = globals()["pace"]
+            if pace_off:
+                globals()["pace"] = lambda: None
+            try:
+                rc = run(ns)
+            finally:
+                globals()["pace"] = orig
+            return rc, list(log)
+        rc, lg = go(0.02, ["pages"])
+        assert rc == 0, "pages-only live run against the local server must pass, rc=%s" % rc
+        assert len(lg) == 166, "pages-only requests sitemap + 165 pages only, got %d" % len(lg)
+        assert pacing_violations(lg, 0.02, allow_pdf=False) == [], pacing_violations(lg, 0.02, allow_pdf=False)
+        assert MIN_INTERVAL == 0.02, "run() must apply --min-interval"
+        del log[:]
+        tmp = tempfile.mkdtemp()
+        fetch_set(base, tmp)
+        assert len(log) == 17 and pacing_violations(log, 0.02, allow_pdf=True) == [], "PDF fetches must be paced (17 requests)"
+        assert MIN_INTERVAL == 0.02, "run() must apply --min-interval"
+        _, lg0 = go(0, ["pages"], pace_off=True)
+        assert pacing_violations(lg0, 0.02, allow_pdf=False), "MUTATION throttle removed must be caught"
+        assert pacing_violations(lg + [(lg[-1][0] + 1, "/downloads/Milos_Vasic_CV_EN.pdf")], 0.02, allow_pdf=False), \
+            "MUTATION PDFs fetched for a pages-only run must be caught"
+        _, lg_off = go(0, ["pages"])
+        assert len(lg_off) == 166, "--min-interval 0 disables pacing but still fetches the same URLs"
+    finally:
+        globals()["MIN_INTERVAL"], globals()["_last"][0] = saved
+        srv.shutdown()
 
 
 if __name__ == "__main__":
@@ -359,6 +463,8 @@ if __name__ == "__main__":
     ap.add_argument("--dir", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "downloads"))
     ap.add_argument("--base")
     ap.add_argument("--root")
+    ap.add_argument("--min-interval", type=float, default=0.25,
+                    help="minimum seconds between requests to the live site (default 0.25 = max 4 req/s; 0 disables, for local servers)")
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
