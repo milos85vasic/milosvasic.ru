@@ -39,7 +39,7 @@ merge (step 8). Agents may merge a pull request after an independent review GO.
 7. Only then merge with a merge commit (not squash/rebase), so the tag commit is an ancestor of the merge commit.
 8. Verify the deploy (also `python3 _tests/cv_checks.py --base https://milosvasic.ru/downloads`, which fetches all
    17 CV PDFs live and, for `pages`, the 165 expertise pages listed in the live `/sitemap.xml`, and runs the checks on them; without
-   `--root` nothing is read from a local tree, and a fetch failure is exit 2, never a pass): `pages.yml` run green; live footer shows `v<VERSION>` and links to the existing release in
+   `--root` nothing is read from a local tree, and a fetch failure is exit 2, never a pass; requests are paced at one every 0.25 s (max 4 per second, `--min-interval`, 0 only for local test servers), so the run takes about 50 s, and a selection such as `pages` fetches only what it needs): `pages.yml` run green; live footer shows `v<VERSION>` and links to the existing release in
    several languages; every sitemap URL 200; PDFs `%PDF`; branded 404 on a bogus path; `/docs/`, `/CHANGELOG.md`,
    `/VERSIONS.md` and `/VERSION` return 404; no dead internal links.
 9. Follow-up PR: update the `VERSIONS.md` row (merge commit, upstream read-backs, release) and change the
