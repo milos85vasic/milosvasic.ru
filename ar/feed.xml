@@ -186,7 +186,7 @@
     <title>Mail Server Factory — Miloš Vasić</title>
     <link rel="alternate" type="text/html" href="https://milosvasic.ru/products/ar/mail-server-factory.html"/>
     <updated>2026-09-25T00:00:00Z</updated>
-    <summary>Mail Server Factory أداة جاهزة للإنتاج تُعنى بتوفير خوادم البريد الإلكتروني بشكل آلي. يكتب المستخدم إعدادات بسيطة بلغة JSON، ثم يقوم المصنع بتفسيرها وتنفيذ جميع عمليات التثبيت والإعداد على نظام التشغيل المستهدف، لنشر مجموعة بريدية قائمة على Docker ومفككة الارتباط عبر ١٢ نوعًا من الاتصالات.</summary>
+    <summary>Mail Server Factory أداة جاهزة للإنتاج تُعنى بتوفير خوادم البريد الإلكتروني بشكل آلي. يكتب المستخدم إعدادات بسيطة بلغة JSON، ثم يقوم المصنع بتفسيرها وتنفيذ جميع عمليات التثبيت والإعداد على نظام التشغيل المستهدف، لنشر مجموعة بريدية قائمة على Docker ومفككة الارتباط عبر 12 نوعًا من الاتصالات.</summary>
   </entry>
   <entry>
     <id>https://milosvasic.ru/products/ar/parallels-utils.html</id>

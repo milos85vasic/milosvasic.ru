@@ -74,14 +74,14 @@
     <title>HelixConstitution — Miloš Vasić</title>
     <link rel="alternate" type="text/html" href="https://milosvasic.ru/products/fa/helixconstitution.html"/>
     <updated>2026-09-25T00:00:00Z</updated>
-    <summary>HelixConstitution مجموعه قوانین واحد و مستقل از پروژه است — که به‌عنوان زیرماژول گیت توسط هر پروژه Helix/vasic-digital اضافه می‌شود — و نظم مهندسی غیرقابل مذاکره (ضد بلوف، تأیید مبتنی بر شواهد، ایمنی داده‌ها و میزبان، مستندسازی و پوشش تست) را کدگذاری کرده و آن را به مجموعه‌ای از بیش از ۱۴۰ مخزن منتقل می‌کند. این قانون، ستون فقرات حاکمیتی است که انسجام کل خانواده را تضمین می‌کند.</summary>
+    <summary>HelixConstitution مجموعه قوانین واحد و مستقل از پروژه است — که به‌عنوان زیرماژول گیت توسط هر پروژه Helix/vasic-digital اضافه می‌شود — و نظم مهندسی غیرقابل مذاکره (ضد بلوف، تأیید مبتنی بر شواهد، ایمنی داده‌ها و میزبان، مستندسازی و پوشش تست) را کدگذاری کرده و آن را به مجموعه‌ای از بیش از 140 مخزن منتقل می‌کند. این قانون، ستون فقرات حاکمیتی است که انسجام کل خانواده را تضمین می‌کند.</summary>
   </entry>
   <entry>
     <id>https://milosvasic.ru/products/fa/helixgitpx.html</id>
     <title>HelixGitpx — Miloš Vasić</title>
     <link rel="alternate" type="text/html" href="https://milosvasic.ru/products/fa/helixgitpx.html"/>
     <updated>2026-09-25T00:00:00Z</updated>
-    <summary>HelixGitpx (پروکسی گیت فدراتیو توسعه‌یافته Helix) یک پروکسی گیت فدراتیو است که یک منبع حقیقت واحد را در چندین میزبان گیت بالادستی منعکس کرده و تضادهای اجتناب‌ناپذیر را با گردش‌های کاری مبتنی بر سیاست و AI حل می‌کند. این پروژه به نسخه ۱٫۰٫۰ GA رسیده است.</summary>
+    <summary>HelixGitpx (پروکسی گیت فدراتیو توسعه‌یافته Helix) یک پروکسی گیت فدراتیو است که یک منبع حقیقت واحد را در چندین میزبان گیت بالادستی منعکس کرده و تضادهای اجتناب‌ناپذیر را با گردش‌های کاری مبتنی بر سیاست و AI حل می‌کند. این پروژه به نسخه 1.0.0 GA رسیده است.</summary>
   </entry>
   <entry>
     <id>https://milosvasic.ru/products/fa/helixllm.html</id>
@@ -102,21 +102,21 @@
     <title>HelixOTA — Miloš Vasić</title>
     <link rel="alternate" type="text/html" href="https://milosvasic.ru/products/fa/helixota.html"/>
     <updated>2026-09-25T00:00:00Z</updated>
-    <summary>Helix OTA یک سیستم به‌روزرسانی بی‌سیم جهانی و عمیقاً جداشده است: یک صف کنترل Go به همراه عامل‌های کلاینتی برای هر سیستم‌عامل، طراحی‌شده برای ارائه به‌روزرسانی‌های ایمن و مرحله‌ای firmware و اپلیکیشن به ناوگانی از یک برد واحد تا میلیون‌ها دستگاه. اولین هدف آن اندروید ۱۵ روی Orange Pi 5 Max است.</summary>
+    <summary>Helix OTA یک سیستم به‌روزرسانی بی‌سیم جهانی و عمیقاً جداشده است: یک صف کنترل Go به همراه عامل‌های کلاینتی برای هر سیستم‌عامل، طراحی‌شده برای ارائه به‌روزرسانی‌های ایمن و مرحله‌ای firmware و اپلیکیشن به ناوگانی از یک برد واحد تا میلیون‌ها دستگاه. اولین هدف آن اندروید 15 روی Orange Pi 5 Max است.</summary>
   </entry>
   <entry>
     <id>https://milosvasic.ru/products/fa/helixplay.html</id>
     <title>HelixPlay — Miloš Vasić</title>
     <link rel="alternate" type="text/html" href="https://milosvasic.ru/products/fa/helixplay.html"/>
     <updated>2026-09-25T00:00:00Z</updated>
-    <summary>HelixPlay یک پلتفرم ابری بازی قابل میزبانی شخصی است که هر دستگاه مجهز به GPU را به یک میزبان پخش از راه دور تبدیل می‌کند و تجربه بازی در سطح کنسول را برای کلاینت‌های دسکتاپ، موبایل، تلویزیون و مرورگر فراهم می‌آورد. این پلتفرم به صورت یک مخزن یکپارچه (مونورپو) با محوریت Go شامل ۴۶ زیرماژول و با معماری سه‌لایه کلاینتی طراحی شده و برای شرکا قابل برندسازی سفارشی است.</summary>
+    <summary>HelixPlay یک پلتفرم ابری بازی قابل میزبانی شخصی است که هر دستگاه مجهز به GPU را به یک میزبان پخش از راه دور تبدیل می‌کند و تجربه بازی در سطح کنسول را برای کلاینت‌های دسکتاپ، موبایل، تلویزیون و مرورگر فراهم می‌آورد. این پلتفرم به صورت یک مخزن یکپارچه (مونورپو) با محوریت Go شامل 46 زیرماژول و با معماری سه‌لایه کلاینتی طراحی شده و برای شرکا قابل برندسازی سفارشی است.</summary>
   </entry>
   <entry>
     <id>https://milosvasic.ru/products/fa/helixqa.html</id>
     <title>HelixQA — Miloš Vasić</title>
     <link rel="alternate" type="text/html" href="https://milosvasic.ru/products/fa/helixqa.html"/>
     <updated>2026-09-25T00:00:00Z</updated>
-    <summary>HelixQA چارچوب هماهنگ‌سازی پرسش و پاسخ ضد بلوف برای تست چندسکویی (اندروید، اندروید تی‌وی، وب، دسکتاپ) است که بانک‌های تست YAML، تشخیص بلادرنگ کرش، ضبط گام‌به‌گام شواهد و جلسات مستقل پرسش و پاسخ LLM به‌علاوه بینایی کامپیوتری را ترکیب می‌کند تا اثبات کند قابلیت‌ها واقعاً از ابتدا تا انتها کار می‌کنند. این نوع تست پرسش و پاسخ اجباری Constitution (§۱۱٫۴٫۱۶۹) است.</summary>
+    <summary>HelixQA چارچوب هماهنگ‌سازی پرسش و پاسخ ضد بلوف برای تست چندسکویی (اندروید، اندروید تی‌وی، وب، دسکتاپ) است که بانک‌های تست YAML، تشخیص بلادرنگ کرش، ضبط گام‌به‌گام شواهد و جلسات مستقل پرسش و پاسخ LLM به‌علاوه بینایی کامپیوتری را ترکیب می‌کند تا اثبات کند قابلیت‌ها واقعاً از ابتدا تا انتها کار می‌کنند. این نوع تست پرسش و پاسخ اجباری Constitution (§11.4.169) است.</summary>
   </entry>
   <entry>
     <id>https://milosvasic.ru/products/fa/helixskills.html</id>
@@ -151,7 +151,7 @@
     <title>HelixTranslate — Miloš Vasić</title>
     <link rel="alternate" type="text/html" href="https://milosvasic.ru/products/fa/helixtranslate.html"/>
     <updated>2026-09-25T00:00:00Z</updated>
-    <summary>HelixTranslate پلتفرم ترجمه کتاب الکترونیکی با کارایی بالا و مبتنی بر Go است که کتاب‌ها را بین بیش از ۱۰۰ زبان با استفاده از ارائه‌دهندگان LLM تأییدشده ترجمه می‌کند. این سیستم دارای نظارت WebSocket بلادرنگ و سیاست مسیریابی «عدم جایگزینی خاموش» است که به جای افت بی‌صدا، با شکست آشکار مواجه می‌شود.</summary>
+    <summary>HelixTranslate پلتفرم ترجمه کتاب الکترونیکی با کارایی بالا و مبتنی بر Go است که کتاب‌ها را بین بیش از 100 زبان با استفاده از ارائه‌دهندگان LLM تأییدشده ترجمه می‌کند. این سیستم دارای نظارت WebSocket بلادرنگ و سیاست مسیریابی «عدم جایگزینی خاموش» است که به جای افت بی‌صدا، با شکست آشکار مواجه می‌شود.</summary>
   </entry>
   <entry>
     <id>https://milosvasic.ru/products/fa/herald.html</id>
@@ -172,7 +172,7 @@
     <title>LLMProvider — Miloš Vasić</title>
     <link rel="alternate" type="text/html" href="https://milosvasic.ru/products/fa/llmprovider.html"/>
     <updated>2026-09-25T00:00:00Z</updated>
-    <summary>LLMProvider یک ماژول Go عمومی و قابل استفاده مجدد است که یک رابط یکپارچه LLMProvider به همراه الگوهای تاب‌آوری عملیاتی — مدارشکن، پایش سلامت، تلاش مجدد با تأخیر تصاعدی، بارگذاری تنبل — تعریف می‌کند و ۴۳ پیاده‌سازی ارائه‌دهنده مشخص را پشت این قرارداد واحد ارائه می‌دهد، به همراه یک آداپتور عمومی سازگار با OpenAI و کشف مدل بدون جایگزینی سخت‌کد شده.</summary>
+    <summary>LLMProvider یک ماژول Go عمومی و قابل استفاده مجدد است که یک رابط یکپارچه LLMProvider به همراه الگوهای تاب‌آوری عملیاتی — مدارشکن، پایش سلامت، تلاش مجدد با تأخیر تصاعدی، بارگذاری تنبل — تعریف می‌کند و 43 پیاده‌سازی ارائه‌دهنده مشخص را پشت این قرارداد واحد ارائه می‌دهد، به همراه یک آداپتور عمومی سازگار با OpenAI و کشف مدل بدون جایگزینی سخت‌کد شده.</summary>
   </entry>
   <entry>
     <id>https://milosvasic.ru/products/fa/llmsverifier.html</id>
@@ -186,7 +186,7 @@
     <title>Mail Server Factory — Miloš Vasić</title>
     <link rel="alternate" type="text/html" href="https://milosvasic.ru/products/fa/mail-server-factory.html"/>
     <updated>2026-09-25T00:00:00Z</updated>
-    <summary>Mail Server Factory ابزاری خودکار و آماده‌ی تولید برای تأمین سرور ایمیل است. کاربر یک پیکربندی ساده‌ی JSON می‌نویسد؛ سپس «فکتوری» آن را تفسیر کرده و تمامی نصب‌ها و راه‌اندازی‌های اولیه را روی سیستم‌عامل مقصد انجام می‌دهد و یک پشته‌ی ایمیل مبتنی بر Docker با اجزای کاملاً مستقل را روی ۱۲ نوع اتصال مستقر می‌کند.</summary>
+    <summary>Mail Server Factory ابزاری خودکار و آماده‌ی تولید برای تأمین سرور ایمیل است. کاربر یک پیکربندی ساده‌ی JSON می‌نویسد؛ سپس «فکتوری» آن را تفسیر کرده و تمامی نصب‌ها و راه‌اندازی‌های اولیه را روی سیستم‌عامل مقصد انجام می‌دهد و یک پشته‌ی ایمیل مبتنی بر Docker با اجزای کاملاً مستقل را روی 12 نوع اتصال مستقر می‌کند.</summary>
   </entry>
   <entry>
     <id>https://milosvasic.ru/products/fa/parallels-utils.html</id>
