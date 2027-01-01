@@ -17,7 +17,7 @@ seo_hreflang: "<link rel=\"alternate\" hreflang=\"en\" href=\"https://milosvasic
     <p class="mv-area-index">01 — هندسة الذكاء الاصطناعي</p>
     <h1 class="mv-area-title">هندسة الذكاء الاصطناعي</h1>
     <p class="mv-area-tagline">البنية التحتية لنماذج LLM، والوكلاء المستقلون، والحوكمة التي تجعلهم جديرين بالثقة.</p>
-    <p class="mv-area-angle">production AI systems with verifiable behaviour</p>
+    <p class="mv-area-angle">أنظمة ذكاء اصطناعي إنتاجية بسلوك قابل للتحقق</p>
   </header>
 
   <section class="mv-area-section mv-area-story">
@@ -209,25 +209,25 @@ seo_hreflang: "<link rel=\"alternate\" hreflang=\"en\" href=\"https://milosvasic
     <li class="mv-area-education__item">
       <strong>بكالوريوس العلوم، المعلوماتية والحوسبة</strong> — University Singidunum, بلغراد، صربيا (2008)
     </li><li class="mv-area-education__item">Fundamental Kotlin — مؤلف ناشر ذاتياً؛ آخر طبعة منقّحة في سبتمبر 2022 (الطبعة الثالثة). ألّف أيضاً لدى دار Packt Publishing (المملكة المتحدة).</li></ul></section>
-  <section class="mv-area-section mv-area-cover"><h2>الموضوع</h2><p class="mv-area-cover__opening">LLM infrastructure, autonomous agents, and the governance that makes them trustworthy.</p><p class="mv-area-cover__angle"><strong>production AI systems with verifiable behaviour</strong></p>
+  <section class="mv-area-section mv-area-cover"><h2>الموضوع</h2><p class="mv-area-cover__opening">البنية التحتية لنماذج LLM، والوكلاء المستقلون، والحوكمة التي تجعلهم جديرين بالثقة.</p><p class="mv-area-cover__angle"><strong>أنظمة ذكاء اصطناعي إنتاجية بسلوك قابل للتحقق</strong></p>
       <div class="mv-area-cover__paragraph">
         <h3 class="mv-area-cover__paragraph-title">HelixAgent</h3>
-        <p>A production-grade ensemble LLM service that refuses to trust a single model: it fans a prompt across many providers, runs structured multi-round debate (Proposal → Critique → Review → Synthesis), and routes by live verification scores with graceful fallback — behind an OpenAI-compatible API with an HA data layer, observability and guardrails. Stack: Go, Gin, PostgreSQL, Redis, Prometheus, OpenTelemetry.</p>
+        <p>خدمة LLM قائمة على تجميع النماذج (ensemble) بمستوى الإنتاج ترفض الاعتماد على نموذج واحد: توزّع الطلب على عدة مزوّدين، وتُجري نقاشاً منظماً متعدد الجولات (Proposal → Critique → Review → Synthesis)، وتوجّه الطلبات وفق درجات تحقق حيّة مع انتقال سلس إلى بدائل احتياطية — خلف واجهة API متوافقة مع OpenAI، مع طبقة بيانات عالية التوافرية، ومراقبة، وضوابط حماية. التقنيات: Go, Gin, PostgreSQL, Redis, Prometheus, OpenTelemetry.</p>
       </div>
       <div class="mv-area-cover__paragraph">
         <h3 class="mv-area-cover__paragraph-title">HelixCode</h3>
-        <p>A distributed AI development platform that divides work into dependency-aware tasks across an SSH-managed worker fleet, then checkpoints and rolls back so nothing is lost when a task is interrupted — with hardware-aware model selection and a full plan/build/test/refactor lifecycle behind REST, CLI, TUI and MCP. Stack: Go, Gin, PostgreSQL, Redis, SSH, MCP.</p>
+        <p>منصة تطوير موزعة بالذكاء الاصطناعي تقسّم العمل إلى مهام تراعي التبعيات على أسطول من عقد التنفيذ (workers) يُدار عبر SSH، ثم تنشئ نقاط حفظ (checkpoints) وتتراجع عنها بحيث لا يضيع شيء عند انقطاع أي مهمة — مع اختيار للنماذج يراعي العتاد، ودورة حياة كاملة (plan/build/test/refactor) خلف REST وCLI وTUI وMCP. التقنيات: Go, Gin, PostgreSQL, Redis, SSH, MCP.</p>
       </div>
       <div class="mv-area-cover__paragraph">
         <h3 class="mv-area-cover__paragraph-title">HelixLLM</h3>
-        <p>One binary, six deployment modes: OpenAI- and Anthropic-compatible inference over HTTP/3 that scales from a laptop to a multi-host cluster, with local llama.cpp inference (CUDA/Metal/ROCm) and an auto-discovering, verification-scored cloud fallback chain that always degrades to a guaranteed local model. Stack: Go, HTTP/3 QUIC, gRPC, SSE, Kafka, llama.cpp.</p>
+        <p>ملف تنفيذي واحد وستة أنماط نشر: استدلال متوافق مع OpenAI وAnthropic عبر HTTP/3 يتوسع من حاسوب محمول إلى عنقود متعدد الخوادم، مع استدلال محلي عبر llama.cpp (CUDA/Metal/ROCm) وسلسلة بدائل سحابية تكتشف النماذج تلقائياً وتُرتَّب بدرجات التحقق، وتتراجع دائماً إلى نموذج محلي مضمون. التقنيات: Go, HTTP/3 QUIC, gRPC, SSE, Kafka, llama.cpp.</p>
       </div>
       <div class="mv-area-cover__paragraph">
         <h3 class="mv-area-cover__paragraph-title">LLMProvider</h3>
-        <p>One interface over 43 providers with circuit breakers, health monitoring, jittered-backoff retries and honest, no-hardcoded-fallback model discovery. Stack: Go, Circuit Breakers, Health Monitoring.</p>
+        <p>واجهة واحدة فوق 43 مزوّداً، مع قواطع الدائرة (circuit breakers)، ومراقبة الصحة، وإعادة المحاولة بتأخير عشوائي (jittered backoff)، واكتشاف نزيه للنماذج دون بدائل مضمّنة في الشيفرة (no-hardcoded-fallback). التقنيات: Go, Circuit Breakers, Health Monitoring.</p>
       </div>
       <div class="mv-area-cover__paragraph">
         
-        <p>Across these projects my focus is AI / LLM systems, Engineering governance — and the same discipline carries into everything I ship.</p>
+        <p>في جميع هذه المشاريع، ينصبّ تركيزي على أنظمة الذكاء الاصطناعي وLLM, حوكمة الهندسة — وينسحب الانضباط نفسه على كل ما أُصدره.</p>
       </div></section>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "@id": "https://milosvasic.ru/expertise/ai-engineering/ar/", "url": "https://milosvasic.ru/expertise/ai-engineering/ar/", "inLanguage": "ar", "name": "هندسة الذكاء الاصطناعي — Miloš Vasić", "isPartOf": {"@id": "https://milosvasic.ru/expertise/ar/"}, "mainEntity": {"@type": "Person", "@id": "https://milosvasic.ru/expertise/#person", "name": "Miloš Vasić", "givenName": "Miloš", "familyName": "Vasić", "jobTitle": "هندسة الذكاء الاصطناعي", "url": "https://milosvasic.ru/", "description": "البنية التحتية لنماذج LLM، والوكلاء المستقلون، والحوكمة التي تجعلهم جديرين بالثقة.", "knowsAbout": ["LLM", "RAG", "embeddings", "vector database", "agent orchestration", "MCP", "LLMOps", "prompt engineering", "model evaluation", "guardrails", "Go", "Python", "PostgreSQL", "Redis", "HTTP/3"], "sameAs": ["https://github.com/milosvasic", "https://github.com/vasic-digital", "https://github.com/HelixDevelopment", "https://github.com/Server-Factory", "https://gitlab.com/milos85vasic", "https://gitflic.ru/user/milosvasic", "https://t.me/milos85vasic"], "hasOccupation": [{"@type": "Occupation", "name": "هندسة الذكاء الاصطناعي", "mainEntityOfPage": {"@id": "https://milosvasic.ru/expertise/ai-engineering/ar/"}, "description": "البنية التحتية لنماذج LLM، والوكلاء المستقلون، والحوكمة التي تجعلهم جديرين بالثقة."}]}}</script>

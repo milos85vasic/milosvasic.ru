@@ -587,7 +587,7 @@ body.mv-modal-lock { overflow: hidden; }
 .dl-modal.open .dl-card { transform:none; }
 .dl-x { position:absolute; top:.5rem; right:.7rem; background:none; border:none; font-size:1.6rem; line-height:1; color:inherit; cursor:pointer; opacity:.7; }
 .dl-x:hover { opacity:1; }
-.dl-doc-name { margin:.1rem 0 .2rem; }
+.dl-doc-name { margin:.1rem 0 .2rem; font-size:1.17em; font-weight:700; } /* was an <h3> (UA 1.17em bold): a hidden h3 after the page h1 made every h1-only page skip h2 */
 .dl-choose { opacity:.75; margin:.25rem 0 1rem; }
 .dl-langs { display:flex; flex-direction:column; gap:.6rem; flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; margin-inline:-.25rem; padding-inline:.25rem; padding-bottom:env(safe-area-inset-bottom,0px); }
 .dl-lang, .dl-variant { gap:.75rem; display:flex; justify-content:space-between; align-items:center; padding:.8rem 1rem; border:1px solid var(--border); border-radius:10px; text-decoration:none; color:inherit; transition:border-color .15s, background .15s; }

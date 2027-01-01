@@ -17,7 +17,7 @@ seo_hreflang: "<link rel=\"alternate\" hreflang=\"en\" href=\"https://milosvasic
     <p class="mv-area-index">01 — AI इंजीनियरिंग</p>
     <h1 class="mv-area-title">AI इंजीनियरिंग</h1>
     <p class="mv-area-tagline">LLM इन्फ्रास्ट्रक्चर, स्वायत्त एजेंट और वह गवर्नेंस जो उन्हें भरोसेमंद बनाती है।</p>
-    <p class="mv-area-angle">production AI systems with verifiable behaviour</p>
+    <p class="mv-area-angle">सत्यापन योग्य व्यवहार वाले प्रोडक्शन AI सिस्टम</p>
   </header>
 
   <section class="mv-area-section mv-area-story">
@@ -209,25 +209,25 @@ seo_hreflang: "<link rel=\"alternate\" hreflang=\"en\" href=\"https://milosvasic
     <li class="mv-area-education__item">
       <strong>B.Sc, इन्फ़ॉर्मेटिक्स और कंप्यूटिंग</strong> — University Singidunum, बेलग्रेड, सर्बिया (2008)
     </li><li class="mv-area-education__item">Fundamental Kotlin — स्वयं-प्रकाशित लेखक; नवीनतम संशोधित संस्करण सितंबर 2022 (तीसरा संस्करण)। Packt Publishing (UK) के लिए भी लेखन।</li></ul></section>
-  <section class="mv-area-section mv-area-cover"><h2>आवेदन</h2><p class="mv-area-cover__opening">LLM infrastructure, autonomous agents, and the governance that makes them trustworthy.</p><p class="mv-area-cover__angle"><strong>production AI systems with verifiable behaviour</strong></p>
+  <section class="mv-area-section mv-area-cover"><h2>आवेदन</h2><p class="mv-area-cover__opening">LLM इन्फ्रास्ट्रक्चर, स्वायत्त एजेंट और वह गवर्नेंस जो उन्हें भरोसेमंद बनाती है।</p><p class="mv-area-cover__angle"><strong>सत्यापन योग्य व्यवहार वाले प्रोडक्शन AI सिस्टम</strong></p>
       <div class="mv-area-cover__paragraph">
         <h3 class="mv-area-cover__paragraph-title">HelixAgent</h3>
-        <p>A production-grade ensemble LLM service that refuses to trust a single model: it fans a prompt across many providers, runs structured multi-round debate (Proposal → Critique → Review → Synthesis), and routes by live verification scores with graceful fallback — behind an OpenAI-compatible API with an HA data layer, observability and guardrails. Stack: Go, Gin, PostgreSQL, Redis, Prometheus, OpenTelemetry.</p>
+        <p>प्रोडक्शन-ग्रेड एन्सेम्बल LLM सेवा जो किसी एक मॉडल पर भरोसा नहीं करती: यह एक प्रॉम्प्ट को कई प्रोवाइडर में फ़ैन-आउट करती है, संरचित बहु-राउंड डिबेट (Proposal → Critique → Review → Synthesis) चलाती है, और लाइव वेरिफ़िकेशन स्कोर के आधार पर रूट करती है, जिसमें ग्रेसफ़ुल फ़ॉलबैक शामिल है — यह सब OpenAI-संगत API के पीछे, HA डेटा लेयर, ऑब्ज़र्वेबिलिटी और गार्डरेल के साथ। स्टैक: Go, Gin, PostgreSQL, Redis, Prometheus, OpenTelemetry।</p>
       </div>
       <div class="mv-area-cover__paragraph">
         <h3 class="mv-area-cover__paragraph-title">HelixCode</h3>
-        <p>A distributed AI development platform that divides work into dependency-aware tasks across an SSH-managed worker fleet, then checkpoints and rolls back so nothing is lost when a task is interrupted — with hardware-aware model selection and a full plan/build/test/refactor lifecycle behind REST, CLI, TUI and MCP. Stack: Go, Gin, PostgreSQL, Redis, SSH, MCP.</p>
+        <p>डिस्ट्रिब्यूटेड AI डेवलपमेंट प्लेटफ़ॉर्म जो काम को निर्भरता-सजग टास्क में बाँटकर SSH-प्रबंधित वर्कर फ़्लीट पर चलाता है, फिर चेकपॉइंट और रोलबैक करता है ताकि टास्क बाधित होने पर कुछ भी न खोए — हार्डवेयर-सजग मॉडल चयन और REST, CLI, TUI व MCP के पीछे पूर्ण plan/build/test/refactor जीवनचक्र के साथ। स्टैक: Go, Gin, PostgreSQL, Redis, SSH, MCP।</p>
       </div>
       <div class="mv-area-cover__paragraph">
         <h3 class="mv-area-cover__paragraph-title">HelixLLM</h3>
-        <p>One binary, six deployment modes: OpenAI- and Anthropic-compatible inference over HTTP/3 that scales from a laptop to a multi-host cluster, with local llama.cpp inference (CUDA/Metal/ROCm) and an auto-discovering, verification-scored cloud fallback chain that always degrades to a guaranteed local model. Stack: Go, HTTP/3 QUIC, gRPC, SSE, Kafka, llama.cpp.</p>
+        <p>एक बाइनरी, छह डिप्लॉयमेंट मोड: HTTP/3 पर OpenAI- और Anthropic-संगत इन्फ़रेंस, जो लैपटॉप से मल्टी-होस्ट क्लस्टर तक स्केल होता है; लोकल llama.cpp इन्फ़रेंस (CUDA/Metal/ROCm) और स्वतः-खोज करने वाली, वेरिफ़िकेशन-स्कोर आधारित क्लाउड फ़ॉलबैक शृंखला के साथ, जो अंततः हमेशा एक गारंटीशुदा लोकल मॉडल पर आ टिकती है। स्टैक: Go, HTTP/3 QUIC, gRPC, SSE, Kafka, llama.cpp।</p>
       </div>
       <div class="mv-area-cover__paragraph">
         <h3 class="mv-area-cover__paragraph-title">LLMProvider</h3>
-        <p>One interface over 43 providers with circuit breakers, health monitoring, jittered-backoff retries and honest, no-hardcoded-fallback model discovery. Stack: Go, Circuit Breakers, Health Monitoring.</p>
+        <p>43 प्रोवाइडर के ऊपर एक इंटरफ़ेस — सर्किट ब्रेकर, हेल्थ मॉनिटरिंग, जिटर्ड-बैकऑफ़ रीट्राई और बिना हार्डकोडेड फ़ॉलबैक के ईमानदार मॉडल डिस्कवरी के साथ। स्टैक: Go, Circuit Breakers, Health Monitoring।</p>
       </div>
       <div class="mv-area-cover__paragraph">
         
-        <p>Across these projects my focus is AI / LLM systems, Engineering governance — and the same discipline carries into everything I ship.</p>
+        <p>इन प्रोजेक्ट में मेरा फ़ोकस AI / LLM सिस्टम, इंजीनियरिंग गवर्नेंस है — और वही अनुशासन मेरे हर काम में साथ चलता है।</p>
       </div></section>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "@id": "https://milosvasic.ru/expertise/ai-engineering/hi/", "url": "https://milosvasic.ru/expertise/ai-engineering/hi/", "inLanguage": "hi", "name": "AI इंजीनियरिंग — Miloš Vasić", "isPartOf": {"@id": "https://milosvasic.ru/expertise/hi/"}, "mainEntity": {"@type": "Person", "@id": "https://milosvasic.ru/expertise/#person", "name": "Miloš Vasić", "givenName": "Miloš", "familyName": "Vasić", "jobTitle": "AI इंजीनियरिंग", "url": "https://milosvasic.ru/", "description": "LLM इन्फ्रास्ट्रक्चर, स्वायत्त एजेंट और वह गवर्नेंस जो उन्हें भरोसेमंद बनाती है।", "knowsAbout": ["LLM", "RAG", "embeddings", "vector database", "agent orchestration", "MCP", "LLMOps", "prompt engineering", "model evaluation", "guardrails", "Go", "Python", "PostgreSQL", "Redis", "HTTP/3"], "sameAs": ["https://github.com/milosvasic", "https://github.com/vasic-digital", "https://github.com/HelixDevelopment", "https://github.com/Server-Factory", "https://gitlab.com/milos85vasic", "https://gitflic.ru/user/milosvasic", "https://t.me/milos85vasic"], "hasOccupation": [{"@type": "Occupation", "name": "AI इंजीनियरिंग", "mainEntityOfPage": {"@id": "https://milosvasic.ru/expertise/ai-engineering/hi/"}, "description": "LLM इन्फ्रास्ट्रक्चर, स्वायत्त एजेंट और वह गवर्नेंस जो उन्हें भरोसेमंद बनाती है।"}]}}</script>
