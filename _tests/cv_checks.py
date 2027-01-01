@@ -90,23 +90,51 @@ def text_urls(text):
     return found
 
 
+class _NoFollow(urllib.request.HTTPRedirectHandler):
+    """Report redirects as HTTPError instead of following them, so every hop can be paced by url_status."""
+    def redirect_request(self, *a, **k):
+        return None
+
+
+_OPENER = urllib.request.build_opener(_NoFollow)
+MAX_HOPS = 10      # same limits as urllib's own redirect handler: 10 hops, a URL seen 4 times is a loop
+MAX_SAME = 4
+
+
 def url_status(url, timeout=25):
-    pace(url)
-    try:
-        return _url_status(url, timeout)
-    finally:
-        pace_done(url)
+    """Final HTTP status (0 = transport error). Redirects are followed by hand so each hop is paced like any request;
+    a loop, too many hops, a missing Location or a non-http(s) target report the redirect's own status, as urllib did."""
+    seen = {}
+    while True:
+        pace(url)
+        try:
+            code, loc = _url_hop(url, timeout)
+        finally:
+            pace_done(url)
+        if code not in (301, 302, 303, 307, 308) or not loc:
+            return code
+        nxt = urllib.parse.urljoin(url, loc)
+        seen[nxt] = seen.get(nxt, 0) + 1
+        if urllib.parse.urlsplit(nxt).scheme not in ("http", "https") or seen[nxt] >= MAX_SAME :
+            return code
+        url = nxt
 
 
-def _url_status(url, timeout):
+def _url_hop(url, timeout):
     req = urllib.request.Request(url, headers={"User-Agent": "mv-cv-check/1"})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.status
+        with _OPENER.open(req, timeout=timeout) as r:
+            return r.status, None
     except urllib.error.HTTPError as e:
-        return e.code
+        return e.code, e.headers.get("Location")
     except Exception:
-        return 0
+        return 0, None
+
+
+def host_key(url):
+    """Pacing identity = the lowercased hostname (no port, userinfo or trailing dot): the politeness limit protects the machine,
+    so LOCALHOST:80, localhost:80 and user@localhost:8080 are one host; ports are deliberately not part of the identity."""
+    return (urllib.parse.urlsplit(url).hostname or "").rstrip(".")
 
 
 def chronology_findings(text, lang=""):
@@ -157,7 +185,7 @@ _last = {}
 def pace(url=""):
     """Sleep so that consecutive paced requests to the same host start at least MIN_INTERVAL seconds apart."""
     import time
-    h = urllib.parse.urlsplit(url).netloc
+    h = host_key(url)
     if MIN_INTERVAL > 0:
         wait = _last.get(h, 0.0) + MIN_INTERVAL - time.monotonic()
         if wait > 0:
@@ -168,7 +196,7 @@ def pace(url=""):
 def pace_done(url=""):
     """Restart the interval when a response has been read, so the gap is measured from the end of the previous request."""
     import time
-    _last[urllib.parse.urlsplit(url).netloc] = time.monotonic()
+    _last[host_key(url)] = time.monotonic()
 
 
 def interval_arg(text):
@@ -439,6 +467,22 @@ def live_selftest():
                 body = b"%PDF-1.4 fake"
             elif self.path.startswith("/expertise/"):
                 body = b"<p>15 years shipping</p>"
+            elif self.path.startswith("/rd/") or self.path in ("/loop", "/nolocation") or self.path.startswith("/chain"):
+                code = int(self.path[4:7]) if self.path.startswith("/rd/") else 302
+                loc = {"/loop": "/loop", "/nolocation": None}.get(self.path, "/rt")
+                if self.path.startswith("/chain"):
+                    loc = "/chain%d" % (int(self.path[6:] or 0) + 1)
+                if self.path == "/rd/302x":
+                    loc = "ftp://127.0.0.1/x"
+                self.send_response(code)
+                if loc:
+                    self.send_header("Location", loc)
+                self.send_header("Content-Length", "0"); self.end_headers(); return
+            elif self.path == "/rt":
+                body = b"ok"
+            elif self.path == "/slow":
+                time.sleep(0.2)
+                body = b"ok"
             else:
                 self.send_response(404); self.end_headers(); return
             self.send_response(200); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
@@ -491,6 +535,32 @@ def live_selftest():
         finally:
             globals()["pace"], globals()["pace_done"] = pc, pd
         assert pacing_violations(list(log), 0.02, allow_pdf=True), "MUTATION unpaced url_status must be caught"
+        # redirect hops are requests: each goes through pace/pace_done, status is the final one, failures keep the redirect's code
+        for code in (301, 302, 303, 307, 308):
+            del log[:]
+            assert url_status(lk.replace("/l", "/rd/%d" % code)) == 200, "%d redirect must end at the target's 200" % code
+            assert [pth for _, pth in log] == ["/rd/%d" % code, "/rt"] and pacing_violations(list(log), 0.02, allow_pdf=True) == [], \
+                "%d: a redirect and its target must be paced like two requests" % code
+        assert url_status(lk.replace("/l", "/loop")) == 302, "redirect loop reports the redirect status"
+        assert url_status(lk.replace("/l", "/chain")) == 302, "endless redirect chain stops at the hop limit with the redirect status"
+        assert url_status(lk.replace("/l", "/nolocation")) == 302, "redirect without Location reports its status"
+        assert url_status(lk.replace("/l", "/rd/302x")) == 302, "redirect to a non-http scheme reports its status"
+        assert url_status(lk.replace("/l", "/missing")) == 404 and url_status("http://127.0.0.1:1/") == 0, "plain 404 and transport error unchanged"
+        # host identity: case, default/explicit port, userinfo and trailing dot do not create separate pacing keys
+        hk = {host_key(u) for u in ("http://LOCALHOST:8080/a", "http://localhost/b", "https://user:pw@Localhost:443/c", "http://localhost./d")}
+        assert hk == {"localhost"}, hk
+        assert host_key("http://a.test/") != host_key("http://b.test/"), "different hosts stay independent"
+        del log[:]
+        url_status("http://LOCALHOST:%d/k1" % srv.server_address[1]); url_status("http://localhost:%d/k2" % srv.server_address[1])
+        assert len(log) == 2 and pacing_violations(list(log), 0.02, allow_pdf=True) == [], "LOCALHOST and localhost are one host for pacing"
+        # the gap is measured from the END of the previous request: a slow response (0.2 s) must still be followed by a full interval
+        MI = globals()["MIN_INTERVAL"]; globals()["MIN_INTERVAL"] = 0.05
+        try:
+            del log[:]
+            url_status(lk.replace("/l", "/slow")); url_status(lk.replace("/l", "/slow"))
+            assert len(log) == 2 and log[1][0] - log[0][0] >= 0.2 + 0.05 * 0.9, "gap must be measured from the end of the previous (slow) request"
+        finally:
+            globals()["MIN_INTERVAL"] = MI
         t0 = time.monotonic()
         pace("http://a.test/x"); pace_done("http://a.test/x"); pace("http://b.test/x")
         assert time.monotonic() - t0 < 0.015, "a request to another host must not wait for the first host's interval"
