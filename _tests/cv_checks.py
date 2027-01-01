@@ -7,7 +7,7 @@ Checks (each prints PASS/FAIL lines and a final verdict):
               Svord Industries, Enreach and Increment Loop are present
   years       no CV PDF (and no downloads/src/cv*.md) states the 16-years claim in any language; the PDFs state 15+
   pages       no expertise page (expertise/**, hub and areas in 15 languages, 165 files) states the 16-years claim,
-              in text, meta description or JSON-LD (needs --root or the default downloads/.. as site root)
+              in text, meta description or JSON-LD (with --base and no --root the pages are fetched live, listed from the sitemap of the --base origin; otherwise read from --root or the default downloads/.. as site root)
   hindi       the old Hindi spelling of Android is absent from site sources and from the Hindi PDFs
 
 Usage:
@@ -25,6 +25,7 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
+import urllib.parse
 import urllib.request
 import urllib.error
 
@@ -137,6 +138,36 @@ def years_findings(text, need15=True):
     return bad
 
 
+def http_get(url, timeout=60):
+    req = urllib.request.Request(url, headers={"User-Agent": "mv-cv-check/1"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def site_origin(base):
+    u = urllib.parse.urlsplit(base)
+    return "%s://%s" % (u.scheme, u.netloc)
+
+
+def expertise_urls(sitemap_xml, origin):
+    """Expertise URLs (hub and areas, root and two-letter language prefixes) listed in a sitemap, de-duplicated."""
+    rx = re.compile(r"^" + re.escape(origin) + r"/(?:[a-z]{2}/)?expertise/")
+    locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", sitemap_xml)
+    return sorted({u for u in locs if rx.match(u)})
+
+
+def pages_findings(docs, where):
+    """docs = [(label, html)]. Returns FAIL lines: a wrong page count (expected 165) and every page with the retired claim."""
+    out = []
+    if len(docs) != 165:
+        out.append("FAIL pages: %d expertise pages found under %s, expected 165" % (len(docs), where))
+    for label, html in docs:
+        bad = years_findings(html, need15=False)
+        if bad:
+            out.append("FAIL pages %s: %s" % (label, "; ".join(bad)))
+    return out
+
+
 def hindi_findings(root, pdfs):
     hits = []
     for dp, dn, fn in (os.walk(root) if root else []):
@@ -193,18 +224,28 @@ def run(args):
     checks = args.checks or ["links", "chronology", "years", "pages", "hindi"]
     fails = 0
     if "pages" in checks:
-        root = args.root or os.path.dirname(os.path.abspath(d))
-        pages = sorted(glob.glob(os.path.join(root, "expertise", "**", "index.html"), recursive=True)
-                       + glob.glob(os.path.join(root, "??", "expertise", "**", "index.html"), recursive=True))
-        if len(pages) != 165:
-            print("FAIL pages: %d expertise pages found under %s, expected 165" % (len(pages), root)); fails += 1
-        for p in pages:
-            bad = years_findings(open(p, encoding="utf-8").read(), need15=False)
-            rel = os.path.relpath(p, root)
-            if bad:
-                print("FAIL pages %s: %s" % (rel, "; ".join(bad))); fails += 1
-        if not fails:
-            print("PASS pages: %d expertise pages, no 16-years claim" % len(pages))
+        if args.base and not args.root:
+            # live mode: list the expertise pages from the live sitemap and fetch each one (no local tree involved)
+            try:
+                origin = site_origin(args.base)
+                urls = expertise_urls(http_get(origin + "/sitemap.xml").decode("utf-8"), origin)
+                docs = [(u, http_get(u).decode("utf-8", "replace")) for u in urls]
+            except Exception as e:
+                print("CANNOT RUN: pages fetch from %s failed: %s" % (args.base, e))
+                return 2
+            where = origin
+        else:
+            root = args.root or os.path.dirname(os.path.abspath(d))
+            pages = sorted(glob.glob(os.path.join(root, "expertise", "**", "index.html"), recursive=True)
+                           + glob.glob(os.path.join(root, "??", "expertise", "**", "index.html"), recursive=True))
+            docs = [(os.path.relpath(p, root), open(p, encoding="utf-8").read()) for p in pages]
+            where = root
+        lines = pages_findings(docs, where)
+        for ln in lines:
+            print(ln)
+        fails += len(lines)
+        if not lines:
+            print("PASS pages: %d expertise pages, no 16-years claim" % len(docs))
     if "chronology" in checks:
         for l in LANGS:
             p = os.path.join(d, "Milos_Vasic_CV_%s.pdf" % l)
@@ -297,7 +338,18 @@ def selftest():
     assert hindi_findings(d, []), "old Hindi spelling must be caught"
     open(os.path.join(d, "a.md"), "w", encoding="utf-8").write("text " + HI_NEW)
     assert not hindi_findings(d, []), "new spelling must pass"
-    print("selftest PASS (27 assertions, 14 of them mutations that must fail)")
+    sm = ('<urlset><url><loc>https://x.test/</loc></url><url><loc>https://x.test/expertise/</loc></url>'
+          '<url><loc>https://x.test/de/expertise/ai/</loc></url><url><loc>https://x.test/de/expertise/ai/</loc></url>'
+          '<url><loc>https://x.test/de/cv/</loc></url><url><loc>https://other.test/expertise/</loc></url></urlset>')
+    assert expertise_urls(sm, "https://x.test") == ["https://x.test/de/expertise/ai/", "https://x.test/expertise/"], "sitemap filter"
+    assert site_origin("https://milosvasic.ru/downloads") == "https://milosvasic.ru", "origin from --base"
+    good_docs = [("p%d" % i, "<p>15 years shipping</p>") for i in range(165)]
+    assert pages_findings(good_docs, "w") == [], "165 clean pages pass"
+    bad_docs = good_docs[:164] + [("p164", "<p>16 years shipping</p>")]
+    assert len(pages_findings(bad_docs, "w")) == 1, "a live page saying 16 years must be caught"
+    assert pages_findings(good_docs[:10], "w"), "a wrong page count (0 or 10 of 165) must be caught"
+    assert pages_findings([], "w"), "zero pages must never pass"
+    print("selftest PASS (32 assertions, 17 of them mutations that must fail)")
     return 0
 
 
