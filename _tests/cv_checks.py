@@ -14,7 +14,9 @@ Usage:
   python3 _tests/cv_checks.py [--dir downloads | --base https://milosvasic.ru/downloads] [--min-interval 0.25] [--offline] [check ...]
   python3 _tests/cv_checks.py --selftest
 
-Live fetches (pages, sitemap, PDFs) are paced by --min-interval; only the files the selected checks need are fetched.
+Live fetches (pages, sitemap, PDFs) and the `links` checks are paced by --min-interval, per host (the interval applies
+between two requests to the same host; requests to different hosts are not delayed by each other); only the files the
+selected checks need are fetched. --min-interval must be a finite number >= 0 (0 = off); anything else is a usage error (exit 2).
 Exit: 0 all checks passed, 1 a finding, 2 could not run (missing tool, network unreachable). 2 is never a pass.
 Needs: pdftotext (poppler), python3 with pypdf. Nothing here runs at site build time or ships to the site.
 """
@@ -89,6 +91,14 @@ def text_urls(text):
 
 
 def url_status(url, timeout=25):
+    pace(url)
+    try:
+        return _url_status(url, timeout)
+    finally:
+        pace_done(url)
+
+
+def _url_status(url, timeout):
     req = urllib.request.Request(url, headers={"User-Agent": "mv-cv-check/1"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -141,31 +151,43 @@ def years_findings(text, need15=True):
 
 # Politeness toward the live site: minimum seconds between two requests to it (pages, sitemap, PDFs). 0 disables (local servers).
 MIN_INTERVAL = 0.25
-_last = [0.0]
+_last = {}
 
 
-def pace():
-    """Sleep so that consecutive paced requests start at least MIN_INTERVAL seconds apart."""
+def pace(url=""):
+    """Sleep so that consecutive paced requests to the same host start at least MIN_INTERVAL seconds apart."""
     import time
+    h = urllib.parse.urlsplit(url).netloc
     if MIN_INTERVAL > 0:
-        wait = _last[0] + MIN_INTERVAL - time.monotonic()
+        wait = _last.get(h, 0.0) + MIN_INTERVAL - time.monotonic()
         if wait > 0:
             time.sleep(wait)
-    _last[0] = time.monotonic()
+    _last[h] = time.monotonic()
 
 
-def pace_done():
+def pace_done(url=""):
     """Restart the interval when a response has been read, so the gap is measured from the end of the previous request."""
     import time
-    _last[0] = time.monotonic()
+    _last[urllib.parse.urlsplit(url).netloc] = time.monotonic()
+
+
+def interval_arg(text):
+    """argparse type for --min-interval: a finite number >= 0 (nan, inf and negatives are rejected, not clamped)."""
+    try:
+        v = float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError("not a number: %r" % text)
+    if not (v >= 0 and v != float("inf")):
+        raise argparse.ArgumentTypeError("must be a finite number >= 0 (0 = off), got %r" % text)
+    return v + 0.0
 
 
 def http_get(url, timeout=60):
-    pace()
+    pace(url)
     req = urllib.request.Request(url, headers={"User-Agent": "mv-cv-check/1"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         data = r.read()
-    pace_done()
+    pace_done(url)
     return data
 
 
@@ -219,11 +241,12 @@ def fetch_set(base, tmp):
     names = ["Milos_Vasic_CV_%s.pdf" % l for l in LANGS] + [
         "Milos_Vasic_CV_AI_Engineer_EN.pdf", "Milos_Vasic_CV_Android_Mobile_FullStack_EN.pdf"]
     for n in names:
-        pace()
-        req = urllib.request.Request(base.rstrip("/") + "/" + n, headers={"User-Agent": "mv-cv-check/1"})
+        u = base.rstrip("/") + "/" + n
+        pace(u)
+        req = urllib.request.Request(u, headers={"User-Agent": "mv-cv-check/1"})
         with urllib.request.urlopen(req, timeout=60) as r:
             data = r.read()
-        pace_done()
+        pace_done(u)
         if not data.startswith(b"%PDF"):
             raise RuntimeError("%s is not a PDF" % n)
         open(os.path.join(tmp, n), "wb").write(data)
@@ -232,7 +255,7 @@ def fetch_set(base, tmp):
 
 def run(args):
     global MIN_INTERVAL
-    MIN_INTERVAL = max(0.0, getattr(args, "min_interval", MIN_INTERVAL))
+    MIN_INTERVAL = getattr(args, "min_interval", MIN_INTERVAL)
     for tool in ("pdftotext",):
         if subprocess.run(["which", tool], capture_output=True).returncode:
             print("CANNOT RUN: %s missing" % tool)
@@ -381,7 +404,7 @@ def selftest():
     assert pages_findings(good_docs[:10], "w"), "a wrong page count (0 or 10 of 165) must be caught"
     assert pages_findings([], "w"), "zero pages must never pass"
     live_selftest()
-    print("selftest PASS (40 assertions, 19 of them mutations that must fail)")
+    print("selftest PASS (links-selected, link pacing and --min-interval validation included)")
     return 0
 
 
@@ -423,14 +446,14 @@ def live_selftest():
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base = "http://127.0.0.1:%d/downloads" % srv.server_address[1]
-    saved = globals()["MIN_INTERVAL"], globals()["_last"][0]
+    saved = globals()["MIN_INTERVAL"], dict(globals()["_last"])
     try:
         def go(interval, checks, pace_off=False):
             del log[:]
             ns = argparse.Namespace(checks=checks, dir=tempfile.mkdtemp(), base=base, root=None, offline=True, min_interval=interval)
             orig = globals()["pace"]
             if pace_off:
-                globals()["pace"] = lambda: None
+                globals()["pace"] = lambda *a: None
             try:
                 rc = run(ns)
             finally:
@@ -450,10 +473,43 @@ def live_selftest():
         assert pacing_violations(lg0, 0.02, allow_pdf=False), "MUTATION throttle removed must be caught"
         assert pacing_violations(lg + [(lg[-1][0] + 1, "/downloads/Milos_Vasic_CV_EN.pdf")], 0.02, allow_pdf=False), \
             "MUTATION PDFs fetched for a pages-only run must be caught"
+        # links selected => PDFs fetched (offline: stops with rc 2 right after the fetch, before any link is probed)
+        rc, lg = go(0.02, ["links"])
+        assert rc == 2 and sum(p.endswith(".pdf") for _, p in lg) == 17, "MUTATION links dropped from the PDF-needing checks must be caught"
+        # link checks are paced per host: 6 back-to-back probes of one host, and none of them delaying another host
+        lk = base.replace("/downloads", "/l")
+        del log[:]
+        for i in range(6):
+            url_status(lk + str(i))
+        assert pacing_violations(list(log), 0.02, allow_pdf=True) == [], "link checks must be paced"
+        del log[:]
+        globals()["pace_done"], pd = (lambda u="": None), globals()["pace_done"]
+        globals()["pace"], pc = (lambda u="": None), globals()["pace"]
+        try:
+            for i in range(6):
+                url_status(lk + str(i))
+        finally:
+            globals()["pace"], globals()["pace_done"] = pc, pd
+        assert pacing_violations(list(log), 0.02, allow_pdf=True), "MUTATION unpaced url_status must be caught"
+        t0 = time.monotonic()
+        pace("http://a.test/x"); pace_done("http://a.test/x"); pace("http://b.test/x")
+        assert time.monotonic() - t0 < 0.015, "a request to another host must not wait for the first host's interval"
+        # --min-interval validation
+        for bad in ("nan", "-1", "-0.5", "inf", "-inf", "abc", ""):
+            try:
+                interval_arg(bad)
+            except argparse.ArgumentTypeError:
+                continue
+            raise AssertionError("MUTATION --min-interval %r must be rejected" % bad)
+        assert interval_arg("0") == 0.0 and interval_arg("0.25") == 0.25 and interval_arg("-0") == 0.0, "0 and positive values stay valid"
+        for bad in ("nan", "-1", "inf"):
+            r = subprocess.run([sys.executable, os.path.abspath(__file__), "--min-interval=" + bad, "pages"], capture_output=True, text=True)
+            assert r.returncode == 2 and "min-interval" in r.stderr, "CLI must reject %s with usage error rc 2, got %s" % (bad, r.returncode)
         _, lg_off = go(0, ["pages"])
         assert len(lg_off) == 166, "--min-interval 0 disables pacing but still fetches the same URLs"
     finally:
-        globals()["MIN_INTERVAL"], globals()["_last"][0] = saved
+        globals()["MIN_INTERVAL"] = saved[0]
+        globals()["_last"].clear(); globals()["_last"].update(saved[1])
         srv.shutdown()
 
 
@@ -463,8 +519,8 @@ if __name__ == "__main__":
     ap.add_argument("--dir", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "downloads"))
     ap.add_argument("--base")
     ap.add_argument("--root")
-    ap.add_argument("--min-interval", type=float, default=0.25,
-                    help="minimum seconds between requests to the live site (default 0.25 = max 4 req/s; 0 disables, for local servers)")
+    ap.add_argument("--min-interval", type=interval_arg, default=0.25,
+                    help="minimum seconds between requests to the same host, site and link checks (default 0.25 = max 4 req/s per host; 0 disables, for local servers; nan, inf and negatives are rejected)")
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
